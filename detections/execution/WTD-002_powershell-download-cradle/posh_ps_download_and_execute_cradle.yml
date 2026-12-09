@@ -1,0 +1,50 @@
+title: PowerShell Download Cradle Executes Remote Code in Memory
+id: a47f055e-9bbe-45c2-a73f-d84293b16cc7
+status: test
+description: |
+    Detects a PowerShell script block that both downloads content from the web (WebClient
+    DownloadString/DownloadData, Invoke-WebRequest, Invoke-RestMethod or their aliases) and runs
+    code with Invoke-Expression or its alias iex. Together these form a "download cradle": a remote
+    script is fetched and executed in memory without being written to disk. Attackers use cradles
+    to stage malware and post-exploitation tools.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://attack.mitre.org/techniques/T1105/
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
+author: Euan
+date: 2026-12-09
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    product: windows
+    category: ps_script
+    definition: 'Requirements: Script Block Logging must be enabled (Event ID 4104)'
+detection:
+    selection_download:
+        - ScriptBlockText|contains:
+              - '.DownloadString('
+              - '.DownloadData('
+              - 'Invoke-WebRequest'
+              - 'Invoke-RestMethod'
+              - ' iwr '
+              - '(iwr '
+              - ' irm '
+              - '(irm '
+        - ScriptBlockText|startswith:
+              - 'iwr '
+              - 'irm '
+    selection_execute:
+        ScriptBlockText|contains:
+            - 'Invoke-Expression'
+            - 'iex '
+            - 'iex('
+            - '|iex'
+            - '| iex'
+    condition: selection_download and selection_execute
+falsepositives:
+    - Legitimate installers and bootstrap scripts that are run with a one-line download-and-execute command (for example Chocolatey or Scoop installs)
+    - Administration and deployment scripts that download and run configuration scripts from internal servers
+level: high

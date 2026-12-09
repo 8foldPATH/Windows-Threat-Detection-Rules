@@ -1,0 +1,9 @@
+{
+  "EventID": 4104,
+  "Channel": "Microsoft-Windows-PowerShell/Operational",
+  "MessageNumber": 1,
+  "MessageTotal": 1,
+  "ScriptBlockText": "(New-Object Net.WebClient).DownloadFile('http://127.0.0.1:8402/WTDL-Test-WTD-002.ps1', 'C:\\lab\\WTDL-Test-WTD-002-downloadfile.txt') # WTDL-Test WTD-002 look-alike: downloadfile",
+  "ScriptBlockId": "dd9c83e0-3291-4f4c-92e5-d1733c81f592",
+  "Path": ""
+}

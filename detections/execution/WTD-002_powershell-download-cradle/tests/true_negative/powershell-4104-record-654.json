@@ -1,0 +1,9 @@
+{
+  "EventID": 4104,
+  "Channel": "Microsoft-Windows-PowerShell/Operational",
+  "MessageNumber": 1,
+  "MessageTotal": 1,
+  "ScriptBlockText": "Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8402/WTDL-Test-WTD-002.ps1' -OutFile 'C:\\lab\\WTDL-Test-WTD-002-save-to-disk.txt' # WTDL-Test WTD-002 look-alike: save-to-disk",
+  "ScriptBlockId": "a6f7ab46-b30d-4b36-a23d-33e9e963f5ae",
+  "Path": ""
+}
