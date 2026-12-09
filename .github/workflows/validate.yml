@@ -1,0 +1,39 @@
+# Checks every Sigma rule and runs the true/false positive tests.
+# Runs on every pull request into main, on every push to main, and on demand.
+name: Validate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The workflow only needs to read the repo.
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    # This name is what the "Require status checks to pass" setting looks for.
+    name: Validate rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install pinned tools
+        run: pip install -r requirements.txt
+
+      # --fail-on-issues: by default sigma check only fails on errors, not on issues.
+      - name: Sigma check (0 errors, 0 issues)
+        run: sigma check --fail-on-issues detections/
+
+      - name: Rule tests (pytest)
+        run: pytest -v
