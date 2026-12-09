@@ -1,0 +1,9 @@
+{
+  "EventID": 4104,
+  "Channel": "Microsoft-Windows-PowerShell/Operational",
+  "MessageNumber": 1,
+  "MessageTotal": 1,
+  "ScriptBlockText": "Invoke-Expression 'Write-Output ''WTDL-Test WTD-002 local string ran''' # WTDL-Test WTD-002 look-alike: local-string",
+  "ScriptBlockId": "991f3365-975c-474f-a3b9-7f5ea02e64f3",
+  "Path": ""
+}
