@@ -7,16 +7,21 @@
     script that prints "WTDL-Test WTD-002 downloaded script ran".
 
     True positives (WTD-002 SHOULD fire on each): a child powershell.exe downloads that script
-    into memory and runs it straight away, four ways:
+    into memory and runs it straight away, five ways:
       1. Net.WebClient DownloadString, short execute alias
       2. System.Net.WebClient DownloadString, long execute cmdlet name
       3. Invoke-WebRequest, then run its .Content
       4. Invoke-RestMethod piped into the execute alias
+      5. Net.WebClient DownloadData, bytes decoded to text, then run
+
+    Microsoft Defender may block some of these before powershell.exe starts (it flagged test 3
+    as Trojan:Win32/ClickFix.CCB!MTB on 9 December 2026). A blocked test prints "BLOCKED" and
+    the script carries on. A blocked process never runs, so it produces no 4104 event.
 
     True negatives (WTD-002 should NOT fire):
-      5. Invoke-WebRequest saving the file to disk (download only, nothing run)
-      6. Net.WebClient DownloadFile saving to disk (download only, nothing run)
-      7. The execute cmdlet on a local string (run only, nothing downloaded)
+      6. Invoke-WebRequest saving the file to disk (download only, nothing run)
+      7. Net.WebClient DownloadFile saving to disk (download only, nothing run)
+      8. The execute cmdlet on a local string (run only, nothing downloaded)
 
     Why the execute command names are built from pieces below: script block logging (4104)
     records THIS script's text too. The rule needs a download method AND an execute method in
@@ -68,8 +73,16 @@ $server = Start-Job -ArgumentList $prefix, $payload -ScriptBlock {
 function Invoke-Child {
     param([string]$Label, [string]$Command)
     Write-Host "$Label"
-    Write-Host "  powershell.exe -NoProfile -Command $Command"
-    & $powershell -NoProfile -Command $Command
+    # Printed with a leading "#" so that pasting this output back into PowerShell runs nothing.
+    Write-Host "  # powershell.exe -NoProfile -Command $Command"
+    try {
+        & $powershell -NoProfile -Command $Command
+    }
+    catch {
+        # Microsoft Defender may block a cradle before powershell.exe starts ("Access is denied").
+        # Report it and carry on with the remaining tests.
+        Write-Host "  BLOCKED or FAILED: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
     Start-Sleep -Seconds 1
 }
 
@@ -101,14 +114,16 @@ try {
         "$runShort (Invoke-WebRequest -UseBasicParsing -Uri '$url').Content # WTDL-Test WTD-002 cradle: webrequest-content"
     Invoke-Child '4. Invoke-RestMethod piped to the execute alias' `
         "Invoke-RestMethod -Uri '$url' | $runShort # WTDL-Test WTD-002 cradle: restmethod-pipe"
+    Invoke-Child '5. WebClient DownloadData, bytes decoded then run' `
+        "$runShort ([Text.Encoding]::UTF8.GetString((New-Object Net.WebClient).DownloadData('$url'))) # WTDL-Test WTD-002 cradle: webclient-downloaddata"
 
     Write-Host ''
     Write-Host '-- True negatives: WTD-002 should NOT detect these --' -ForegroundColor Cyan
-    Invoke-Child '5. Invoke-WebRequest saving to disk (download only)' `
+    Invoke-Child '6. Invoke-WebRequest saving to disk (download only)' `
         "Invoke-WebRequest -UseBasicParsing -Uri '$url' -OutFile '$outFile1' # WTDL-Test WTD-002 look-alike: save-to-disk"
-    Invoke-Child '6. WebClient DownloadFile saving to disk (download only)' `
+    Invoke-Child '7. WebClient DownloadFile saving to disk (download only)' `
         "(New-Object Net.WebClient).DownloadFile('$url', '$outFile2') # WTDL-Test WTD-002 look-alike: downloadfile"
-    Invoke-Child '7. Execute cmdlet on a local string (run only)' `
+    Invoke-Child '8. Execute cmdlet on a local string (run only)' `
         "$runLong 'Write-Output ''WTDL-Test WTD-002 local string ran''' # WTDL-Test WTD-002 look-alike: local-string"
 }
 finally {
