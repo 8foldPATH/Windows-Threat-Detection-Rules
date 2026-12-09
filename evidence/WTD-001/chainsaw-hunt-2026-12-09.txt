@@ -1,0 +1,262 @@
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬───────────────────────────┬───────┬───────────────────────┬──────────┬───────────┬────────────┬──────────────────────┐
+│      timestamp      │        detections         │ count │ Event.System.Provider │ Event ID │ Record ID │  Computer  │      Event Data      │
+├─────────────────────┼───────────────────────────┼───────┼───────────────────────┼──────────┼───────────┼────────────┼──────────────────────┤
+│ 2026-12-09 14:22:39 │ ‣ PowerShell Started With │ 1     │ Microsoft-Windows-Sy  │ 1        │ 1884      │ wtdl-win01 │ Image: C:\Windows\Sy │
+│                     │ an Encoded Command        │       │ smon                  │          │           │            │ stem32\WindowsPowerS │
+│                     │                           │       │                       │          │           │            │ hell\v1.0\powershell │
+│                     │                           │       │                       │          │           │            │ .exe                 │
+│                     │                           │       │                       │          │           │            │ RuleName: '-'        │
+│                     │                           │       │                       │          │           │            │ Description: Windows │
+│                     │                           │       │                       │          │           │            │  PowerShell 5.1      │
+│                     │                           │       │                       │          │           │            │ OriginalFileName: Po │
+│                     │                           │       │                       │          │           │            │ werShell.EXE         │
+│                     │                           │       │                       │          │           │            │ TerminalSessionId: 2 │
+│                     │                           │       │                       │          │           │            │ ParentCommandLine: C │
+│                     │                           │       │                       │          │           │            │ :\Windows\System32\W │
+│                     │                           │       │                       │          │           │            │ indowsPowerShell\v1. │
+│                     │                           │       │                       │          │           │            │ 0\powershell.exe     │
+│                     │                           │       │                       │          │           │            │ Product: Microsoft®  │
+│                     │                           │       │                       │          │           │            │ Windows® Operating S │
+│                     │                           │       │                       │          │           │            │ ystem                │
+│                     │                           │       │                       │          │           │            │ Company: Microsoft C │
+│                     │                           │       │                       │          │           │            │ orporation           │
+│                     │                           │       │                       │          │           │            │ ParentProcessId: 743 │
+│                     │                           │       │                       │          │           │            │ 6                    │
+│                     │                           │       │                       │          │           │            │ ParentUser: wtdl-win │
+│                     │                           │       │                       │          │           │            │ 01\labadmin          │
+│                     │                           │       │                       │          │           │            │ LogonGuid: E7215E56- │
+│                     │                           │       │                       │          │           │            │ 63CF-6B19-FB0F-0D000 │
+│                     │                           │       │                       │          │           │            │ 0000000              │
+│                     │                           │       │                       │          │           │            │ Hashes: SHA256=C6043 │
+│                     │                           │       │                       │          │           │            │ 43DBC68F6C3816CB9595 │
+│                     │                           │       │                       │          │           │            │ EF86CB39FDFBF5EE6034 │
+│                     │                           │       │                       │          │           │            │ 2CA5349C9324767497E  │
+│                     │                           │       │                       │          │           │            │ ParentProcessGuid: E │
+│                     │                           │       │                       │          │           │            │ 7215E56-640F-6B19-01 │
+│                     │                           │       │                       │          │           │            │ 01-000000000800      │
+│                     │                           │       │                       │          │           │            │ ProcessId: 2084      │
+│                     │                           │       │                       │          │           │            │ CurrentDirectory: C: │
+│                     │                           │       │                       │          │           │            │ \Users\labadmin\     │
+│                     │                           │       │                       │          │           │            │ ProcessGuid: E7215E5 │
+│                     │                           │       │                       │          │           │            │ 6-642F-6B19-0501-000 │
+│                     │                           │       │                       │          │           │            │ 000000800            │
+│                     │                           │       │                       │          │           │            │ CommandLine: '"C:\Wi │
+│                     │                           │       │                       │          │           │            │ ndows\System32\Windo │
+│                     │                           │       │                       │          │           │            │ wsPowerShell\v1.0\po │
+│                     │                           │       │                       │          │           │            │ wershell.exe" -NoPro │
+│                     │                           │       │                       │          │           │            │ file -EncodedCommand │
+│                     │                           │       │                       │          │           │            │  VwByAGkAdABlAC0ATwB │
+│                     │                           │       │                       │          │           │            │ 1AHQAcAB1AHQAIAAnAFc │
+│                     │                           │       │                       │          │           │            │ AVABEAEwALQBUAGUAcwB │
+│                     │                           │       │                       │          │           │            │ 0ACAAVwBUAEQALQAwADA │
+│                     │                           │       │                       │          │           │            │ AMQAgAGUAbgBjAG8AZAB │
+│                     │                           │       │                       │          │           │            │ lAGQAIABjAG8AbQBtAGE │
+│                     │                           │       │                       │          │           │            │ AbgBkACcA'           │
+│                     │                           │       │                       │          │           │            │ FileVersion: 10.0.26 │
+│                     │                           │       │                       │          │           │            │ 100.33822 (WinBuild. │
+│                     │                           │       │                       │          │           │            │ 160101.0800)         │
+│                     │                           │       │                       │          │           │            │ User: wtdl-win01\lab │
+│                     │                           │       │                       │          │           │            │ admin                │
+│                     │                           │       │                       │          │           │            │ LogonId: '0xd0ffb'   │
+│                     │                           │       │                       │          │           │            │ IntegrityLevel: High │
+│                     │                           │       │                       │          │           │            │ ParentImage: C:\Wind │
+│                     │                           │       │                       │          │           │            │ ows\System32\Windows │
+│                     │                           │       │                       │          │           │            │ PowerShell\v1.0\powe │
+│                     │                           │       │                       │          │           │            │ rshell.exe           │
+│                     │                           │       │                       │          │           │            │ UtcTime: 2026-12-09  │
+│                     │                           │       │                       │          │           │            │ 14:22:39.486         │
+├─────────────────────┼───────────────────────────┼───────┼───────────────────────┼──────────┼───────────┼────────────┼──────────────────────┤
+│ 2026-12-09 14:22:41 │ ‣ PowerShell Started With │ 1     │ Microsoft-Windows-Sy  │ 1        │ 1885      │ wtdl-win01 │ Image: C:\Windows\Sy │
+│                     │ an Encoded Command        │       │ smon                  │          │           │            │ stem32\WindowsPowerS │
+│                     │                           │       │                       │          │           │            │ hell\v1.0\powershell │
+│                     │                           │       │                       │          │           │            │ .exe                 │
+│                     │                           │       │                       │          │           │            │ RuleName: '-'        │
+│                     │                           │       │                       │          │           │            │ Description: Windows │
+│                     │                           │       │                       │          │           │            │  PowerShell 5.1      │
+│                     │                           │       │                       │          │           │            │ OriginalFileName: Po │
+│                     │                           │       │                       │          │           │            │ werShell.EXE         │
+│                     │                           │       │                       │          │           │            │ TerminalSessionId: 2 │
+│                     │                           │       │                       │          │           │            │ ParentCommandLine: C │
+│                     │                           │       │                       │          │           │            │ :\Windows\System32\W │
+│                     │                           │       │                       │          │           │            │ indowsPowerShell\v1. │
+│                     │                           │       │                       │          │           │            │ 0\powershell.exe     │
+│                     │                           │       │                       │          │           │            │ Product: Microsoft®  │
+│                     │                           │       │                       │          │           │            │ Windows® Operating S │
+│                     │                           │       │                       │          │           │            │ ystem                │
+│                     │                           │       │                       │          │           │            │ Company: Microsoft C │
+│                     │                           │       │                       │          │           │            │ orporation           │
+│                     │                           │       │                       │          │           │            │ ParentProcessId: 743 │
+│                     │                           │       │                       │          │           │            │ 6                    │
+│                     │                           │       │                       │          │           │            │ ParentUser: wtdl-win │
+│                     │                           │       │                       │          │           │            │ 01\labadmin          │
+│                     │                           │       │                       │          │           │            │ LogonGuid: E7215E56- │
+│                     │                           │       │                       │          │           │            │ 63CF-6B19-FB0F-0D000 │
+│                     │                           │       │                       │          │           │            │ 0000000              │
+│                     │                           │       │                       │          │           │            │ Hashes: SHA256=C6043 │
+│                     │                           │       │                       │          │           │            │ 43DBC68F6C3816CB9595 │
+│                     │                           │       │                       │          │           │            │ EF86CB39FDFBF5EE6034 │
+│                     │                           │       │                       │          │           │            │ 2CA5349C9324767497E  │
+│                     │                           │       │                       │          │           │            │ ParentProcessGuid: E │
+│                     │                           │       │                       │          │           │            │ 7215E56-640F-6B19-01 │
+│                     │                           │       │                       │          │           │            │ 01-000000000800      │
+│                     │                           │       │                       │          │           │            │ ProcessId: 3328      │
+│                     │                           │       │                       │          │           │            │ CurrentDirectory: C: │
+│                     │                           │       │                       │          │           │            │ \Users\labadmin\     │
+│                     │                           │       │                       │          │           │            │ ProcessGuid: E7215E5 │
+│                     │                           │       │                       │          │           │            │ 6-6431-6B19-0601-000 │
+│                     │                           │       │                       │          │           │            │ 000000800            │
+│                     │                           │       │                       │          │           │            │ CommandLine: '"C:\Wi │
+│                     │                           │       │                       │          │           │            │ ndows\System32\Windo │
+│                     │                           │       │                       │          │           │            │ wsPowerShell\v1.0\po │
+│                     │                           │       │                       │          │           │            │ wershell.exe" -NoPro │
+│                     │                           │       │                       │          │           │            │ file -enc VwByAGkAdA │
+│                     │                           │       │                       │          │           │            │ BlAC0ATwB1AHQAcAB1AH │
+│                     │                           │       │                       │          │           │            │ QAIAAnAFcAVABEAEwALQ │
+│                     │                           │       │                       │          │           │            │ BUAGUAcwB0ACAAVwBUAE │
+│                     │                           │       │                       │          │           │            │ QALQAwADAAMQAgAGUAbg │
+│                     │                           │       │                       │          │           │            │ BjAG8AZABlAGQAIABjAG │
+│                     │                           │       │                       │          │           │            │ 8AbQBtAGEAbgBkACcA'  │
+│                     │                           │       │                       │          │           │            │ FileVersion: 10.0.26 │
+│                     │                           │       │                       │          │           │            │ 100.33822 (WinBuild. │
+│                     │                           │       │                       │          │           │            │ 160101.0800)         │
+│                     │                           │       │                       │          │           │            │ User: wtdl-win01\lab │
+│                     │                           │       │                       │          │           │            │ admin                │
+│                     │                           │       │                       │          │           │            │ LogonId: '0xd0ffb'   │
+│                     │                           │       │                       │          │           │            │ IntegrityLevel: High │
+│                     │                           │       │                       │          │           │            │ ParentImage: C:\Wind │
+│                     │                           │       │                       │          │           │            │ ows\System32\Windows │
+│                     │                           │       │                       │          │           │            │ PowerShell\v1.0\powe │
+│                     │                           │       │                       │          │           │            │ rshell.exe           │
+│                     │                           │       │                       │          │           │            │ UtcTime: 2026-12-09  │
+│                     │                           │       │                       │          │           │            │ 14:22:41.040         │
+├─────────────────────┼───────────────────────────┼───────┼───────────────────────┼──────────┼───────────┼────────────┼──────────────────────┤
+│ 2026-12-09 14:22:42 │ ‣ PowerShell Started With │ 1     │ Microsoft-Windows-Sy  │ 1        │ 1886      │ wtdl-win01 │ Image: C:\Windows\Sy │
+│                     │ an Encoded Command        │       │ smon                  │          │           │            │ stem32\WindowsPowerS │
+│                     │                           │       │                       │          │           │            │ hell\v1.0\powershell │
+│                     │                           │       │                       │          │           │            │ .exe                 │
+│                     │                           │       │                       │          │           │            │ RuleName: '-'        │
+│                     │                           │       │                       │          │           │            │ Description: Windows │
+│                     │                           │       │                       │          │           │            │  PowerShell 5.1      │
+│                     │                           │       │                       │          │           │            │ OriginalFileName: Po │
+│                     │                           │       │                       │          │           │            │ werShell.EXE         │
+│                     │                           │       │                       │          │           │            │ TerminalSessionId: 2 │
+│                     │                           │       │                       │          │           │            │ ParentCommandLine: C │
+│                     │                           │       │                       │          │           │            │ :\Windows\System32\W │
+│                     │                           │       │                       │          │           │            │ indowsPowerShell\v1. │
+│                     │                           │       │                       │          │           │            │ 0\powershell.exe     │
+│                     │                           │       │                       │          │           │            │ Product: Microsoft®  │
+│                     │                           │       │                       │          │           │            │ Windows® Operating S │
+│                     │                           │       │                       │          │           │            │ ystem                │
+│                     │                           │       │                       │          │           │            │ Company: Microsoft C │
+│                     │                           │       │                       │          │           │            │ orporation           │
+│                     │                           │       │                       │          │           │            │ ParentProcessId: 743 │
+│                     │                           │       │                       │          │           │            │ 6                    │
+│                     │                           │       │                       │          │           │            │ ParentUser: wtdl-win │
+│                     │                           │       │                       │          │           │            │ 01\labadmin          │
+│                     │                           │       │                       │          │           │            │ LogonGuid: E7215E56- │
+│                     │                           │       │                       │          │           │            │ 63CF-6B19-FB0F-0D000 │
+│                     │                           │       │                       │          │           │            │ 0000000              │
+│                     │                           │       │                       │          │           │            │ Hashes: SHA256=C6043 │
+│                     │                           │       │                       │          │           │            │ 43DBC68F6C3816CB9595 │
+│                     │                           │       │                       │          │           │            │ EF86CB39FDFBF5EE6034 │
+│                     │                           │       │                       │          │           │            │ 2CA5349C9324767497E  │
+│                     │                           │       │                       │          │           │            │ ParentProcessGuid: E │
+│                     │                           │       │                       │          │           │            │ 7215E56-640F-6B19-01 │
+│                     │                           │       │                       │          │           │            │ 01-000000000800      │
+│                     │                           │       │                       │          │           │            │ ProcessId: 6256      │
+│                     │                           │       │                       │          │           │            │ CurrentDirectory: C: │
+│                     │                           │       │                       │          │           │            │ \Users\labadmin\     │
+│                     │                           │       │                       │          │           │            │ ProcessGuid: E7215E5 │
+│                     │                           │       │                       │          │           │            │ 6-6432-6B19-0701-000 │
+│                     │                           │       │                       │          │           │            │ 000000800            │
+│                     │                           │       │                       │          │           │            │ CommandLine: '"C:\Wi │
+│                     │                           │       │                       │          │           │            │ ndows\System32\Windo │
+│                     │                           │       │                       │          │           │            │ wsPowerShell\v1.0\po │
+│                     │                           │       │                       │          │           │            │ wershell.exe" -NoPro │
+│                     │                           │       │                       │          │           │            │ file -e VwByAGkAdABl │
+│                     │                           │       │                       │          │           │            │ AC0ATwB1AHQAcAB1AHQA │
+│                     │                           │       │                       │          │           │            │ IAAnAFcAVABEAEwALQBU │
+│                     │                           │       │                       │          │           │            │ AGUAcwB0ACAAVwBUAEQA │
+│                     │                           │       │                       │          │           │            │ LQAwADAAMQAgAGUAbgBj │
+│                     │                           │       │                       │          │           │            │ AG8AZABlAGQAIABjAG8A │
+│                     │                           │       │                       │          │           │            │ bQBtAGEAbgBkACcA'    │
+│                     │                           │       │                       │          │           │            │ FileVersion: 10.0.26 │
+│                     │                           │       │                       │          │           │            │ 100.33822 (WinBuild. │
+│                     │                           │       │                       │          │           │            │ 160101.0800)         │
+│                     │                           │       │                       │          │           │            │ User: wtdl-win01\lab │
+│                     │                           │       │                       │          │           │            │ admin                │
+│                     │                           │       │                       │          │           │            │ LogonId: '0xd0ffb'   │
+│                     │                           │       │                       │          │           │            │ IntegrityLevel: High │
+│                     │                           │       │                       │          │           │            │ ParentImage: C:\Wind │
+│                     │                           │       │                       │          │           │            │ ows\System32\Windows │
+│                     │                           │       │                       │          │           │            │ PowerShell\v1.0\powe │
+│                     │                           │       │                       │          │           │            │ rshell.exe           │
+│                     │                           │       │                       │          │           │            │ UtcTime: 2026-12-09  │
+│                     │                           │       │                       │          │           │            │ 14:22:42.511         │
+├─────────────────────┼───────────────────────────┼───────┼───────────────────────┼──────────┼───────────┼────────────┼──────────────────────┤
+│ 2026-12-09 14:22:44 │ ‣ PowerShell Started With │ 1     │ Microsoft-Windows-Sy  │ 1        │ 1887      │ wtdl-win01 │ Image: C:\Windows\Sy │
+│                     │ an Encoded Command        │       │ smon                  │          │           │            │ stem32\WindowsPowerS │
+│                     │                           │       │                       │          │           │            │ hell\v1.0\powershell │
+│                     │                           │       │                       │          │           │            │ .exe                 │
+│                     │                           │       │                       │          │           │            │ RuleName: '-'        │
+│                     │                           │       │                       │          │           │            │ Description: Windows │
+│                     │                           │       │                       │          │           │            │  PowerShell 5.1      │
+│                     │                           │       │                       │          │           │            │ OriginalFileName: Po │
+│                     │                           │       │                       │          │           │            │ werShell.EXE         │
+│                     │                           │       │                       │          │           │            │ TerminalSessionId: 2 │
+│                     │                           │       │                       │          │           │            │ ParentCommandLine: C │
+│                     │                           │       │                       │          │           │            │ :\Windows\System32\W │
+│                     │                           │       │                       │          │           │            │ indowsPowerShell\v1. │
+│                     │                           │       │                       │          │           │            │ 0\powershell.exe     │
+│                     │                           │       │                       │          │           │            │ Product: Microsoft®  │
+│                     │                           │       │                       │          │           │            │ Windows® Operating S │
+│                     │                           │       │                       │          │           │            │ ystem                │
+│                     │                           │       │                       │          │           │            │ Company: Microsoft C │
+│                     │                           │       │                       │          │           │            │ orporation           │
+│                     │                           │       │                       │          │           │            │ ParentProcessId: 743 │
+│                     │                           │       │                       │          │           │            │ 6                    │
+│                     │                           │       │                       │          │           │            │ ParentUser: wtdl-win │
+│                     │                           │       │                       │          │           │            │ 01\labadmin          │
+│                     │                           │       │                       │          │           │            │ LogonGuid: E7215E56- │
+│                     │                           │       │                       │          │           │            │ 63CF-6B19-FB0F-0D000 │
+│                     │                           │       │                       │          │           │            │ 0000000              │
+│                     │                           │       │                       │          │           │            │ Hashes: SHA256=C6043 │
+│                     │                           │       │                       │          │           │            │ 43DBC68F6C3816CB9595 │
+│                     │                           │       │                       │          │           │            │ EF86CB39FDFBF5EE6034 │
+│                     │                           │       │                       │          │           │            │ 2CA5349C9324767497E  │
+│                     │                           │       │                       │          │           │            │ ParentProcessGuid: E │
+│                     │                           │       │                       │          │           │            │ 7215E56-640F-6B19-01 │
+│                     │                           │       │                       │          │           │            │ 01-000000000800      │
+│                     │                           │       │                       │          │           │            │ ProcessId: 6556      │
+│                     │                           │       │                       │          │           │            │ CurrentDirectory: C: │
+│                     │                           │       │                       │          │           │            │ \Users\labadmin\     │
+│                     │                           │       │                       │          │           │            │ ProcessGuid: E7215E5 │
+│                     │                           │       │                       │          │           │            │ 6-6433-6B19-0801-000 │
+│                     │                           │       │                       │          │           │            │ 000000800            │
+│                     │                           │       │                       │          │           │            │ CommandLine: '"C:\Wi │
+│                     │                           │       │                       │          │           │            │ ndows\System32\Windo │
+│                     │                           │       │                       │          │           │            │ wsPowerShell\v1.0\po │
+│                     │                           │       │                       │          │           │            │ wershell.exe" -NoPro │
+│                     │                           │       │                       │          │           │            │ file /enc VwByAGkAdA │
+│                     │                           │       │                       │          │           │            │ BlAC0ATwB1AHQAcAB1AH │
+│                     │                           │       │                       │          │           │            │ QAIAAnAFcAVABEAEwALQ │
+│                     │                           │       │                       │          │           │            │ BUAGUAcwB0ACAAVwBUAE │
+│                     │                           │       │                       │          │           │            │ QALQAwADAAMQAgAGUAbg │
+│                     │                           │       │                       │          │           │            │ BjAG8AZABlAGQAIABjAG │
+│                     │                           │       │                       │          │           │            │ 8AbQBtAGEAbgBkACcA'  │
+│                     │                           │       │                       │          │           │            │ FileVersion: 10.0.26 │
+│                     │                           │       │                       │          │           │            │ 100.33822 (WinBuild. │
+│                     │                           │       │                       │          │           │            │ 160101.0800)         │
+│                     │                           │       │                       │          │           │            │ User: wtdl-win01\lab │
+│                     │                           │       │                       │          │           │            │ admin                │
+│                     │                           │       │                       │          │           │            │ LogonId: '0xd0ffb'   │
+│                     │                           │       │                       │          │           │            │ IntegrityLevel: High │
+│                     │                           │       │                       │          │           │            │ ParentImage: C:\Wind │
+│                     │                           │       │                       │          │           │            │ ows\System32\Windows │
+│                     │                           │       │                       │          │           │            │ PowerShell\v1.0\powe │
+│                     │                           │       │                       │          │           │            │ rshell.exe           │
+│                     │                           │       │                       │          │           │            │ UtcTime: 2026-12-09  │
+│                     │                           │       │                       │          │           │            │ 14:22:43.987         │
+└─────────────────────┴───────────────────────────┴───────┴───────────────────────┴──────────┴───────────┴────────────┴──────────────────────┘
