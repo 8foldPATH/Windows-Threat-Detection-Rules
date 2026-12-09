@@ -1,0 +1,47 @@
+title: PowerShell Started With an Encoded Command
+id: 42a7debc-cfc8-4331-b035-4fb0bb4ad38e
+status: test
+description: |
+    Detects powershell.exe or pwsh.exe started with the -EncodedCommand parameter or one of its
+    abbreviations (-e, -ec, -en, -enc, -enco...), written with either a "-" or a "/" prefix.
+    Attackers Base64-encode PowerShell commands to hide what they do from people reading logs
+    and from simple keyword-based detections.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://attack.mitre.org/techniques/T1027/010/
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+author: Euan
+date: 2026-12-09
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.stealth
+    - attack.t1027.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_powershell:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_encoded_flag:
+        CommandLine|contains:
+            - ' -e '
+            - ' -ec '
+            - ' -en '
+            - ' -enc '
+            - ' -enco'
+            - ' /e '
+            - ' /ec '
+            - ' /en '
+            - ' /enc '
+            - ' /enco'
+    condition: selection_powershell and selection_encoded_flag
+falsepositives:
+    - Administration and deployment tools that pass PowerShell commands encoded to avoid quoting problems
+    - Software installers and monitoring agents that start PowerShell this way
+level: medium
