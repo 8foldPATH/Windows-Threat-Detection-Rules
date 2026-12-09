@@ -14,3 +14,4 @@ evidence/raw/
 # Local-only files
 *.local.*
 .env
+CLAUDE.md
