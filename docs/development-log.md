@@ -1,0 +1,155 @@
+# Development log
+
+A dated record of how this project was built: what was done, the decisions behind it, what went wrong, and what was learnt. It's updated at the end of each step, and it's the raw material for the final project write-up.
+
+Entries are in date order. "PR #n" means the pull request that brought the change into `main`.
+
+## Timeline
+
+| Date | Step | PR |
+| --- | --- | --- |
+| 27 Nov 2026 | Repo set up, Python tooling pinned, branch protection | #1, #2 |
+| 27 Nov 2026 | Lab VM built in Azure | (`lab/azure/deploy.sh`, part of #1) |
+| 27 Nov 2026 | Telemetry: Sysmon config, audit policy, telemetry check, log export | #3 to #6 |
+| 9 Dec 2026 | WTD-001 Encoded PowerShell command, lab-validated | #7 |
+| 9 Dec 2026 | Automated rule tests (pytest + pySigma + SQLite) | #8 |
+| 9 Dec 2026 | `CLAUDE.md` made local-only | #9 |
+| 9 Dec 2026 | CI: GitHub Actions "Validate rules" | #10 |
+| 9 Dec 2026 | WTD-002 PowerShell download cradle, lab-validated | #11 |
+
+---
+
+## 27 November 2026: Phase 1, environment and repository
+
+**What was done**
+- Created the public repository `8foldPATH/Windows-Threat-Detection-Rules` with the folder layout used throughout: `detections/<category>/`, `lab/`, `evidence/`, `tests/`, `scripts/`, `docs/`. A `.gitkeep` file held each empty folder in place, an MIT `LICENSE` was added, and a `.gitignore` covers the Python virtual environment, caches and raw `.evtx` logs.
+- Pinned the Python tooling in `requirements.txt` (PR #2): sigma-cli 4.0.1, pySigma 2.1.2, the pySigma SQLite backend, the Sysmon and Windows pipelines, pytest and PyYAML. Pinning means the Mac and CI run identical versions.
+- Protected `main` with a GitHub ruleset (`protect-main`). All changes go through pull requests, and force pushes and branch deletion are blocked.
+
+**Decisions and constraints**
+- **No Homebrew.** The Mac is an Intel MacBook Pro on macOS 14, which Homebrew no longer builds packages for, so it compiles everything from source. Python 3.12 came from the python.org installer, and everything else runs in a virtual environment (`.venv`).
+- **Chainsaw stays on v2.13.1.** Newer releases' "x86_64-apple-darwin" downloads actually contain Apple Silicon programs, which don't run on an Intel Mac. Two limitations of v2.13.1 came up later: it has no `windash` modifier, and it maps Sigma's `Image` field only to Sysmon's `Image`, so process-creation rules never match Security 4688 events in Chainsaw.
+
+**What went wrong / lessons**
+- A deliberate test, "direct push to main should be rejected" (commit `e2eeaf4`, an empty commit), was **not** rejected: it landed on `main`. Branch protection wasn't fully in force at that moment. It does now: on 9 December GitHub reported four active rules on `main` (no deletion, no force pushes, pull request required, and later the "Validate rules" status check). Lesson: test a protection after turning it on, and check the result rather than assuming it.
+
+## 27 November 2026: Lab VM in Azure
+
+**What was done**
+- `lab/azure/deploy.sh` builds the single lab VM from Azure Cloud Shell: `wtdl-win01`, Windows Server 2025, size `Standard_D2as_v5` (2 vCPU, 8 GB), in resource group `rg-wtdl`.
+
+**Decisions and constraints**
+- **Region:** the resource group lives in UK South, but the VM is in **Sweden Central**, because that's where the free trial had capacity in November 2026.
+- **Network exposure:** the firewall (network security group) is created with no inbound rules. One rule then allows RDP (port 3389) from a single home IP address only. When the home IP changes, the rule is updated.
+- **Cost control:** a daily auto-shutdown at 22:00 UTC deallocates the VM. The Azure free trial ends around 26 December 2026, so all VM work must finish before then.
+- **Admin account:** Azure rejects `admin` and `administrator` as usernames, so the local admin is `labadmin`. It's the built-in Administrator (RID 500), so its processes always get a full admin token and User Account Control never splits it. This makes testing simpler but less realistic, which every detection README notes under "Lab realism".
+- The password is typed at a hidden prompt and cleared afterwards, so it never appears in the script or the shell history.
+
+## 27 November 2026: Phase 2, telemetry (Steps 2.1 to 2.4)
+
+**What was done**
+- **Sysmon (PR #3):** a purpose-built config, `lab/sysmon/sysmon-config.xml`, for Windows' built-in Sysmon. It logs **only** what the 15 detections need: all process creation (Event ID 1), LSASS access (10), Startup-folder and `.dmp` file creation (11), and Run-key and Defender registry changes (12/13). Everything else is off, so every Sysmon event in the lab has a known reason to exist.
+- **Windows logging (PR #4):** `lab/audit-policy/Enable-LabLogging.ps1` turns on the audit policy (4688 with command lines, 4624/4625/4672, 4720, 4732, 4698, 4697), PowerShell script block logging (4104), and the Task Scheduler log (106), and makes the logs bigger.
+- **Telemetry check (PR #5):** `lab/Test-LabTelemetry.ps1` performs harmless, reversible actions named `WTDL-Test` and proves each required event ID is recorded. All 16 passed on 27 November.
+- **Log export (PR #6):** `lab/Export-LabLogs.ps1` exports the last N minutes of six logs (Sysmon, Security, System, PowerShell, Defender, Task Scheduler) to `.evtx` files and copies them to the Mac through the folder shared in Windows App.
+
+**Decisions**
+- **Raw `.evtx` files are never committed:** they contain host and account names. Only single, cleaned test events go into the repo.
+- **Baselines measured during the telemetry check** (useful for false-positive work later): 188 LSASS accesses by Windows in 24 hours (all `GrantedAccess 0x1000`), 288 privileged logons (4672) in 24 hours, and 64 script blocks (4104) from one short script.
+
+## 9 December 2026: WTD-001, encoded PowerShell command (PR #7)
+
+**What was done**
+- Wrote the first rule, `proc_creation_win_powershell_encoded_command.yml`. It detects `powershell.exe`/`pwsh.exe` started with `-EncodedCommand` or any of its short forms, with a `-` or `/` prefix. ATT&CK: T1059.001 (Execution) and T1027.010 (Stealth).
+- Simulation `lab/simulations/WTD-001.ps1`: 4 true positives (one per flag spelling) and 2 look-alikes (`-ExecutionPolicy`, which also starts with `-e`, and a plain `-Command`).
+- **Result:** lab-validated, with 4 of 4 true positives detected and 0 of 2 look-alikes. Evidence is in `evidence/WTD-001/`.
+
+**Decisions**
+- **ATT&CK v20 change:** Defense Evasion was split into Stealth (TA0005) and Defense Impairment (TA0112). The old tag `attack.defense-evasion` now fails `sigma check`, so WTD-001 uses `attack.stealth`.
+- Flags are matched with spaces around them (` -e `), so `-ExecutionPolicy` isn't caught by accident.
+- Both Chainsaw limitations are written up honestly in the README. Other dash characters aren't covered (no `windash` support), and Security 4688 wasn't validated, because of the `Image` field mapping.
+
+**Lessons**
+- The PR was squash-merged with GitHub's default title ("Feat/wtd 001 encoded powershell"), which doesn't match the commit-message convention. Since then, the PR title is set by hand, because it becomes the commit message on `main`.
+- `CLAUDE.md` (the AI assistant's project context file) was committed in this PR. It was later made local-only (see PR #9).
+
+## 9 December 2026: Step 2.6, automated rule tests (PR #8)
+
+**What was done**
+- `scripts/chainsaw_to_test_event.py` turns Chainsaw JSON (from `hunt` or `search`) into small, flat JSON test events: `EventID`, `Channel` and every `EventData` field. Each file is named after its source, event ID and record number, so it can be traced back to the original log.
+- `tests/test_rules.py` converts each rule to SQL with pySigma's SQLite backend and loads each test event into an in-memory table called `logs`. It then checks that every `tests/true_positive/` event matches and no `tests/true_negative/` event does.
+- WTD-001 got 4 true-positive and 2 true-negative test events from its lab run.
+
+**Decisions**
+- **Each event is its own test case**, so a failure names the exact file.
+- **Case-insensitive comparisons:** Sigma ignores case, but in SQLite only `LIKE` does, and `=` doesn't. Table columns are created with `COLLATE NOCASE` so the tests behave like Sigma.
+- **Missing fields count as "no match"**, as in Sigma, instead of crashing the test.
+- **Every detection must have at least one true positive.** Otherwise a folder with no test events would pass without proving anything.
+- **Proved the tests can fail:** the WTD-001 rule's logic was temporarily inverted (`and not`). All 4 true positives and both look-alikes then failed (6 failures), as expected. The rule was then restored.
+
+**What went wrong / lessons**
+- pytest treats any function whose name starts with `test_` as a test, so a helper called `test_cases` broke collection. It was renamed `event_cases`.
+- `chainsaw search ... -o <file>` was first pointed at a file **inside the folder being searched**. Chainsaw then tried to read its own half-written output as a log file and stopped. Output now always goes outside the searched folder (`~/wtdl-transfer/`).
+
+## 9 December 2026: `CLAUDE.md` made local-only (PR #9)
+
+**What was done**
+- `CLAUDE.md` holds the working notes for the AI assistant used on this project. It had been pushed to the public repo by accident. It was removed from Git tracking (`git rm --cached`) and added to `.gitignore`, so it stays on the Mac but not on GitHub.
+
+**Decisions**
+- Before deciding, the file's full Git history was searched for IP addresses, passwords, emails and subscription IDs, and none were found. What was exposed is Azure resource names, the region and the admin username. RDP is locked to one IP, so the risk is low. The admin account's password should still be long and unique.
+- **History was not rewritten.** Removing the old versions entirely would need a force push, which the ruleset blocks on purpose, and copies may already be cached. Given the low sensitivity, that wasn't worth it.
+
+**What went wrong / lessons**
+- Moving a tracked file to "ignored" has a trap: when `main` was pulled after the merge, Git deleted the local copy too. It had been backed up outside the repo first and was restored from the backup. Lesson: back up before untracking a file you want to keep.
+
+## 9 December 2026: Step 2.7, continuous integration (PR #10)
+
+**What was done**
+- `.github/workflows/validate.yml` runs on every pull request into `main`, on pushes to `main`, and on demand. It installs the pinned tools on a fresh Linux machine, then runs `sigma check` on every rule and the pytest suite.
+- "Validate rules" was added as a **required status check** in the `protect-main` ruleset, so a pull request can't be merged unless it passes.
+
+**Decisions**
+- **`sigma check --fail-on-issues`:** by default, `sigma check` only fails on rule *errors*, while *issues* (best-practice warnings) still pass. The project rule is 0 errors **and** 0 issues, so the flag is needed.
+- `chainsaw lint` stays a local check. Adding Chainsaw to CI would need a separate download step.
+- "Require branches to be up to date before merging" was left off. With one person committing, it only adds extra clicks.
+
+## 9 December 2026: WTD-002, PowerShell download cradle (PR #11)
+
+**What was done**
+- Rule `posh_ps_download_and_execute_cradle.yml`, on PowerShell script block logging (4104). It alerts when one script block both **downloads** (`DownloadString`, `DownloadData`, `Invoke-WebRequest`, `Invoke-RestMethod`, `iwr`, `irm`) **and executes** (`Invoke-Expression`, `iex`). ATT&CK: T1059.001 (Execution) and T1105 Ingress Tool Transfer (Command and Control). Both were checked on attack.mitre.org; the T1105 page quotes this exact cradle.
+- Simulation `lab/simulations/WTD-002.ps1`: a small web server bound to `127.0.0.1` only (nothing leaves the VM), 5 cradles and 3 look-alikes, each in a child `powershell.exe`.
+- **Result:** lab-validated. All 4 of the cradles that ran were detected, 0 of 4 look-alikes were. One cradle was blocked by Defender (see below).
+
+**Decisions**
+- **4104 rather than Sysmon 1:** script block logging records the code PowerShell actually runs, so it sees a cradle however it was launched (command line, script file or encoded command).
+- **Both halves required** (download *and* execute), because admins download files with PowerShell all the time.
+- **Aliases matched carefully:** a bare `irm ` would also match the end of `-Confirm `, which is common in admin scripts.
+- **Test harness gained the pySigma Windows pipeline.** Without it, a 4104 rule converted to SQL with no "Event ID 4104 in the PowerShell log" condition. The pipeline also made WTD-001's SQL stricter (Event ID 1 must come from the Sysmon log), and its tests still passed.
+
+**What went wrong / lessons**
+- **The simulation could detect itself.** PowerShell logs the whole simulation script as a 4104 event, comments included. The script therefore builds the execute command names from pieces at runtime (`'I' + 'EX'`) and never writes them in full. Its own 4104 event (record 605) became a useful real-world true negative. The trick is also a genuine bypass of the rule, which the README admits.
+- **Microsoft Defender blocked one cradle.** `IEX (Invoke-WebRequest ...).Content` was flagged as `Trojan:Win32/ClickFix.CCB!MTB` and stopped before PowerShell started ("Access is denied"). The logs showed Defender 1116/1117 and three Security 4688 process-creation attempts, but **no Sysmon 1 and no 4104**, so the rule had nothing to see. Defender was left fully on, as the safety rules require, and the test is reported as "not run" rather than as a detection.
+- **The first run stopped at the blocked test.** The script treated every error as fatal, so the remaining cradle and all the look-alikes never ran. It now reports a blocked test and carries on.
+- **An accidental paste became an investigation.** About 7 minutes after the first runs, the logs showed every line of the terminal output being run as commands. Each line was its own 4104 event. Sysmon showed `mode.com` started with the arguments `LastWriteTime Length Name` (from a table header), and `at.exe` started with a line number from an error message. Cause: in the Windows console, **right-click pastes**. Nothing harmful ran, but the rule matched the pasted cradle lines. Those events were excluded, a clean run was exported with a 5-minute window, and the simulation now prints commands with a leading `#`, so pasting them runs nothing.
+- **Triage insight:** after each cradle, PowerShell logged the *downloaded* script as the next 4104 event from the same process, within about 0.3 seconds. An analyst can read the second stage straight from the logs.
+- **Noted for WTD-014:** when the VM boots, Defender logs several 5007 "configuration changed" events as it starts up. They're normal and will need filtering out in the Defender configuration-change rule.
+
+---
+
+## Running list of lessons
+
+- Test every protection after enabling it (the direct-push test that got through).
+- Never point a tool's output at the folder it's reading from.
+- Prove a test can fail before trusting a pass.
+- Tool defaults can be weaker than the project rule (`sigma check` passes on issues by default).
+- Simulations can trigger their own detections. Design around it and keep the result as a true negative.
+- Security controls in the lab (Defender) can stop a test. Report that honestly instead of weakening the control.
+- One terminal window, and copy with Ctrl+C rather than right-click.
+- Set the PR title by hand before squash-merging.
+
+## Open items
+
+- `README.md` status line, updated in the same PR as this log; the full README is Phase 7.
+- PowerShell 7 (`pwsh.exe`) isn't installed on the VM, so neither rule is tested against it.
+- Check whether anyone is on the `protect-main` ruleset's bypass list (GitHub settings). The public API only shows the active rules.
