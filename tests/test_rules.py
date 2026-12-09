@@ -1,7 +1,7 @@
 """Check every detection against its saved test events.
 
 For each folder in detections/<category>/WTD-NNN_<name>/:
-  1. Convert the Sigma rule to SQL with pySigma (SQLite backend, Sysmon pipeline).
+  1. Convert the Sigma rule to SQL with pySigma (SQLite backend, Sysmon + Windows pipelines).
   2. Load each test event into an in-memory SQLite table called `logs`.
   3. Files in tests/true_positive/ must match; files in tests/true_negative/ must not.
 
@@ -17,6 +17,7 @@ import pytest
 from sigma.backends.sqlite import sqliteBackend
 from sigma.collection import SigmaCollection
 from sigma.pipelines.sysmon import sysmon_pipeline
+from sigma.pipelines.windows import windows_logsource_pipeline
 
 REPO = Path(__file__).resolve().parent.parent
 DETECTIONS = sorted(p for p in (REPO / "detections").glob("*/WTD-*") if p.is_dir())
@@ -31,7 +32,10 @@ def rule_file(folder):
 def to_sql(folder):
     """Return the SQL queries pySigma generates for the folder's rule."""
     rules = SigmaCollection.from_yaml(rule_file(folder).read_text(encoding="utf-8"))
-    return sqliteBackend(processing_pipeline=sysmon_pipeline()).convert(rules)
+    # Sysmon pipeline: e.g. process_creation -> EventID 1.
+    # Windows pipeline: adds the Channel, and e.g. ps_script -> PowerShell EventID 4104.
+    pipeline = sysmon_pipeline() + windows_logsource_pipeline()
+    return sqliteBackend(processing_pipeline=pipeline).convert(rules)
 
 
 def matches(queries, event):
