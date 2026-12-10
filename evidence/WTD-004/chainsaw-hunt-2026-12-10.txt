@@ -1,0 +1,193 @@
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬─────────────────────────┬───────┬──────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │       detections        │ count │  Event.System.Provider   │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:57:17 │ ‣ Office Application or │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4512      │ wtdl-win01 │ Image: C:\Windows\System32\cmd.exe       │
+│                     │ Script Host Starts a    │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │ Shell                   │       │                          │          │           │            │ Description: Windows Command Processor   │
+│                     │                         │       │                          │          │           │            │ OriginalFileName: Cmd.Exe                │
+│                     │                         │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                         │       │                          │          │           │            │ ParentCommandLine: '"C:\Windows\System32 │
+│                     │                         │       │                          │          │           │            │ \wscript.exe" //B //Nologo "C:\lab\WTDL- │
+│                     │                         │       │                          │          │           │            │ Test-WTD-004\WTDL-Test-wscript-cmd.js"'  │
+│                     │                         │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                         │       │                          │          │           │            │ ystem                                    │
+│                     │                         │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                         │       │                          │          │           │            │ ParentProcessId: 7320                    │
+│                     │                         │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                         │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                         │       │                          │          │           │            │ 0000000                                  │
+│                     │                         │       │                          │          │           │            │ Hashes: SHA256=64AFC6DB3AAD1289533662E2D │
+│                     │                         │       │                          │          │           │            │ 79E27DD55C7DCDB8CD918B08E145AD82AD5ACB4  │
+│                     │                         │       │                          │          │           │            │ ParentProcessGuid: E7215E56-A1AC-6B1A-70 │
+│                     │                         │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                         │       │                          │          │           │            │ ProcessId: 5716                          │
+│                     │                         │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-A1AD-6B1A-7101-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\cmd.e │
+│                     │                         │       │                          │          │           │            │ xe" /c echo WTDL-Test WTD-004 chain: wsc │
+│                     │                         │       │                          │          │           │            │ ript-cmd'                                │
+│                     │                         │       │                          │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                         │       │                          │          │           │            │ 60101.0800)                              │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                         │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                         │       │                          │          │           │            │ ParentImage: C:\Windows\System32\wscript │
+│                     │                         │       │                          │          │           │            │ .exe                                     │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 12:57:17.156         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:57:19 │ ‣ Office Application or │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4516      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ Script Host Starts a    │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ Shell                   │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │                         │       │                          │          │           │            │ Description: Windows PowerShell 5.1      │
+│                     │                         │       │                          │          │           │            │ OriginalFileName: PowerShell.EXE         │
+│                     │                         │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                         │       │                          │          │           │            │ ParentCommandLine: '"C:\Windows\System32 │
+│                     │                         │       │                          │          │           │            │ \cscript.exe" //B //Nologo "C:\lab\WTDL- │
+│                     │                         │       │                          │          │           │            │ Test-WTD-004\WTDL-Test-cscript-powershel │
+│                     │                         │       │                          │          │           │            │ l.js"'                                   │
+│                     │                         │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                         │       │                          │          │           │            │ ystem                                    │
+│                     │                         │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                         │       │                          │          │           │            │ ParentProcessId: 5248                    │
+│                     │                         │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                         │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                         │       │                          │          │           │            │ 0000000                                  │
+│                     │                         │       │                          │          │           │            │ Hashes: SHA256=C604343DBC68F6C3816CB9595 │
+│                     │                         │       │                          │          │           │            │ EF86CB39FDFBF5EE60342CA5349C9324767497E  │
+│                     │                         │       │                          │          │           │            │ ParentProcessGuid: E7215E56-A1AF-6B1A-73 │
+│                     │                         │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                         │       │                          │          │           │            │ ProcessId: 7492                          │
+│                     │                         │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-A1AF-6B1A-7501-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\Windo │
+│                     │                         │       │                          │          │           │            │ wsPowerShell\v1.0\powershell.exe" -NoPro │
+│                     │                         │       │                          │          │           │            │ file -Command Write-Output WTDL-Test-WTD │
+│                     │                         │       │                          │          │           │            │ -004-chain-cscript-powershell'           │
+│                     │                         │       │                          │          │           │            │ FileVersion: 10.0.26100.33822 (WinBuild. │
+│                     │                         │       │                          │          │           │            │ 160101.0800)                             │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                         │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                         │       │                          │          │           │            │ ParentImage: C:\Windows\System32\cscript │
+│                     │                         │       │                          │          │           │            │ .exe                                     │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 12:57:19.152         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:57:21 │ ‣ Office Application or │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4521      │ wtdl-win01 │ Image: C:\Windows\System32\cmd.exe       │
+│                     │ Script Host Starts a    │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │ Shell                   │       │                          │          │           │            │ Description: Windows Command Processor   │
+│                     │                         │       │                          │          │           │            │ OriginalFileName: Cmd.Exe                │
+│                     │                         │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                         │       │                          │          │           │            │ ParentCommandLine: '"C:\lab\WTDL-Test-WT │
+│                     │                         │       │                          │          │           │            │ D-004\WINWORD.EXE" -NoProfile -Command " │
+│                     │                         │       │                          │          │           │            │ Start-Process -FilePath cmd.exe -Argumen │
+│                     │                         │       │                          │          │           │            │ tList ''/c echo WTDL-Test WTD-004 chain: │
+│                     │                         │       │                          │          │           │            │  word-cmd'' -Wait -WindowStyle Hidden"'  │
+│                     │                         │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                         │       │                          │          │           │            │ ystem                                    │
+│                     │                         │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                         │       │                          │          │           │            │ ParentProcessId: 740                     │
+│                     │                         │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                         │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                         │       │                          │          │           │            │ 0000000                                  │
+│                     │                         │       │                          │          │           │            │ Hashes: SHA256=64AFC6DB3AAD1289533662E2D │
+│                     │                         │       │                          │          │           │            │ 79E27DD55C7DCDB8CD918B08E145AD82AD5ACB4  │
+│                     │                         │       │                          │          │           │            │ ParentProcessGuid: E7215E56-A1B1-6B1A-77 │
+│                     │                         │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                         │       │                          │          │           │            │ ProcessId: 1444                          │
+│                     │                         │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-A1B1-6B1A-7901-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ CommandLine: '"C:\Windows\system32\cmd.e │
+│                     │                         │       │                          │          │           │            │ xe" /c echo WTDL-Test WTD-004 chain: wor │
+│                     │                         │       │                          │          │           │            │ d-cmd'                                   │
+│                     │                         │       │                          │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                         │       │                          │          │           │            │ 60101.0800)                              │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                         │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                         │       │                          │          │           │            │ ParentImage: C:\lab\WTDL-Test-WTD-004\WI │
+│                     │                         │       │                          │          │           │            │ NWORD.EXE                                │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 12:57:21.515         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:57:24 │ ‣ Office Application or │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4525      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ Script Host Starts a    │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ Shell                   │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │                         │       │                          │          │           │            │ Description: Windows PowerShell 5.1      │
+│                     │                         │       │                          │          │           │            │ OriginalFileName: PowerShell.EXE         │
+│                     │                         │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                         │       │                          │          │           │            │ ParentCommandLine: '"C:\lab\WTDL-Test-WT │
+│                     │                         │       │                          │          │           │            │ D-004\EXCEL.EXE" -NoProfile -Command "St │
+│                     │                         │       │                          │          │           │            │ art-Process -FilePath powershell.exe -Ar │
+│                     │                         │       │                          │          │           │            │ gumentList ''-NoProfile -Command Write-O │
+│                     │                         │       │                          │          │           │            │ utput WTDL-Test-WTD-004-chain-excel-powe │
+│                     │                         │       │                          │          │           │            │ rshell'' -Wait -WindowStyle Hidden"'     │
+│                     │                         │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                         │       │                          │          │           │            │ ystem                                    │
+│                     │                         │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                         │       │                          │          │           │            │ ParentProcessId: 6752                    │
+│                     │                         │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                         │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                         │       │                          │          │           │            │ 0000000                                  │
+│                     │                         │       │                          │          │           │            │ Hashes: SHA256=C604343DBC68F6C3816CB9595 │
+│                     │                         │       │                          │          │           │            │ EF86CB39FDFBF5EE60342CA5349C9324767497E  │
+│                     │                         │       │                          │          │           │            │ ParentProcessGuid: E7215E56-A1B4-6B1A-7B │
+│                     │                         │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                         │       │                          │          │           │            │ ProcessId: 5656                          │
+│                     │                         │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-A1B4-6B1A-7D01-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\Windo │
+│                     │                         │       │                          │          │           │            │ wsPowerShell\v1.0\powershell.exe" -NoPro │
+│                     │                         │       │                          │          │           │            │ file -Command Write-Output WTDL-Test-WTD │
+│                     │                         │       │                          │          │           │            │ -004-chain-excel-powershell'             │
+│                     │                         │       │                          │          │           │            │ FileVersion: 10.0.26100.33822 (WinBuild. │
+│                     │                         │       │                          │          │           │            │ 160101.0800)                             │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                         │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                         │       │                          │          │           │            │ ParentImage: C:\lab\WTDL-Test-WTD-004\EX │
+│                     │                         │       │                          │          │           │            │ CEL.EXE                                  │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 12:57:24.578         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:57:27 │ ‣ Office Application or │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4529      │ wtdl-win01 │ Image: C:\Windows\System32\wscript.exe   │
+│                     │ Script Host Starts a    │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │ Shell                   │       │                          │          │           │            │ Description: Microsoft ® Windows Based S │
+│                     │                         │       │                          │          │           │            │ cript Host                               │
+│                     │                         │       │                          │          │           │            │ OriginalFileName: wscript.exe            │
+│                     │                         │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                         │       │                          │          │           │            │ ParentCommandLine: '"C:\lab\WTDL-Test-WT │
+│                     │                         │       │                          │          │           │            │ D-004\WINWORD.EXE" -NoProfile -Command " │
+│                     │                         │       │                          │          │           │            │ Start-Process -FilePath wscript.exe -Arg │
+│                     │                         │       │                          │          │           │            │ umentList ''//B //Nologo C:\lab\WTDL-Tes │
+│                     │                         │       │                          │          │           │            │ t-WTD-004\WTDL-Test-no-child.js WTDL-Tes │
+│                     │                         │       │                          │          │           │            │ t-WTD-004-chain-word-wscript'' -Wait"'   │
+│                     │                         │       │                          │          │           │            │ Product: Microsoft ® Windows Script Host │
+│                     │                         │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                         │       │                          │          │           │            │ ParentProcessId: 3936                    │
+│                     │                         │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                         │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                         │       │                          │          │           │            │ 0000000                                  │
+│                     │                         │       │                          │          │           │            │ Hashes: SHA256=C34AD1BDF194D4089E8DA5F3F │
+│                     │                         │       │                          │          │           │            │ 954E43C873BF2A148F484FD9CFA3FA4B84E9A8E  │
+│                     │                         │       │                          │          │           │            │ ParentProcessGuid: E7215E56-A1B7-6B1A-7F │
+│                     │                         │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                         │       │                          │          │           │            │ ProcessId: 4576                          │
+│                     │                         │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-A1B7-6B1A-8101-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ CommandLine: '"C:\Windows\system32\wscri │
+│                     │                         │       │                          │          │           │            │ pt.exe" //B //Nologo C:\lab\WTDL-Test-WT │
+│                     │                         │       │                          │          │           │            │ D-004\WTDL-Test-no-child.js WTDL-Test-WT │
+│                     │                         │       │                          │          │           │            │ D-004-chain-word-wscript'                │
+│                     │                         │       │                          │          │           │            │ FileVersion: 10.0.26100.33648            │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                         │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                         │       │                          │          │           │            │ ParentImage: C:\lab\WTDL-Test-WTD-004\WI │
+│                     │                         │       │                          │          │           │            │ NWORD.EXE                                │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 12:57:27.635         │
+└─────────────────────┴─────────────────────────┴───────┴──────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘

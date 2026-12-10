@@ -18,6 +18,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 9 Dec 2026 | WTD-002 PowerShell download cradle, lab-validated | #11 |
 | 9 Dec 2026 | This development log; README status updated | #12 |
 | 10 Dec 2026 | WTD-003 Cmd.exe discovery command chain, lab-validated | #13 |
+| 10 Dec 2026 | WTD-004 Office or script host starts a shell, lab-validated (Office simulated) | #14 |
 
 ---
 
@@ -153,6 +154,24 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Nothing broke this time. The WTD-002 lessons (one window, a 5-minute export, `#`-prefixed printed commands, carrying on after a failed test) made the run clean first time.
 - The home IP had changed, so RDP was blocked. Starting the VM doesn't depend on the IP (it goes through Azure); only the `Allow-RDP-MyIP` firewall rule needed updating. The IP itself is kept out of the repo.
 
+## 10 December 2026: WTD-004, Office application or script host starts a shell (PR #14)
+
+**What was done**
+- Rule `proc_creation_win_office_script_host_spawn_shell.yml`, on Sysmon 1. It alerts when an Office application starts `cmd.exe`, PowerShell or a script host, or when a Windows Script Host program (`wscript.exe`, `cscript.exe`, `mshta.exe`) starts `cmd.exe` or PowerShell. ATT&CK: T1204.002 User Execution: Malicious File, plus T1059.001, T1059.003 and T1059.007, all checked on attack.mitre.org.
+- Simulation `lab/simulations/WTD-004.ps1`: 5 true positives and 4 look-alikes, all from a temporary `C:\lab\WTDL-Test-WTD-004\` folder that's deleted at the end.
+- **Result:** lab-validated, with 5 of 5 true positives detected and 0 of 5 look-alikes. Defender raised nothing.
+
+**Decisions**
+- **Office isn't installed on the VM**, and it needs a licence, so the Office parents were **simulated**: copies of `powershell.exe` renamed `WINWORD.EXE` and `EXCEL.EXE` started the children. This proves the rule's logic (Sysmon records `ParentImage ...\WINWORD.EXE`) but not real Office behaviour, and the README says so in the header, the testing section and the limitations. The script-host parents (`wscript.exe`, `cscript.exe` running real `.js` files) were tested for real.
+- Sysmon recorded the stand-ins' `OriginalFileName` as `PowerShell.EXE`, so the simulated parents are identifiable in the evidence, not hidden.
+- The stand-in being *started* (`powershell.exe → WINWORD.EXE`, a renamed PowerShell as the child) was kept as an edge-case true negative. It has a shell child by `OriginalFileName`, but the wrong kind of parent.
+- Script host → script host was left out of the rule: logon scripts sometimes do this legitimately, and the dangerous step is the shell that follows.
+- Sysmon 1 doesn't record the parent's `OriginalFileName`, so a renamed script host can't be recognised as a parent. Recorded as a limitation.
+
+**What went wrong / lessons**
+- Nothing broke. `wscript.exe //B` (batch mode) was used so that a script error can't open a pop-up and stall the simulation.
+- Lesson: when the real software isn't available, a clearly labelled stand-in still tests the rule logic, as long as the write-up never claims more than that.
+
 ---
 
 ## Running list of lessons
@@ -167,6 +186,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Set the PR title by hand before squash-merging.
 - Check that every tool in the chain supports a Sigma feature before designing around it ("2 of" isn't supported).
 - Run known gaps in the lab as well, so a limitation is measured rather than assumed.
+- A labelled stand-in can test rule logic when the real software isn't available, but never claim it tested the real thing.
 
 ## Open items
 
