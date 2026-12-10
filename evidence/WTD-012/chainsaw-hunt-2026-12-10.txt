@@ -1,0 +1,80 @@
+
+ ██████╗██╗  ██╗ █████╗ ██╗███╗   ██╗███████╗ █████╗ ██╗    ██╗
+██╔════╝██║  ██║██╔══██╗██║████╗  ██║██╔════╝██╔══██╗██║    ██║
+██║     ███████║███████║██║██╔██╗ ██║███████╗███████║██║ █╗ ██║
+██║     ██╔══██║██╔══██║██║██║╚██╗██║╚════██║██╔══██║██║███╗██║
+╚██████╗██║  ██║██║  ██║██║██║ ╚████║███████║██║  ██║╚███╔███╔╝
+ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝
+    By WithSecure Countercept (@FranticTyping, @AlexKornitzer)
+
+[+] Loading detection rules from: detections/privilege-escalation/WTD-012_local-account-creation/win_security_local_user_account_created.yml
+[+] Loaded 1 detection rules
+[+] Loading forensic artefacts from: /Users/euan/wtdl-transfer/20261210-211451 (extensions: .evt, .evtx)
+[+] Loaded 6 forensic artefacts (1.4 MiB)
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬──────────────────────────────┬───────┬─────────────────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │          detections          │ count │        Event.System.Provider        │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼──────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 21:14:08 │ ‣ Local User Account Created │ 1     │ Microsoft-Windows-Security-Auditing │ 4720     │ 14400     │ wtdl-win01 │ UserWorkstations: '%%1793'               │
+│                     │                              │       │                                     │          │           │            │ PrivilegeList: '-'                       │
+│                     │                              │       │                                     │          │           │            │ OldUacValue: '0x0'                       │
+│                     │                              │       │                                     │          │           │            │ NewUacValue: '0x15'                      │
+│                     │                              │       │                                     │          │           │            │ UserPrincipalName: '-'                   │
+│                     │                              │       │                                     │          │           │            │ TargetDomainName: wtdl-win01             │
+│                     │                              │       │                                     │          │           │            │ LogonHours: '%%1797'                     │
+│                     │                              │       │                                     │          │           │            │ ScriptPath: '%%1793'                     │
+│                     │                              │       │                                     │          │           │            │ PasswordLastSet: '%%1794'                │
+│                     │                              │       │                                     │          │           │            │ UserParameters: '%%1793'                 │
+│                     │                              │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                              │       │                                     │          │           │            │ ProfilePath: '%%1793'                    │
+│                     │                              │       │                                     │          │           │            │ AllowedToDelegateTo: '-'                 │
+│                     │                              │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                              │       │                                     │          │           │            │ HomePath: '%%1793'                       │
+│                     │                              │       │                                     │          │           │            │ AccountExpires: '%%1794'                 │
+│                     │                              │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                              │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                              │       │                                     │          │           │            │ DisplayName: '%%1793'                    │
+│                     │                              │       │                                     │          │           │            │ HomeDirectory: '%%1793'                  │
+│                     │                              │       │                                     │          │           │            │ TargetUserName: WTDL-Test-WTD-012a       │
+│                     │                              │       │                                     │          │           │            │ UserAccountControl: "\r\n\t\t%%2080\r\n\ │
+│                     │                              │       │                                     │          │           │            │ t\t%%2082\r\n\t\t%%2084"                 │
+│                     │                              │       │                                     │          │           │            │ SidHistory: '-'                          │
+│                     │                              │       │                                     │          │           │            │ TargetSid: S-1-5-21-3366361186-165632035 │
+│                     │                              │       │                                     │          │           │            │ 2-3700686338-1002                        │
+│                     │                              │       │                                     │          │           │            │ SamAccountName: WTDL-Test-WTD-012a       │
+│                     │                              │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                              │       │                                     │          │           │            │ PrimaryGroupId: '513'                    │
+├─────────────────────┼──────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 21:14:09 │ ‣ Local User Account Created │ 1     │ Microsoft-Windows-Security-Auditing │ 4720     │ 14406     │ wtdl-win01 │ UserWorkstations: '%%1793'               │
+│                     │                              │       │                                     │          │           │            │ PrivilegeList: '-'                       │
+│                     │                              │       │                                     │          │           │            │ OldUacValue: '0x0'                       │
+│                     │                              │       │                                     │          │           │            │ NewUacValue: '0x15'                      │
+│                     │                              │       │                                     │          │           │            │ UserPrincipalName: '-'                   │
+│                     │                              │       │                                     │          │           │            │ TargetDomainName: wtdl-win01             │
+│                     │                              │       │                                     │          │           │            │ LogonHours: '%%1797'                     │
+│                     │                              │       │                                     │          │           │            │ ScriptPath: '%%1793'                     │
+│                     │                              │       │                                     │          │           │            │ PasswordLastSet: '%%1794'                │
+│                     │                              │       │                                     │          │           │            │ UserParameters: '%%1793'                 │
+│                     │                              │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                              │       │                                     │          │           │            │ ProfilePath: '%%1793'                    │
+│                     │                              │       │                                     │          │           │            │ AllowedToDelegateTo: '-'                 │
+│                     │                              │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                              │       │                                     │          │           │            │ HomePath: '%%1793'                       │
+│                     │                              │       │                                     │          │           │            │ AccountExpires: '%%1794'                 │
+│                     │                              │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                              │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                              │       │                                     │          │           │            │ DisplayName: '%%1793'                    │
+│                     │                              │       │                                     │          │           │            │ HomeDirectory: '%%1793'                  │
+│                     │                              │       │                                     │          │           │            │ TargetUserName: WTDL-Test-WTD-012b       │
+│                     │                              │       │                                     │          │           │            │ UserAccountControl: "\r\n\t\t%%2080\r\n\ │
+│                     │                              │       │                                     │          │           │            │ t\t%%2082\r\n\t\t%%2084"                 │
+│                     │                              │       │                                     │          │           │            │ SidHistory: '-'                          │
+│                     │                              │       │                                     │          │           │            │ TargetSid: S-1-5-21-3366361186-165632035 │
+│                     │                              │       │                                     │          │           │            │ 2-3700686338-1003                        │
+│                     │                              │       │                                     │          │           │            │ SamAccountName: WTDL-Test-WTD-012b       │
+│                     │                              │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                              │       │                                     │          │           │            │ PrimaryGroupId: '513'                    │
+└─────────────────────┴──────────────────────────────┴───────┴─────────────────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘
+
+[+] 2 Detections found on 2 documents
