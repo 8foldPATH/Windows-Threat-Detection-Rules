@@ -1,0 +1,54 @@
+# Defender events 1116 (malware detected) and 1117 (action taken) from the WTD-011 export 20261210-204707
+
+## EventID 1116
+      SystemTime: 2026-12-10T20:46:11.271944Z
+    Threat Name: Trojan:Win32/RegistryExfil.A
+    Category Name: Trojan
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-011\reg.exe save HKLM\SAM C:\lab\WTDL-Test-WTD-011\sam.save
+    Action Name: Not Applicable
+      SystemTime: 2026-12-10T20:46:17.143064Z
+    Threat Name: Trojan:Win32/RegistryExfil.A
+    Category Name: Trojan
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-011\reg.exe save HKLM\SECURITY C:\lab\WTDL-Test-WTD-011\security.save
+    Action Name: Not Applicable
+      SystemTime: 2026-12-10T20:46:22.985543Z
+    Threat Name: Trojan:Win32/RegistryExfil.A
+    Category Name: Trojan
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-011\reg.exe save HKLM\SECURITY C:\lab\WTDL-Test-WTD-011\security.save
+    Action Name: Not Applicable
+      SystemTime: 2026-12-10T20:46:32.489014Z
+    Threat Name: Trojan:Win32/RegistryExfil.A
+    Category Name: Trojan
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\Windows\System32\reg.exe save HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation C:\lab\WTDL-Test-WTD-011\timezone.save /y
+    Action Name: Not Applicable
+
+## EventID 1117
+      SystemTime: 2026-12-10T20:46:22.980121Z
+    Threat Name: Trojan:Win32/RegistryExfil.A
+    Category Name: Trojan
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-011\reg.exe save HKLM\SAM C:\lab\WTDL-Test-WTD-011\sam.save
+    Action Name: Remove
+      SystemTime: 2026-12-10T20:46:29.582298Z
+    Threat Name: Trojan:Win32/RegistryExfil.A
+    Category Name: Trojan
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-011\reg.exe save HKLM\SECURITY C:\lab\WTDL-Test-WTD-011\security.save
+    Action Name: Remove
+      SystemTime: 2026-12-10T20:46:43.927715Z
+    Threat Name: Trojan:Win32/RegistryExfil.A
+    Category Name: Trojan
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\Windows\System32\reg.exe save HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation C:\lab\WTDL-Test-WTD-011\timezone.save /y
+    Action Name: Remove

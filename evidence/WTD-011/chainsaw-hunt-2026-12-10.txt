@@ -1,0 +1,117 @@
+
+ ██████╗██╗  ██╗ █████╗ ██╗███╗   ██╗███████╗ █████╗ ██╗    ██╗
+██╔════╝██║  ██║██╔══██╗██║████╗  ██║██╔════╝██╔══██╗██║    ██║
+██║     ███████║███████║██║██╔██╗ ██║███████╗███████║██║ █╗ ██║
+██║     ██╔══██║██╔══██║██║██║╚██╗██║╚════██║██╔══██║██║███╗██║
+╚██████╗██║  ██║██║  ██║██║██║ ╚████║███████║██║  ██║╚███╔███╔╝
+ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝
+    By WithSecure Countercept (@FranticTyping, @AlexKornitzer)
+
+[+] Loading detection rules from: detections/credential-access/WTD-011_sam-hive-dump/proc_creation_win_reg_save_sam_security_hive.yml
+[+] Loaded 1 detection rules
+[+] Loading forensic artefacts from: /Users/euan/wtdl-transfer/20261210-204707 (extensions: .evtx, .evt)
+[+] Loaded 6 forensic artefacts (1.4 MiB)
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬────────────────────────────┬───────┬─────────────────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │         detections         │ count │        Event.System.Provider        │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:46:11 │ ‣ SAM or SECURITY Registry │ 1     │ Microsoft-Windows-Security-Auditing │ 4688     │ 14325     │ wtdl-win01 │ TokenElevationType: '%%1936'             │
+│                     │ Hive Saved to a File       │       │                                     │          │           │            │ TargetDomainName: '-'                    │
+│                     │                            │       │                                     │          │           │            │ NewProcessId: '0x1be8'                   │
+│                     │                            │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                            │       │                                     │          │           │            │ ParentProcessName: C:\Windows\System32\c │
+│                     │                            │       │                                     │          │           │            │ md.exe                                   │
+│                     │                            │       │                                     │          │           │            │ TargetLogonId: '0x0'                     │
+│                     │                            │       │                                     │          │           │            │ NewProcessName: C:\lab\WTDL-Test-WTD-011 │
+│                     │                            │       │                                     │          │           │            │ \reg.exe                                 │
+│                     │                            │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                            │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                            │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                            │       │                                     │          │           │            │ ProcessId: '0xe68'                       │
+│                     │                            │       │                                     │          │           │            │ CommandLine: C:\lab\WTDL-Test-WTD-011\re │
+│                     │                            │       │                                     │          │           │            │ g.exe save HKLM\SAM C:\lab\WTDL-Test-WTD │
+│                     │                            │       │                                     │          │           │            │ -011\sam.save                            │
+│                     │                            │       │                                     │          │           │            │ TargetUserName: '-'                      │
+│                     │                            │       │                                     │          │           │            │ MandatoryLabel: S-1-16-12288             │
+│                     │                            │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                            │       │                                     │          │           │            │ TargetUserSid: S-1-0-0                   │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:46:17 │ ‣ SAM or SECURITY Registry │ 1     │ Microsoft-Windows-Security-Auditing │ 4688     │ 14328     │ wtdl-win01 │ TokenElevationType: '%%1936'             │
+│                     │ Hive Saved to a File       │       │                                     │          │           │            │ TargetDomainName: '-'                    │
+│                     │                            │       │                                     │          │           │            │ NewProcessId: '0xe14'                    │
+│                     │                            │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                            │       │                                     │          │           │            │ ParentProcessName: C:\Windows\System32\c │
+│                     │                            │       │                                     │          │           │            │ md.exe                                   │
+│                     │                            │       │                                     │          │           │            │ TargetLogonId: '0x0'                     │
+│                     │                            │       │                                     │          │           │            │ NewProcessName: C:\lab\WTDL-Test-WTD-011 │
+│                     │                            │       │                                     │          │           │            │ \reg.exe                                 │
+│                     │                            │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                            │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                            │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                            │       │                                     │          │           │            │ ProcessId: '0xe68'                       │
+│                     │                            │       │                                     │          │           │            │ CommandLine: C:\lab\WTDL-Test-WTD-011\re │
+│                     │                            │       │                                     │          │           │            │ g.exe save HKLM\SECURITY C:\lab\WTDL-Tes │
+│                     │                            │       │                                     │          │           │            │ t-WTD-011\security.save                  │
+│                     │                            │       │                                     │          │           │            │ TargetUserName: '-'                      │
+│                     │                            │       │                                     │          │           │            │ MandatoryLabel: S-1-16-12288             │
+│                     │                            │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                            │       │                                     │          │           │            │ TargetUserSid: S-1-0-0                   │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:46:22 │ ‣ SAM or SECURITY Registry │ 1     │ Microsoft-Windows-Security-Auditing │ 4688     │ 14329     │ wtdl-win01 │ TokenElevationType: '%%1936'             │
+│                     │ Hive Saved to a File       │       │                                     │          │           │            │ TargetDomainName: '-'                    │
+│                     │                            │       │                                     │          │           │            │ NewProcessId: '0x1ff4'                   │
+│                     │                            │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                            │       │                                     │          │           │            │ ParentProcessName: C:\Windows\System32\c │
+│                     │                            │       │                                     │          │           │            │ md.exe                                   │
+│                     │                            │       │                                     │          │           │            │ TargetLogonId: '0x0'                     │
+│                     │                            │       │                                     │          │           │            │ NewProcessName: C:\lab\WTDL-Test-WTD-011 │
+│                     │                            │       │                                     │          │           │            │ \reg.exe                                 │
+│                     │                            │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                            │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                            │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                            │       │                                     │          │           │            │ ProcessId: '0xe68'                       │
+│                     │                            │       │                                     │          │           │            │ CommandLine: C:\lab\WTDL-Test-WTD-011\re │
+│                     │                            │       │                                     │          │           │            │ g.exe save HKEY_LOCAL_MACHINE\SAM C:\lab │
+│                     │                            │       │                                     │          │           │            │ \WTDL-Test-WTD-011\sam2.save /y          │
+│                     │                            │       │                                     │          │           │            │ TargetUserName: '-'                      │
+│                     │                            │       │                                     │          │           │            │ MandatoryLabel: S-1-16-12288             │
+│                     │                            │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                            │       │                                     │          │           │            │ TargetUserSid: S-1-0-0                   │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:46:22 │ ‣ SAM or SECURITY Registry │ 1     │ Microsoft-Windows-Sysmon            │ 1        │ 5959      │ wtdl-win01 │ Image: C:\lab\WTDL-Test-WTD-011\reg.exe  │
+│                     │ Hive Saved to a File       │       │                                     │          │           │            │ RuleName: '-'                            │
+│                     │                            │       │                                     │          │           │            │ Description: whoami - displays logged on │
+│                     │                            │       │                                     │          │           │            │  user information                        │
+│                     │                            │       │                                     │          │           │            │ OriginalFileName: whoami.exe             │
+│                     │                            │       │                                     │          │           │            │ TerminalSessionId: 2                     │
+│                     │                            │       │                                     │          │           │            │ ParentCommandLine: '"C:\Windows\system32 │
+│                     │                            │       │                                     │          │           │            │ \cmd.exe"'                               │
+│                     │                            │       │                                     │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                            │       │                                     │          │           │            │ ystem                                    │
+│                     │                            │       │                                     │          │           │            │ Company: Microsoft Corporation           │
+│                     │                            │       │                                     │          │           │            │ ParentProcessId: 3688                    │
+│                     │                            │       │                                     │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                            │       │                                     │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                            │       │                                     │          │           │            │ 0000000                                  │
+│                     │                            │       │                                     │          │           │            │ Hashes: SHA256=23240EF9F8B0A9A324110B1C2 │
+│                     │                            │       │                                     │          │           │            │ 331DE31DC1B0E08F5359CB707E51A939AF56CD3  │
+│                     │                            │       │                                     │          │           │            │ ParentProcessGuid: E7215E56-0F85-6B1B-13 │
+│                     │                            │       │                                     │          │           │            │ 04-000000000B00                          │
+│                     │                            │       │                                     │          │           │            │ ProcessId: 8180                          │
+│                     │                            │       │                                     │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                            │       │                                     │          │           │            │ ProcessGuid: E7215E56-0F9E-6B1B-1804-000 │
+│                     │                            │       │                                     │          │           │            │ 000000B00                                │
+│                     │                            │       │                                     │          │           │            │ CommandLine: C:\lab\WTDL-Test-WTD-011\re │
+│                     │                            │       │                                     │          │           │            │ g.exe save HKEY_LOCAL_MACHINE\SAM C:\lab │
+│                     │                            │       │                                     │          │           │            │ \WTDL-Test-WTD-011\sam2.save /y          │
+│                     │                            │       │                                     │          │           │            │ FileVersion: 10.0.26100.1882 (WinBuild.1 │
+│                     │                            │       │                                     │          │           │            │ 60101.0800)                              │
+│                     │                            │       │                                     │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                            │       │                                     │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                            │       │                                     │          │           │            │ IntegrityLevel: High                     │
+│                     │                            │       │                                     │          │           │            │ ParentImage: C:\Windows\System32\cmd.exe │
+│                     │                            │       │                                     │          │           │            │ UtcTime: 2026-12-10 20:46:22.312         │
+└─────────────────────┴────────────────────────────┴───────┴─────────────────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘
+
+[+] 4 Detections found on 4 documents

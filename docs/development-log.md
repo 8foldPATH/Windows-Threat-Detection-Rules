@@ -25,6 +25,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-008 Suspicious file in a Startup folder (Sysmon 11), lab-validated | #18 |
 | 10 Dec 2026 | WTD-009 LSASS opened with memory-reading rights (Sysmon 10): lab stand-in + OTRF dataset | #19 |
 | 10 Dec 2026 | WTD-010 LSASS dump command line (Sysmon 1 / 4688): hand-run lab tests + OTRF dataset | #20 |
+| 10 Dec 2026 | WTD-011 SAM/SECURITY registry hive saved (Sysmon 1 / 4688): stand-in + OTRF datasets | #21 |
 
 ---
 
@@ -292,6 +293,26 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 
 ---
 
+## 10 December 2026: WTD-011, SAM and SECURITY hive dumps (PR #21)
+
+**What was done**
+- Rule `proc_creation_win_reg_save_sam_security_hive.yml`: the command line contains `save` and a SAM or SECURITY hive path. ATT&CK T1003.002 (SAM) and T1003.004 (LSA Secrets), both checked on attack.mitre.org. The SECURITY hive turned out to be a separate sub-technique, so the rule carries both tags.
+- **Lab, by hand (runbook `lab/simulations/WTD-011.md`):** a copy of `whoami.exe` renamed `reg.exe` stood in for the attack, so no hive was ever saved. The real `reg.exe` was used for the look-alikes. Result: 3 of 3 true positives detected (2 on 4688 only, 1 on both logs), and 0 of 3 look-alikes.
+- **Datasets:** OTRF `empire_shell_reg_dump_sam` (a real `reg save HKLM\sam`) was detected. OTRF `cmd_sam_copy_esentutl` (copying the SAM file from a shadow copy) was run to **measure the known gap**: not detected, as designed.
+- Of the two options in the plan (T1003.002 or T1555), T1003.002 was chosen. It's the classic SOC detection, with a clear command line.
+
+**Decisions**
+- **A runbook from the start**, not a script, because of WTD-010's AMSI block.
+- **A stand-in for the true positives**, because a real `reg save HKLM\SAM` writes the password hashes to disk, which is real credential dumping.
+- **SYSTEM hive left out of the rule:** it holds no credentials on its own and backup tools save it. Hive paths are matched whole (`hklm\sam`), not as separate words, to avoid matches on file names such as `C:\samples\`.
+
+**What went wrong / lessons**
+- **Defender and the rule disagree in both directions.** Defender (`Trojan:Win32/RegistryExfil.A`) blocked `HKLM\SAM` and `HKLM\SECURITY`, but **missed `HKEY_LOCAL_MACHINE\SAM`**, which WTD-011 caught. It also **blocked a harmless `reg save` of a SYSTEM time-zone key**, which WTD-011 deliberately ignores. Anti-virus and detection rules are separate layers with different trade-offs.
+- **Again, blocked processes were in 4688 but not Sysmon 1** (3 of them this time), confirming the WTD-010 finding.
+- The user asked for a plain-English explanation of what `sigma check` and `chainsaw lint` actually check, since "both pass" had been said many times without explaining it. Worth including in the final README's "How to run the tests" section.
+
+---
+
 ## Running list of lessons
 
 - Test every protection after enabling it (the direct-push test that got through).
@@ -315,6 +336,8 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - If anti-virus blocks a test script, don't disguise the script: run the commands undisguised and record what was blocked.
 - Collect a second process-creation source (4688): a process blocked at start can appear there and not in Sysmon.
 - Built-in shell commands (`dir`, `echo`) start no process, so they make no process-creation events.
+- Anti-virus signatures and detection rules miss different things: test both and record where they disagree.
+- Measure a known gap with real data (a public dataset) when the lab can't produce it safely.
 
 ## Open items
 
