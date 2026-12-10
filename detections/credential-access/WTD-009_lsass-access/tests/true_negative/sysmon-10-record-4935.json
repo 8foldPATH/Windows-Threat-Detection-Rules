@@ -1,0 +1,17 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "RuleName": "ProcessAccess",
+  "UtcTime": "2026-12-10 14:28:29.970",
+  "SourceProcessGUID": "E7215E56-9C40-6B1A-1100-000000000B00",
+  "SourceProcessId": 664,
+  "SourceThreadId": 524,
+  "SourceImage": "C:\\Windows\\system32\\svchost.exe",
+  "TargetProcessGUID": "E7215E56-9C3F-6B1A-0C00-000000000B00",
+  "TargetProcessId": 804,
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "GrantedAccess": "0x1000",
+  "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+162714|C:\\Windows\\System32\\KERNELBASE.dll+c430b|c:\\windows\\system32\\lsm.dll+ed09|C:\\Windows\\System32\\RPCRT4.dll+d2c53|C:\\Windows\\System32\\RPCRT4.dll+d570e|C:\\Windows\\System32\\RPCRT4.dll+88dcc|C:\\Windows\\System32\\RPCRT4.dll+86677|C:\\Windows\\System32\\RPCRT4.dll+318e4|C:\\Windows\\System32\\RPCRT4.dll+328f8|C:\\Windows\\System32\\RPCRT4.dll+1fa84|C:\\Windows\\System32\\RPCRT4.dll+2fe4c|C:\\Windows\\System32\\RPCRT4.dll+35e4c|C:\\Windows\\System32\\RPCRT4.dll+34fd3|C:\\Windows\\System32\\RPCRT4.dll+33f78|C:\\Windows\\SYSTEM32\\ntdll.dll+869ee|C:\\Windows\\SYSTEM32\\ntdll.dll+84af0|C:\\Windows\\System32\\KERNEL32.DLL+2dd37|C:\\Windows\\SYSTEM32\\ntdll.dll+3f2bc",
+  "SourceUser": "NT AUTHORITY\\SYSTEM",
+  "TargetUser": "NT AUTHORITY\\SYSTEM"
+}

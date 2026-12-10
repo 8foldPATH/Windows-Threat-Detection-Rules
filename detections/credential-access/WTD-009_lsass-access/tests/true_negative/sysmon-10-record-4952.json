@@ -1,0 +1,17 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "RuleName": "ProcessAccess",
+  "UtcTime": "2026-12-10 14:32:36.015",
+  "SourceProcessGUID": "E7215E56-9C42-6B1A-4D00-000000000B00",
+  "SourceProcessId": 3204,
+  "SourceThreadId": 4624,
+  "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MsMpEng.exe",
+  "TargetProcessGUID": "E7215E56-9C3F-6B1A-0C00-000000000B00",
+  "TargetProcessId": 804,
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "GrantedAccess": "0x101000",
+  "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+162714|C:\\Windows\\SYSTEM32\\KERNELBASE.dll+34cd6|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+4bf5df|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+4bf3e5|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+9faabb|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+74a3bd|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+74a24d|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+756a7c|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+756bc8|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+756d25|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+7590ce|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+7142d6|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+474c20|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+6fa9c9|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+708bf0|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+7061f6|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+232d1a|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+21ea41|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+21dec9|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{1F537902-0954-4DAE-A6F1-B37DFB916CCA}\\mpengine.dll+2484c1|C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\mpsvc.dll+2b1c1|C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\mprtp.dll+1181a|C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\mprtp.dll+10da5|C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\mprtp.dll+28522",
+  "SourceUser": "NT AUTHORITY\\SYSTEM",
+  "TargetUser": "NT AUTHORITY\\SYSTEM"
+}

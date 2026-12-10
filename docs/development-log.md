@@ -23,6 +23,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-006 Suspicious service installation (7045), lab-validated | #16 |
 | 10 Dec 2026 | WTD-007 Run key value set to an interpreter or Temp path (Sysmon 13), lab-validated | #17 |
 | 10 Dec 2026 | WTD-008 Suspicious file in a Startup folder (Sysmon 11), lab-validated | #18 |
+| 10 Dec 2026 | WTD-009 LSASS opened with memory-reading rights (Sysmon 10): lab stand-in + OTRF dataset | #19 |
 
 ---
 
@@ -244,6 +245,27 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - I expected the all-users folder to be spelt `StartUp`, but Windows Server 2025 reported `Startup`. Matching is case-insensitive, so it made no difference, but it's another reminder not to rely on exact case.
 - The clean-up deletions don't appear in the logs, because file-deletion logging (Sysmon 23/26) is off in the lab config. That's recorded as a limitation for triage.
 
+## 10 December 2026: WTD-009, LSASS memory access (PR #19)
+
+**What was done**
+- Rule `proc_access_win_lsass_memory_read_access.yml`, the first **credential access** rule and the first on Sysmon 10 (process access). It alerts when `lsass.exe` is opened with a memory-reading access mask (`0x1010`, `0x1410`, `0x1f0fff`, `0x1fffff` and similar). ATT&CK: T1003.001, Credential Access (checked on attack.mitre.org).
+- **Two kinds of validation, because real credential dumping is forbidden in the lab:**
+  - **Lab stand-in:** `lab/simulations/WTD-009.ps1` opens a handle to LSASS and closes it straight away, without reading memory or writing files. Sysmon 10 is logged at the open, which is what the rule checks. Result: 3 of 3 stand-in opens detected, and 0 of 2 harmless opens plus 8 background accesses by Windows and Defender.
+  - **Public dataset:** OTRF Security-Datasets' `empire_mimikatz_logonpasswords` (MIT licence), a real Mimikatz recording from 2020. Result: the real Mimikatz access (`0x1010`) was detected, and the 3 normal accesses weren't.
+- `scripts/otrf_to_test_event.py` converts OTRF's JSON Lines format into the project's flat test events, dropping collector fields such as host names.
+- The plan, including the stand-in idea, was agreed with the user before any code was written, because this is the first credential-access rule.
+
+**Decisions**
+- **Rule on the access mask, not on the source process:** Windows' 188 daily LSASS accesses (27 November baseline) all use `0x1000`, which can't read memory, so the mask alone separates normal from suspicious on this host without exclusions.
+- **`CallTrace` isn't in the rule.** The Mimikatz event's call trace ends in `UNKNOWN(...)` (code running from memory), but so does the lab stand-in's, because PowerShell's .NET code is compiled in memory. It's documented as supporting evidence for triage instead.
+- **Dataset files are kept apart by name** (`otrf-*.json`) and documented with the download URL, the SHA-256 and the licence in `evidence/WTD-009/`.
+
+**What went wrong / lessons**
+- **Predictions corrected by the lab:** I expected .NET's full-access open to show `0x1f0fff`, but Sysmon recorded `0x1f3fff`. A `0x0400` request was recorded as `0x1400`. Sysmon records the rights *granted*, and Windows adds some automatically. Both stayed correct (one is in the list, the other can't read memory), but the comments were fixed to match the evidence.
+- **The dataset converter first kept a list-valued `tags` field**, which SQLite can't store. It was caught before running the tests and added to the dropped fields.
+- **A command was blocked by Claude Code's safety check:** `rm -f $S/*.json`, with `$S` a shell variable, could delete far too much if the variable were empty. Rather than work around it, the regenerated files went into a new, empty folder. Lesson: avoid `rm` with variables, and write to fresh folders instead.
+- **Protection status matters:** on this Server 2025 VM, LSA protection was off (`RunAsPPL` = 0) and Defender's "Block credential stealing from LSASS" ASR rule wasn't configured, so every memory-reading open was allowed and Defender didn't react. This is recorded in the README as both a lab condition and a recommendation.
+
 ---
 
 ## Running list of lessons
@@ -264,9 +286,12 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Before blaming a tool for "0 hits", check the test data actually contains the value being searched for.
 - Confirm a merge is on `origin/main` before deleting branches or starting the next one.
 - Windows doesn't always keep the case you wrote (`RunOnce` became `Runonce`): match case-insensitively.
+- Sysmon records what Windows *granted*, not what was requested: check access masks in real events.
+- When real attacks can't be run safely, combine a harmless stand-in (same event) with a public recording of the real thing, and label each clearly.
 
 ## Open items
 
 - `README.md` status line, updated in the same PR as this log; the full README is Phase 7.
-- PowerShell 7 (`pwsh.exe`) isn't installed on the VM, so neither rule is tested against it.
+- PowerShell 7 (`pwsh.exe`) isn't installed on the VM, so no rule is tested against it.
+- LSA protection is off on the lab VM: whether Sysmon logs refused LSASS opens is untested.
 - Check whether anyone is on the `protect-main` ruleset's bypass list (GitHub settings). The public API only shows the active rules.

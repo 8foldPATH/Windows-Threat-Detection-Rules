@@ -1,0 +1,17 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "TargetProcessId": 804,
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "TargetUser": "NT AUTHORITY\\SYSTEM",
+  "SourceThreadId": 2224,
+  "RuleName": "ProcessAccess",
+  "SourceUser": "wtdl-win01\\labadmin",
+  "GrantedAccess": "0x1f3fff",
+  "SourceProcessGUID": "E7215E56-9DAD-6B1A-1601-000000000B00",
+  "SourceProcessId": 5204,
+  "TargetProcessGUID": "E7215E56-9C3F-6B1A-0C00-000000000B00",
+  "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+162714|C:\\Windows\\System32\\KERNELBASE.dll+34cd6|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\8035c46a9bed0532db5bd8ebf18e3449\\System.ni.dll+350d70|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\8035c46a9bed0532db5bd8ebf18e3449\\System.ni.dll+2cea4e|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\8035c46a9bed0532db5bd8ebf18e3449\\System.ni.dll+2cd5f5|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\8035c46a9bed0532db5bd8ebf18e3449\\System.ni.dll+2b40fe|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\8035c46a9bed0532db5bd8ebf18e3449\\System.ni.dll+2b37c5|UNKNOWN(00007FFDE68E6503)",
+  "UtcTime": "2026-12-10 14:32:36.015",
+  "SourceImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+}

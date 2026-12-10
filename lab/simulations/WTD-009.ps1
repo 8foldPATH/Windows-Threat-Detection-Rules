@@ -17,7 +17,7 @@
     True positives (WTD-009 SHOULD fire on each, if the open is allowed and logged):
       1. OpenProcess(lsass, 0x1010)  - the mask Mimikatz typically uses
       2. OpenProcess(lsass, 0x1410)  - query information + read memory
-      3. .NET Process.Handle on lsass - opens with full access (.NET Framework asks for 0x1f0fff)
+      3. .NET Process.Handle on lsass - full access (Sysmon recorded 0x1f3fff in the lab)
 
     True negatives (WTD-009 should NOT fire):
       4. OpenProcess(lsass, 0x1000)  - query limited information, as Windows itself does
