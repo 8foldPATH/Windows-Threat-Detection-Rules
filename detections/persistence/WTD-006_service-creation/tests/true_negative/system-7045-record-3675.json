@@ -1,0 +1,9 @@
+{
+  "EventID": 7045,
+  "Channel": "System",
+  "ServiceName": "WTDL-Test WTD-006 PowerShell Helper",
+  "ImagePath": "\"C:\\Program Files\\WTDL-Test\\Helper.exe\"",
+  "ServiceType": "user mode service",
+  "StartType": "demand start",
+  "AccountName": "LocalSystem"
+}

@@ -1,0 +1,9 @@
+{
+  "EventID": 7045,
+  "Channel": "System",
+  "ServiceName": "WTDL-Test WTD-006 lookalike-program-files",
+  "ImagePath": "\"C:\\Program Files\\WTDL-Test\\Agent.exe\"",
+  "ServiceType": "user mode service",
+  "StartType": "demand start",
+  "AccountName": "LocalSystem"
+}

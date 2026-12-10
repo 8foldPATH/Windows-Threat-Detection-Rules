@@ -1,0 +1,9 @@
+{
+  "EventID": 7045,
+  "Channel": "System",
+  "ServiceName": "WTDL-Test-WTD-006-tp-cmd",
+  "ImagePath": "C:\\Windows\\System32\\cmd.exe /c echo WTDL-Test WTD-006",
+  "StartType": "demand start",
+  "AccountName": "LocalSystem",
+  "ServiceType": "user mode service"
+}
