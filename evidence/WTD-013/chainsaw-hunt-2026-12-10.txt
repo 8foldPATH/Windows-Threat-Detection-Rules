@@ -1,0 +1,59 @@
+
+ ██████╗██╗  ██╗ █████╗ ██╗███╗   ██╗███████╗ █████╗ ██╗    ██╗
+██╔════╝██║  ██║██╔══██╗██║████╗  ██║██╔════╝██╔══██╗██║    ██║
+██║     ███████║███████║██║██╔██╗ ██║███████╗███████║██║ █╗ ██║
+██║     ██╔══██║██╔══██║██║██║╚██╗██║╚════██║██╔══██║██║███╗██║
+╚██████╗██║  ██║██║  ██║██║██║ ╚████║███████║██║  ██║╚███╔███╔╝
+ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝
+    By WithSecure Countercept (@FranticTyping, @AlexKornitzer)
+
+[+] Loading detection rules from: detections/privilege-escalation/WTD-013_privileged-group-add/win_security_member_added_privileged_local_group.yml
+[+] Loaded 1 detection rules
+[+] Loading forensic artefacts from: /Users/euan/wtdl-transfer/20261210-212935 (extensions: .evt, .evtx)
+[+] Loaded 6 forensic artefacts (408.0 KiB)
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬────────────────────────────────┬───────┬─────────────────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │           detections           │ count │        Event.System.Provider        │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼────────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 21:29:28 │ ‣ Member Added to a Privileged │ 1     │ Microsoft-Windows-Security-Auditing │ 4732     │ 14512     │ wtdl-win01 │ MemberName: '-'                          │
+│                     │ Local Group                    │       │                                     │          │           │            │ MemberSid: S-1-5-21-3366361186-165632035 │
+│                     │                                │       │                                     │          │           │            │ 2-3700686338-1004                        │
+│                     │                                │       │                                     │          │           │            │ PrivilegeList: '-'                       │
+│                     │                                │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                                │       │                                     │          │           │            │ TargetDomainName: Builtin                │
+│                     │                                │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                                │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                                │       │                                     │          │           │            │ TargetUserName: Administrators           │
+│                     │                                │       │                                     │          │           │            │ TargetSid: S-1-5-32-544                  │
+│                     │                                │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                                │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+├─────────────────────┼────────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 21:29:29 │ ‣ Member Added to a Privileged │ 1     │ Microsoft-Windows-Security-Auditing │ 4732     │ 14513     │ wtdl-win01 │ MemberName: '-'                          │
+│                     │ Local Group                    │       │                                     │          │           │            │ MemberSid: S-1-5-21-3366361186-165632035 │
+│                     │                                │       │                                     │          │           │            │ 2-3700686338-1004                        │
+│                     │                                │       │                                     │          │           │            │ PrivilegeList: '-'                       │
+│                     │                                │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                                │       │                                     │          │           │            │ TargetDomainName: Builtin                │
+│                     │                                │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                                │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                                │       │                                     │          │           │            │ TargetUserName: Remote Desktop Users     │
+│                     │                                │       │                                     │          │           │            │ TargetSid: S-1-5-32-555                  │
+│                     │                                │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                                │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+├─────────────────────┼────────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 21:29:30 │ ‣ Member Added to a Privileged │ 1     │ Microsoft-Windows-Security-Auditing │ 4732     │ 14514     │ wtdl-win01 │ MemberName: '-'                          │
+│                     │ Local Group                    │       │                                     │          │           │            │ MemberSid: S-1-5-21-3366361186-165632035 │
+│                     │                                │       │                                     │          │           │            │ 2-3700686338-1004                        │
+│                     │                                │       │                                     │          │           │            │ PrivilegeList: '-'                       │
+│                     │                                │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                                │       │                                     │          │           │            │ TargetDomainName: Builtin                │
+│                     │                                │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                                │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                                │       │                                     │          │           │            │ TargetUserName: Backup Operators         │
+│                     │                                │       │                                     │          │           │            │ TargetSid: S-1-5-32-551                  │
+│                     │                                │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                                │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+└─────────────────────┴────────────────────────────────┴───────┴─────────────────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘
+
+[+] 3 Detections found on 3 documents

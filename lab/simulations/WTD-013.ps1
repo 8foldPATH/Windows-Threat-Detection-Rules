@@ -14,9 +14,11 @@
       3. Add-LocalGroupMember Backup Operators      (S-1-5-32-551)
 
     True negatives (WTD-013 should NOT fire):
-      - Windows adds every new local account to Users (S-1-5-32-545) automatically (4732)
+      - Windows puts every new local account in its hidden primary group "None" (4728, SID -513)
       4. Add-LocalGroupMember WTDL-Test-WTD-013-Group (a custom local group made for the test)
       - Removing the account from each group (4733), and the other account events (4720, 4726...)
+    (Only "net user /add" also adds the account to Users with a 4732; New-LocalUser, used here,
+    doesn't. The lab's real "Users" 4732 from WTD-012 is reused as a true negative instead.)
 
 .NOTES
     Run on the lab VM as labadmin. Then export the logs: & C:\lab\Export-LabLogs.ps1 -Minutes 5
@@ -54,7 +56,7 @@ function Invoke-Step {
 }
 
 try {
-    Write-Host '-- Setup (also logs the automatic add to Users: a true negative) --' -ForegroundColor Cyan
+    Write-Host '-- Setup (also logs the automatic primary-group 4728: a true negative) --' -ForegroundColor Cyan
     Invoke-Step "Create $user (disabled)" "New-LocalUser -Name $user -Password <random>; Disable-LocalUser" {
         $secure = ConvertTo-SecureString (New-RandomPassword) -AsPlainText -Force
         New-LocalUser -Name $user -Password $secure -Description 'WTDL test account, deleted by WTD-013.ps1' | Out-Null
