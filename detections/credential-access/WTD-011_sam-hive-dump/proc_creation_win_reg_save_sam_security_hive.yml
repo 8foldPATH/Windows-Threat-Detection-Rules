@@ -1,0 +1,39 @@
+title: SAM or SECURITY Registry Hive Saved to a File
+id: e4a73542-f4a7-4974-915e-acb3aa674a55
+status: test
+description: |
+    Detects a command line that saves the SAM or SECURITY registry hive to a file, typically with
+    "reg save HKLM\SAM". The SAM hive holds local account password hashes and the SECURITY hive
+    holds LSA secrets (cached domain logons, service account passwords). Attackers copy them, with
+    the SYSTEM hive for its decryption key, and extract the secrets offline. Saving other hives,
+    and reading these hives without saving them, doesn't match.
+references:
+    - https://attack.mitre.org/techniques/T1003/002/
+    - https://attack.mitre.org/techniques/T1003/004/
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-save
+    - https://github.com/OTRF/Security-Datasets
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.credential-access
+    - attack.t1003.002
+    - attack.t1003.004
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_save:
+        CommandLine|contains: 'save'
+    selection_hive:
+        CommandLine|contains:
+            - 'hklm\sam'
+            - 'hklm\security'
+            - 'hkey_local_machine\sam'
+            - 'hkey_local_machine\security'
+            - '\registry\machine\sam'
+            - '\registry\machine\security'
+    condition: selection_save and selection_hive
+falsepositives:
+    - Backup or forensic tools that copy the whole registry, including SAM and SECURITY
+    - Administrators taking registry hive copies during an incident response investigation
+level: high
