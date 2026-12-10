@@ -1,0 +1,45 @@
+title: Memory Dump Command Line Targeting LSASS or Using Comsvcs MiniDump
+id: 7c917e42-db03-4479-81e5-cdb5781d10b5
+status: test
+description: |
+    Detects a process started with a command line that asks for a memory dump in the way
+    credential dumping is usually done: either the built-in comsvcs.dll MiniDump export (by name
+    or by its ordinal #24), which needs no extra tools, or a command line that names lsass
+    together with a dump option such as ProcDump's -ma or -mm, "minidump" or a .dmp file.
+    A dump of lsass.exe holds credential material that can be extracted offline.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/procdump
+    - https://github.com/OTRF/Security-Datasets
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_comsvcs:
+        CommandLine|contains: 'comsvcs'
+    selection_comsvcs_export:
+        CommandLine|contains:
+            - 'MiniDump'
+            - '#24'
+    selection_lsass:
+        CommandLine|contains: 'lsass'
+    selection_dump_option:
+        CommandLine|contains:
+            - ' -ma '
+            - ' /ma '
+            - ' -mm '
+            - ' /mm '
+            - ' -mp '
+            - ' /mp '
+            - 'minidump'
+            - '.dmp'
+    condition: (selection_comsvcs and selection_comsvcs_export) or (selection_lsass and selection_dump_option)
+falsepositives:
+    - Administrators or support staff capturing an LSASS dump for Microsoft support during a crash investigation
+    - Security or forensic tools that collect process dumps as part of incident response
+level: high

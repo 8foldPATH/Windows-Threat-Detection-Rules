@@ -11,7 +11,8 @@ Usage:
       [--match FIELD=TEXT ...]
 
 --match keeps only events whose FIELD contains TEXT (case-insensitive). Repeat it to require
-several matches. Output files are named otrf-<source>-<EventID>-record-<RecordNumber>.json.
+several matches. Output files are named otrf-<source>-<EventID>-record-<RecordNumber>.json
+(or ...-pid-<ProcessId>.json for datasets without RecordNumber).
 
 Run it with "python -I" because the dataset is downloaded, untrusted data.
 """
@@ -56,7 +57,12 @@ def main():
                 if name not in COLLECTOR_FIELDS and name not in flat:
                     flat[name] = value
             source = flat["Channel"].split("/")[0].split("-")[-1].lower()
-            out = args.output_dir / f"otrf-{source}-{flat['EventID']}-record-{event.get('RecordNumber', 'unknown')}.json"
+            # Older OTRF datasets carry RecordNumber; newer ones don't, so fall back to the process ID.
+            if event.get("RecordNumber") is not None:
+                label = f"record-{event['RecordNumber']}"
+            else:
+                label = f"pid-{event.get('ProcessId', 'unknown')}"
+            out = args.output_dir / f"otrf-{source}-{flat['EventID']}-{label}.json"
             out.write_text(json.dumps(flat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"wrote {out}")
             written += 1

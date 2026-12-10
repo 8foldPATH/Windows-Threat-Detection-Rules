@@ -24,6 +24,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-007 Run key value set to an interpreter or Temp path (Sysmon 13), lab-validated | #17 |
 | 10 Dec 2026 | WTD-008 Suspicious file in a Startup folder (Sysmon 11), lab-validated | #18 |
 | 10 Dec 2026 | WTD-009 LSASS opened with memory-reading rights (Sysmon 10): lab stand-in + OTRF dataset | #19 |
+| 10 Dec 2026 | WTD-010 LSASS dump command line (Sysmon 1 / 4688): hand-run lab tests + OTRF dataset | #20 |
 
 ---
 
@@ -268,6 +269,29 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 
 ---
 
+## 10 December 2026: WTD-010, LSASS dump command lines (PR #20)
+
+**What was done**
+- Rule `proc_creation_win_lsass_dump_command_line.yml` (T1003.001, Credential Access, checked on attack.mitre.org). It alerts on `comsvcs` with `MiniDump` or `#24`, or on `lsass` with a dump option (`-ma`, `-mm`, `minidump`, `.dmp`...). It's the command-line partner to WTD-009, which sees the LSASS handle.
+- **Lab tests with harmless targets:** the real `rundll32 comsvcs.dll, MiniDump` command dumped a `ping.exe` started for the purpose, and a copy of `whoami.exe` renamed `procdump.exe` stood in for ProcDump. Result: 4 of 4 true positives detected (2 on Sysmon 1 and 4688, 2 on 4688 only), and 0 of 4 look-alikes.
+- **Public dataset:** OTRF's `psh_lsass_memory_dump_comsvcs`, a real `comsvcs` dump of LSASS from 2020, was detected.
+- **The simulation is a runbook** (`lab/simulations/WTD-010.md`), not a script, for the reason below.
+- `scripts/otrf_to_test_event.py` now names files by process ID when a dataset has no `RecordNumber`.
+- Housekeeping: PR #19 was squash-merged with GitHub's default title ("Feat/wtd 009 lsass access"), not the conventional one. It can't be changed without rewriting `main`'s history, so it stays.
+
+**Decisions**
+- **No disguised script.** Defender's AMSI scan blocked and quarantined the first PowerShell simulation on its text alone (`HackTool:PowerShell/Lsassdump.A`), before anything ran. Building the sensitive words at run time would have got past it, but that's evading a security control: Claude Code's safety check refused the change, and I agreed. Instead the commands were typed by hand into `cmd.exe`, in full, with Defender still checking each process at start. The commands are kept as a runbook.
+- **Only `CommandLine` in the rule, not `Image`**, so renaming `rundll32.exe` or ProcDump doesn't evade it. A side effect: Chainsaw matches 4688 events too, unlike the earlier process-creation rules.
+- **The `comsvcs` pattern doesn't require `lsass`**, because attackers pass the LSASS process ID, not its name.
+
+**What went wrong / lessons**
+- **Defender blocked the ProcDump-style tests at process start** (`HackTool:Win32/DumpLsass.E`), from the command line alone, even though the program was really `whoami`. **Security 4688 logged both attempts, but Sysmon 1 logged neither.** This is the first time the second log source caught something Sysmon didn't, and it's now a documented limitation for Sysmon-only deployments.
+- **Defender allowed `comsvcs MiniDump` against `ping.exe`**, so a 14 MB dump was written. Its detection appears to depend on the target.
+- **`dir` started no process.** It's built into `cmd`, so look-alike 7 logged nothing on the first run. It was re-run as `cmd /c dir`. The re-run's 5-minute export overlapped the first run, so its hunt repeats 4 records already counted. The README says so, so they aren't mistaken for new detections.
+- **A literal `<PID>` in `cmd`** was read as "input from a file called PID", so that `taskkill` failed harmlessly and was re-typed with the number.
+
+---
+
 ## Running list of lessons
 
 - Test every protection after enabling it (the direct-push test that got through).
@@ -288,6 +312,9 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Windows doesn't always keep the case you wrote (`RunOnce` became `Runonce`): match case-insensitively.
 - Sysmon records what Windows *granted*, not what was requested: check access masks in real events.
 - When real attacks can't be run safely, combine a harmless stand-in (same event) with a public recording of the real thing, and label each clearly.
+- If anti-virus blocks a test script, don't disguise the script: run the commands undisguised and record what was blocked.
+- Collect a second process-creation source (4688): a process blocked at start can appear there and not in Sysmon.
+- Built-in shell commands (`dir`, `echo`) start no process, so they make no process-creation events.
 
 ## Open items
 
