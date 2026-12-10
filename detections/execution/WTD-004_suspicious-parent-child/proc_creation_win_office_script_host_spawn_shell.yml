@@ -1,0 +1,61 @@
+title: Office Application or Script Host Starts a Shell
+id: 8b930359-23ee-4fdf-b284-fbc815598b27
+status: test
+description: |
+    Detects a command or script interpreter started by a process that should rarely start one:
+    an Office application (Word, Excel, PowerPoint, Outlook, Access, OneNote) starting cmd.exe,
+    PowerShell or a Windows Script Host program, or a Windows Script Host program (wscript.exe,
+    cscript.exe, mshta.exe) starting cmd.exe or PowerShell. These chains usually mean a user opened
+    a malicious document or double-clicked a malicious script file.
+references:
+    - https://attack.mitre.org/techniques/T1204/002/
+    - https://attack.mitre.org/techniques/T1059/
+    - https://attack.mitre.org/techniques/T1059/007/
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.execution
+    - attack.t1204.002
+    - attack.t1059.001
+    - attack.t1059.003
+    - attack.t1059.007
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent_office:
+        ParentImage|endswith:
+            - '\WINWORD.EXE'
+            - '\EXCEL.EXE'
+            - '\POWERPNT.EXE'
+            - '\OUTLOOK.EXE'
+            - '\MSACCESS.EXE'
+            - '\ONENOTE.EXE'
+    selection_parent_script_host:
+        ParentImage|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+    selection_child_shell:
+        - Image|endswith:
+              - '\cmd.exe'
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'Cmd.Exe'
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_child_script_host:
+        - Image|endswith:
+              - '\wscript.exe'
+              - '\cscript.exe'
+              - '\mshta.exe'
+        - OriginalFileName:
+              - 'wscript.exe'
+              - 'cscript.exe'
+              - 'MSHTA.EXE'
+    condition: (selection_parent_office and 1 of selection_child_*) or (selection_parent_script_host and selection_child_shell)
+falsepositives:
+    - Office add-ins or macros used legitimately by a business that start command-line tools
+    - Logon or admin scripts written in JScript or VBScript that call cmd.exe or PowerShell
+level: high
