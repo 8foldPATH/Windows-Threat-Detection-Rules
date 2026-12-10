@@ -1,0 +1,15 @@
+{
+  "EventID": 4698,
+  "Channel": "Security",
+  "TaskContent": "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n  <RegistrationInfo>\r\n    <Date>2026-12-10T13:51:26</Date>\r\n    <Author>wtdl-win01\\labadmin</Author>\r\n    <URI>\\WTDL-Test-WTD-005-tp-schtasks-mshta</URI>\r\n  </RegistrationInfo>\r\n  <Triggers>\r\n    <TimeTrigger>\r\n      <StartBoundary>2026-12-10T00:00:00</StartBoundary>\r\n      <Enabled>true</Enabled>\r\n    </TimeTrigger>\r\n  </Triggers>\r\n  <Settings>\r\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\r\n    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>\r\n    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>\r\n    <AllowHardTerminate>true</AllowHardTerminate>\r\n    <StartWhenAvailable>false</StartWhenAvailable>\r\n    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>\r\n    <IdleSettings>\r\n      <Duration>PT10M</Duration>\r\n      <WaitTimeout>PT1H</WaitTimeout>\r\n      <StopOnIdleEnd>true</StopOnIdleEnd>\r\n      <RestartOnIdle>false</RestartOnIdle>\r\n    </IdleSettings>\r\n    <AllowStartOnDemand>true</AllowStartOnDemand>\r\n    <Enabled>true</Enabled>\r\n    <Hidden>false</Hidden>\r\n    <RunOnlyIfIdle>false</RunOnlyIfIdle>\r\n    <WakeToRun>false</WakeToRun>\r\n    <ExecutionTimeLimit>PT72H</ExecutionTimeLimit>\r\n    <Priority>7</Priority>\r\n  </Settings>\r\n  <Actions Context=\"Author\">\r\n    <Exec>\r\n      <Command>mshta.exe</Command>\r\n      <Arguments>C:\\Users\\Public\\WTDL-Test-WTD-005.hta</Arguments>\r\n    </Exec>\r\n  </Actions>\r\n  <Principals>\r\n    <Principal id=\"Author\">\r\n      <UserId>wtdl-win01\\labadmin</UserId>\r\n      <LogonType>InteractiveToken</LogonType>\r\n      <RunLevel>LeastPrivilege</RunLevel>\r\n    </Principal>\r\n  </Principals>\r\n</Task>",
+  "FQDN": "wtdl-win01",
+  "SubjectDomainName": "wtdl-win01",
+  "ClientProcessId": 7120,
+  "SubjectUserSid": "S-1-5-21-3366361186-1656320352-3700686338-500",
+  "TaskName": "\\WTDL-Test-WTD-005-tp-schtasks-mshta",
+  "ClientProcessStartKey": 3096224743817689,
+  "SubjectLogonId": "0x857c7",
+  "SubjectUserName": "labadmin",
+  "ParentProcessId": 5204,
+  "RpcCallClientLocality": 0
+}
