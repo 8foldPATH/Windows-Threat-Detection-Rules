@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Make a project copy of Chainsaw's Sigma mapping with fields it is missing.
 
-Chainsaw only matches Sigma fields that are listed in its mapping file. The stock
-v2.13.1 file `sigma-event-logs-all.yml` has no entry for `TaskContent` (the task's XML
-definition in Security event 4698), so rules on that field never match in Chainsaw.
+Chainsaw only matches Sigma fields that are listed in its mapping file, and silently
+returns 0 hits for the rest. The stock v2.13.1 file `sigma-event-logs-all.yml`:
+  - has no entry for `TaskContent` (the task's XML definition in Security event 4698);
+  - maps `NewValue` only to `Event.EventData.NewValue`, but Defender event 5007 calls the
+    field `New Value` (with a space). A second `NewValue` entry pointing at `New Value` is
+    added; Chainsaw then checks both, and the original entry still works for other logs.
 
 This script reads the stock file from your Chainsaw install and writes a patched copy
 next to it. The copy is NOT committed to this repo: Chainsaw is GPL-3.0 licensed and this
@@ -20,16 +23,19 @@ from pathlib import Path
 
 MAPPINGS = Path.home() / "tools" / "chainsaw" / "mappings"
 
-# (field to add, the existing field it goes after). Every entry is hidden from table output.
+# (Sigma field, the existing field it goes after, event field it maps to).
+# Every entry is hidden from table output.
 EXTRA_FIELDS = [
-    ("TaskContent", "TaskName"),  # Security 4698: needed by WTD-005
+    ("TaskContent", "TaskName", "TaskContent"),  # Security 4698: needed by WTD-005
+    ("NewValue", "NewValue", "New Value"),  # Defender 5007: needed by WTD-014
 ]
 
 
-def add_field(lines, field, after):
+def add_field(lines, field, after, target):
     """Insert a field mapping after the `after` field's block. Return the new lines."""
-    if any(line.strip() == f"- from: {field}" for line in lines):
-        return lines  # already present
+    for i, line in enumerate(lines[:-1]):
+        if line.strip() == f"- from: {field}" and lines[i + 1].strip() == f"to: Event.EventData.{target}":
+            return lines  # already present
     start = next(
         (i for i, line in enumerate(lines) if line.strip() == f"- from: {after}"), None
     )
@@ -42,7 +48,7 @@ def add_field(lines, field, after):
         end += 1
     block = [
         f"{indent}- from: {field}",
-        f"{indent}  to: Event.EventData.{field}",
+        f"{indent}  to: Event.EventData.{target}",
         f"{indent}  visible: false",
     ]
     return lines[:end] + block + lines[end:]
@@ -55,12 +61,12 @@ def main():
     args = parser.parse_args()
 
     lines = args.source.read_text(encoding="utf-8").split("\n")
-    for field, after in EXTRA_FIELDS:
-        lines = add_field(lines, field, after)
+    for field, after, target in EXTRA_FIELDS:
+        lines = add_field(lines, field, after, target)
     args.output.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {args.output}")
-    for field, _ in EXTRA_FIELDS:
-        print(f"  added field: {field}")
+    for field, _, target in EXTRA_FIELDS:
+        print(f"  added field: {field} -> {target}")
     return 0
 
 

@@ -1,0 +1,36 @@
+
+ ██████╗██╗  ██╗ █████╗ ██╗███╗   ██╗███████╗ █████╗ ██╗    ██╗
+██╔════╝██║  ██║██╔══██╗██║████╗  ██║██╔════╝██╔══██╗██║    ██║
+██║     ███████║███████║██║██╔██╗ ██║███████╗███████║██║ █╗ ██║
+██║     ██╔══██║██╔══██║██║██║╚██╗██║╚════██║██╔══██║██║███╗██║
+╚██████╗██║  ██║██║  ██║██║██║ ╚████║███████║██║  ██║╚███╔███╔╝
+ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝
+    By WithSecure Countercept (@FranticTyping, @AlexKornitzer)
+
+[+] Loading detection rules from: detections/defence-impairment/WTD-014_defender-config-change/win_defender_exclusion_added_or_protection_disabled.yml
+[+] Loaded 1 detection rules
+[+] Loading forensic artefacts from: /Users/euan/wtdl-transfer/20261210-214820 (extensions: .evt, .evtx)
+[+] Loaded 6 forensic artefacts (1.4 MiB)
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬────────────────────────────────┬───────┬────────────────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │           detections           │ count │       Event.System.Provider        │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼────────────────────────────────┼───────┼────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 21:48:08 │ ‣ Microsoft Defender Exclusion │ 1     │ Microsoft-Windows-Windows Defender │ 5007     │ 760       │ wtdl-win01 │ Old Value: ''                            │
+│                     │ Added or Protection Disabled   │       │                                    │          │           │            │ New Value: HKLM\SOFTWARE\Microsoft\Windo │
+│                     │                                │       │                                    │          │           │            │ ws Defender\Exclusions\Extensions\wtdlte │
+│                     │                                │       │                                    │          │           │            │ st014 = 0x0                              │
+│                     │                                │       │                                    │          │           │            │ Product Version: 4.18.26100.4            │
+│                     │                                │       │                                    │          │           │            │ Product Name: Microsoft Defender Antivir │
+│                     │                                │       │                                    │          │           │            │ us                                       │
+├─────────────────────┼────────────────────────────────┼───────┼────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 21:48:14 │ ‣ Microsoft Defender Exclusion │ 1     │ Microsoft-Windows-Windows Defender │ 5007     │ 762       │ wtdl-win01 │ Old Value: ''                            │
+│                     │ Added or Protection Disabled   │       │                                    │          │           │            │ New Value: HKLM\SOFTWARE\Microsoft\Windo │
+│                     │                                │       │                                    │          │           │            │ ws Defender\Exclusions\Paths\C:\lab\WTDL │
+│                     │                                │       │                                    │          │           │            │ -Test-WTD-014-excluded = 0x0             │
+│                     │                                │       │                                    │          │           │            │ Product Version: 4.18.26100.4            │
+│                     │                                │       │                                    │          │           │            │ Product Name: Microsoft Defender Antivir │
+│                     │                                │       │                                    │          │           │            │ us                                       │
+└─────────────────────┴────────────────────────────────┴───────┴────────────────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘
+
+[+] 2 Detections found on 2 documents

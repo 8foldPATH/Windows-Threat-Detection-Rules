@@ -40,6 +40,9 @@ def to_sql(folder):
 
 def matches(queries, event):
     """Load one event into a fresh `logs` table and report whether any query returns it."""
+    # Some Windows logs use field names with spaces (Defender 5007: "New Value"), while Sigma
+    # rules use the same names without them ("NewValue"). Normalise as a SIEM would on ingest.
+    event = {name.replace(" ", ""): value for name, value in event.items()}
     db = sqlite3.connect(":memory:")
     # COLLATE NOCASE makes "=" ignore case, as Sigma does. (LIKE already ignores case.)
     columns = ", ".join(f'"{name}" COLLATE NOCASE' for name in event)

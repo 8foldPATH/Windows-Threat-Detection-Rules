@@ -60,7 +60,8 @@ def main():
         flat, record_id = flatten(item)
         if args.event_id is not None and flat["EventID"] != args.event_id:
             continue
-        source = flat["Channel"].split("/")[0].split("-")[-1].lower()
+        # e.g. "Microsoft-Windows-Sysmon/Operational" -> "sysmon"; "...-Windows Defender/..." -> "windows-defender"
+        source = flat["Channel"].split("/")[0].split("-")[-1].lower().replace(" ", "-")
         out = args.output_dir / f"{source}-{flat['EventID']}-record-{record_id}.json"
         out.write_text(json.dumps(flat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote {out}")

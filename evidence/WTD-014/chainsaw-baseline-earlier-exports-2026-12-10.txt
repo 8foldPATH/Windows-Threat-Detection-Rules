@@ -1,0 +1,19 @@
+# Chainsaw v2.13.1 hunt of every earlier lab export (27 Nov to 10 Dec 2026) with WTD-014 and the project mapping.
+# Baseline: about 40 Defender 5007 events made by Windows itself; none should match.
+20261127-152512 [+] 0 Detections found on 0 documents
+20261209-142308 [+] 0 Detections found on 0 documents
+20261209-192209 [+] 0 Detections found on 0 documents
+20261209-194217 [+] 0 Detections found on 0 documents
+20261210-124103 [+] 0 Detections found on 0 documents
+20261210-125746 [+] 0 Detections found on 0 documents
+20261210-135136 [+] 0 Detections found on 0 documents
+20261210-140613 [+] 0 Detections found on 0 documents
+20261210-141430 [+] 0 Detections found on 0 documents
+20261210-142241 [+] 0 Detections found on 0 documents
+20261210-143246 [+] 0 Detections found on 0 documents
+20261210-200912 [+] 0 Detections found on 0 documents
+20261210-201521 [+] 0 Detections found on 0 documents
+20261210-201843 [+] 0 Detections found on 0 documents
+20261210-204707 [+] 0 Detections found on 0 documents
+20261210-211451 [+] 0 Detections found on 0 documents
+20261210-212935 [+] 0 Detections found on 0 documents
