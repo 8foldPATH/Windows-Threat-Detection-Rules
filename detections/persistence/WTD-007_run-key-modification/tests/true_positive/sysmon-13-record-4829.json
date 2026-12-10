@@ -1,0 +1,13 @@
+{
+  "EventID": 13,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "Image": "C:\\Windows\\System32\\reg.exe",
+  "TargetObject": "HKU\\S-1-5-21-3366361186-1656320352-3700686338-500\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\WTDL-Test-WTD-007-tp-powershell",
+  "RuleName": "RegistryEvent",
+  "EventType": "SetValue",
+  "ProcessId": 8032,
+  "ProcessGuid": "E7215E56-B3AE-6B1A-1402-000000000B00",
+  "User": "wtdl-win01\\labadmin",
+  "UtcTime": "2026-12-10 14:14:06.040",
+  "Details": "powershell.exe -NoProfile -WindowStyle Hidden -Command Write-Output WTDL-Test"
+}

@@ -1,0 +1,13 @@
+{
+  "EventID": 13,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "TargetObject": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Run\\WTDL-Test-WTD-007-tp-wow64-rundll32",
+  "RuleName": "RegistryEvent",
+  "EventType": "SetValue",
+  "ProcessId": 5204,
+  "ProcessGuid": "E7215E56-9DAD-6B1A-1601-000000000B00",
+  "User": "wtdl-win01\\labadmin",
+  "UtcTime": "2026-12-10 14:14:12.146",
+  "Details": "rundll32.exe C:\\Users\\Public\\WTDL-Test-WTD-007.dll,Start"
+}
