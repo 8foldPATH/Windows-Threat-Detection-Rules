@@ -1,0 +1,140 @@
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬───────────────────────────┬───────┬─────────────────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │        detections         │ count │        Event.System.Provider        │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼───────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 13:51:21 │ ‣ Scheduled Task Created  │ 1     │ Microsoft-Windows-Security-Auditing │ 4698     │ 12988     │ wtdl-win01 │ TaskContent: "<?xml version=\"1.0\" enco │
+│                     │ With a Script Interpreter │       │                                     │          │           │            │ ding=\"UTF-16\"?>\r\n<Task version=\"1.2 │
+│                     │ or User-Writable Path     │       │                                     │          │           │            │ \" xmlns=\"http://schemas.microsoft.com/ │
+│                     │                           │       │                                     │          │           │            │ windows/2004/02/mit/task\">\r\n <Registr │
+│                     │                           │       │                                     │          │           │            │ ationInfo>\r\n  <Date>2026-12-10T13:51:2 │
+│                     │                           │       │                                     │          │           │            │ 1</Date>\r\n  <Author>wtdl-win01\\labadm │
+│                     │                           │       │                                     │          │           │            │ in</Author>\r\n  <URI>\\WTDL-Test-WTD-00 │
+│                     │                           │       │                                     │          │           │            │ 5-tp-schtasks-powershell</URI>\r\n </Reg │
+│                     │                           │       │                                     │          │           │            │ istrationInfo>\r\n <Triggers>\r\n  <Time │
+│                     │                           │       │                                     │          │           │            │ Trigger>\r\n   <StartBoundary>2026-12-10 │
+│                     │                           │       │                                     │          │           │            │ T00:00:00</StartBoundary>\r\n   <Enabled │
+│                     │                           │       │                                     │          │           │            │ >true</Enabled>\r\n  </TimeTrigger>\r\n  │
+│                     │                           │       │                                     │          │           │            │ </Tr...                                  │
+│                     │                           │       │                                     │          │           │            │ (use --full to show all content)         │
+│                     │                           │       │                                     │          │           │            │ FQDN: wtdl-win01                         │
+│                     │                           │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                           │       │                                     │          │           │            │ ClientProcessId: 3004                    │
+│                     │                           │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                           │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                           │       │                                     │          │           │            │ TaskName: \WTDL-Test-WTD-005-tp-schtasks │
+│                     │                           │       │                                     │          │           │            │ -powershell                              │
+│                     │                           │       │                                     │          │           │            │ ClientProcessStartKey: 3096224743817688  │
+│                     │                           │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                           │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                           │       │                                     │          │           │            │ ParentProcessId: 5204                    │
+│                     │                           │       │                                     │          │           │            │ RpcCallClientLocality: 0                 │
+├─────────────────────┼───────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 13:51:24 │ ‣ Scheduled Task Created  │ 1     │ Microsoft-Windows-Security-Auditing │ 4698     │ 12997     │ wtdl-win01 │ TaskContent: "<?xml version=\"1.0\" enco │
+│                     │ With a Script Interpreter │       │                                     │          │           │            │ ding=\"UTF-16\"?>\r\n<Task version=\"1.2 │
+│                     │ or User-Writable Path     │       │                                     │          │           │            │ \" xmlns=\"http://schemas.microsoft.com/ │
+│                     │                           │       │                                     │          │           │            │ windows/2004/02/mit/task\">\r\n <Registr │
+│                     │                           │       │                                     │          │           │            │ ationInfo>\r\n  <Description>WTDL-Test W │
+│                     │                           │       │                                     │          │           │            │ TD-005 true positive</Description>\r\n   │
+│                     │                           │       │                                     │          │           │            │ <URI>\\WTDL-Test-WTD-005-tp-register-cmd │
+│                     │                           │       │                                     │          │           │            │ </URI>\r\n </RegistrationInfo>\r\n <Trig │
+│                     │                           │       │                                     │          │           │            │ gers />\r\n <Settings>\r\n  <MultipleIns │
+│                     │                           │       │                                     │          │           │            │ tancesPolicy>IgnoreNew</MultipleInstance │
+│                     │                           │       │                                     │          │           │            │ sPolicy>\r\n  <DisallowStartIfOnBatterie │
+│                     │                           │       │                                     │          │           │            │ s>true</DisallowStartIfOnBatteries>\r\n  │
+│                     │                           │       │                                     │          │           │            │  <St...                                  │
+│                     │                           │       │                                     │          │           │            │ (use --full to show all content)         │
+│                     │                           │       │                                     │          │           │            │ FQDN: wtdl-win01                         │
+│                     │                           │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                           │       │                                     │          │           │            │ ClientProcessId: 6296                    │
+│                     │                           │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                           │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                           │       │                                     │          │           │            │ TaskName: \WTDL-Test-WTD-005-tp-register │
+│                     │                           │       │                                     │          │           │            │ -cmd                                     │
+│                     │                           │       │                                     │          │           │            │ ClientProcessStartKey: 3096224743817677  │
+│                     │                           │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                           │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                           │       │                                     │          │           │            │ ParentProcessId: 936                     │
+│                     │                           │       │                                     │          │           │            │ RpcCallClientLocality: 0                 │
+├─────────────────────┼───────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 13:51:25 │ ‣ Scheduled Task Created  │ 1     │ Microsoft-Windows-Security-Auditing │ 4698     │ 12998     │ wtdl-win01 │ TaskContent: "<?xml version=\"1.0\" enco │
+│                     │ With a Script Interpreter │       │                                     │          │           │            │ ding=\"UTF-16\"?>\r\n<Task version=\"1.2 │
+│                     │ or User-Writable Path     │       │                                     │          │           │            │ \" xmlns=\"http://schemas.microsoft.com/ │
+│                     │                           │       │                                     │          │           │            │ windows/2004/02/mit/task\">\r\n <Registr │
+│                     │                           │       │                                     │          │           │            │ ationInfo>\r\n  <Description>WTDL-Test W │
+│                     │                           │       │                                     │          │           │            │ TD-005 true positive</Description>\r\n   │
+│                     │                           │       │                                     │          │           │            │ <URI>\\WTDL-Test-WTD-005-tp-appdata-temp │
+│                     │                           │       │                                     │          │           │            │ </URI>\r\n </RegistrationInfo>\r\n <Trig │
+│                     │                           │       │                                     │          │           │            │ gers />\r\n <Settings>\r\n  <MultipleIns │
+│                     │                           │       │                                     │          │           │            │ tancesPolicy>IgnoreNew</MultipleInstance │
+│                     │                           │       │                                     │          │           │            │ sPolicy>\r\n  <DisallowStartIfOnBatterie │
+│                     │                           │       │                                     │          │           │            │ s>true</DisallowStartIfOnBatteries>\r\n  │
+│                     │                           │       │                                     │          │           │            │  <St...                                  │
+│                     │                           │       │                                     │          │           │            │ (use --full to show all content)         │
+│                     │                           │       │                                     │          │           │            │ FQDN: wtdl-win01                         │
+│                     │                           │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                           │       │                                     │          │           │            │ ClientProcessId: 6296                    │
+│                     │                           │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                           │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                           │       │                                     │          │           │            │ TaskName: \WTDL-Test-WTD-005-tp-appdata- │
+│                     │                           │       │                                     │          │           │            │ temp                                     │
+│                     │                           │       │                                     │          │           │            │ ClientProcessStartKey: 3096224743817677  │
+│                     │                           │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                           │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                           │       │                                     │          │           │            │ ParentProcessId: 936                     │
+│                     │                           │       │                                     │          │           │            │ RpcCallClientLocality: 0                 │
+├─────────────────────┼───────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 13:51:26 │ ‣ Scheduled Task Created  │ 1     │ Microsoft-Windows-Security-Auditing │ 4698     │ 13000     │ wtdl-win01 │ TaskContent: "<?xml version=\"1.0\" enco │
+│                     │ With a Script Interpreter │       │                                     │          │           │            │ ding=\"UTF-16\"?>\r\n<Task version=\"1.2 │
+│                     │ or User-Writable Path     │       │                                     │          │           │            │ \" xmlns=\"http://schemas.microsoft.com/ │
+│                     │                           │       │                                     │          │           │            │ windows/2004/02/mit/task\">\r\n <Registr │
+│                     │                           │       │                                     │          │           │            │ ationInfo>\r\n  <Date>2026-12-10T13:51:2 │
+│                     │                           │       │                                     │          │           │            │ 6</Date>\r\n  <Author>wtdl-win01\\labadm │
+│                     │                           │       │                                     │          │           │            │ in</Author>\r\n  <URI>\\WTDL-Test-WTD-00 │
+│                     │                           │       │                                     │          │           │            │ 5-tp-schtasks-mshta</URI>\r\n </Registra │
+│                     │                           │       │                                     │          │           │            │ tionInfo>\r\n <Triggers>\r\n  <TimeTrigg │
+│                     │                           │       │                                     │          │           │            │ er>\r\n   <StartBoundary>2026-12-10T00:0 │
+│                     │                           │       │                                     │          │           │            │ 0:00</StartBoundary>\r\n   <Enabled>true │
+│                     │                           │       │                                     │          │           │            │ </Enabled>\r\n  </TimeTrigger>\r\n </Tri │
+│                     │                           │       │                                     │          │           │            │ gger...                                  │
+│                     │                           │       │                                     │          │           │            │ (use --full to show all content)         │
+│                     │                           │       │                                     │          │           │            │ FQDN: wtdl-win01                         │
+│                     │                           │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                           │       │                                     │          │           │            │ ClientProcessId: 7120                    │
+│                     │                           │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                           │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                           │       │                                     │          │           │            │ TaskName: \WTDL-Test-WTD-005-tp-schtasks │
+│                     │                           │       │                                     │          │           │            │ -mshta                                   │
+│                     │                           │       │                                     │          │           │            │ ClientProcessStartKey: 3096224743817689  │
+│                     │                           │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                           │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                           │       │                                     │          │           │            │ ParentProcessId: 5204                    │
+│                     │                           │       │                                     │          │           │            │ RpcCallClientLocality: 0                 │
+├─────────────────────┼───────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 13:51:28 │ ‣ Scheduled Task Created  │ 1     │ Microsoft-Windows-Security-Auditing │ 4698     │ 13001     │ wtdl-win01 │ TaskContent: "<?xml version=\"1.0\" enco │
+│                     │ With a Script Interpreter │       │                                     │          │           │            │ ding=\"UTF-16\"?>\r\n<Task version=\"1.2 │
+│                     │ or User-Writable Path     │       │                                     │          │           │            │ \" xmlns=\"http://schemas.microsoft.com/ │
+│                     │                           │       │                                     │          │           │            │ windows/2004/02/mit/task\">\r\n <Registr │
+│                     │                           │       │                                     │          │           │            │ ationInfo>\r\n  <Description>WTDL-Test W │
+│                     │                           │       │                                     │          │           │            │ TD-005 true positive</Description>\r\n   │
+│                     │                           │       │                                     │          │           │            │ <URI>\\WTDL-Test-WTD-005-tp-env-public</ │
+│                     │                           │       │                                     │          │           │            │ URI>\r\n </RegistrationInfo>\r\n <Trigge │
+│                     │                           │       │                                     │          │           │            │ rs />\r\n <Settings>\r\n  <MultipleInsta │
+│                     │                           │       │                                     │          │           │            │ ncesPolicy>IgnoreNew</MultipleInstancesP │
+│                     │                           │       │                                     │          │           │            │ olicy>\r\n  <DisallowStartIfOnBatteries> │
+│                     │                           │       │                                     │          │           │            │ true</DisallowStartIfOnBatteries>\r\n  < │
+│                     │                           │       │                                     │          │           │            │ Stop...                                  │
+│                     │                           │       │                                     │          │           │            │ (use --full to show all content)         │
+│                     │                           │       │                                     │          │           │            │ FQDN: wtdl-win01                         │
+│                     │                           │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                           │       │                                     │          │           │            │ ClientProcessId: 6296                    │
+│                     │                           │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                           │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                           │       │                                     │          │           │            │ TaskName: \WTDL-Test-WTD-005-tp-env-publ │
+│                     │                           │       │                                     │          │           │            │ ic                                       │
+│                     │                           │       │                                     │          │           │            │ ClientProcessStartKey: 3096224743817677  │
+│                     │                           │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                           │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                           │       │                                     │          │           │            │ ParentProcessId: 936                     │
+│                     │                           │       │                                     │          │           │            │ RpcCallClientLocality: 0                 │
+└─────────────────────┴───────────────────────────┴───────┴─────────────────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘

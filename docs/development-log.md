@@ -19,6 +19,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 9 Dec 2026 | This development log; README status updated | #12 |
 | 10 Dec 2026 | WTD-003 Cmd.exe discovery command chain, lab-validated | #13 |
 | 10 Dec 2026 | WTD-004 Office or script host starts a shell, lab-validated (Office simulated) | #14 |
+| 10 Dec 2026 | WTD-005 Suspicious scheduled task creation (4698), lab-validated; Chainsaw mapping script | #15 |
 
 ---
 
@@ -172,6 +173,26 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Nothing broke. `wscript.exe //B` (batch mode) was used so that a script error can't open a pop-up and stall the simulation.
 - Lesson: when the real software isn't available, a clearly labelled stand-in still tests the rule logic, as long as the write-up never claims more than that.
 
+## 10 December 2026: WTD-005, suspicious scheduled task creation (PR #15)
+
+**What was done**
+- Rule `win_security_scheduled_task_suspicious_action.yml`, the first rule on the **Security log**. It alerts on event 4698 (task created) when the task's XML (`TaskContent`) runs an interpreter (`powershell.exe</Command>`, `cmd.exe</Command>` and so on) or a program in a user-writable folder (`AppData`, `Users\Public`, `Temp`, or their `%VARIABLES%`). ATT&CK: T1053.005, which is listed under Execution, Persistence and Privilege Escalation (checked on attack.mitre.org).
+- `scripts/make_chainsaw_mapping.py` creates a local Chainsaw mapping with `TaskContent` added.
+- Simulation `lab/simulations/WTD-005.ps1`: 8 tasks (5 suspicious, 3 look-alikes) made with both `schtasks.exe` and `Register-ScheduledTask`. None could run (no trigger, or a one-time trigger already in the past), and all were deleted at the end.
+- **Result:** lab-validated, with 5 of 5 true positives detected and 0 of 3 look-alikes.
+
+**Decisions**
+- **4698 rather than Sysmon 1 or Task Scheduler 106.** This was confirmed in the lab: 4698 recorded all 8 tasks with their full XML, 106 recorded all 8 but only names and users, and Sysmon 1 saw just the 2 created by `schtasks.exe`. `Register-ScheduledTask` starts no new process.
+- **Matching on `</Command>`** (for example `powershell.exe</Command>`), so a task whose description merely mentions PowerShell doesn't match. One look-alike tested exactly this.
+- **Not committing the patched mapping:** Chainsaw is GPL-3.0 and this repo is MIT, so the repo has a script that patches the user's own copy instead.
+
+**What went wrong / lessons**
+- **Chainsaw silently ignores unmapped fields.** A test rule on `TaskName` matched an old 4698 event, but the same rule on `TaskContent` returned 0 with no error, because the stock mapping has no `TaskContent` entry. Measured on the real run: 0 detections with the stock mapping, 5 with the patched one. Both results are saved as evidence.
+- My first test rule was rejected by Chainsaw with no useful message ("failed to parse sigma rule"). It lacked `description`, `author` and `date`, so Chainsaw appears to need fuller metadata than pySigma does.
+- I first wrote an invalid condition (`1 of a, b`). `sigma check` would have caught it, but it was fixed before running: `1 of` only takes a name pattern such as `selection_*`.
+- **Triage finding:** 4698 on Windows Server 2025 records `ClientProcessId`. For `schtasks.exe` tasks it was `schtasks.exe`. For `Register-ScheduledTask` tasks it was **`WmiPrvSE.exe`**, because the PowerShell ScheduledTasks module works through WMI, so the real creator has to be found in 4104 script blocks.
+- 4699 (task deleted) events have an empty `TaskContent`, so they can't trigger the rule. They weren't stored as test events, because they wouldn't prove anything.
+
 ---
 
 ## Running list of lessons
@@ -187,6 +208,8 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Check that every tool in the chain supports a Sigma feature before designing around it ("2 of" isn't supported).
 - Run known gaps in the lab as well, so a limitation is measured rather than assumed.
 - A labelled stand-in can test rule logic when the real software isn't available, but never claim it tested the real thing.
+- A tool returning "0 hits" isn't proof that nothing matched: check that it can see the field at all (Chainsaw's mapping).
+- Compare log sources in the lab before choosing one: here, Sysmon 1 saw only 2 of the 8 tasks.
 
 ## Open items
 
