@@ -16,6 +16,8 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 9 Dec 2026 | `CLAUDE.md` made local-only | #9 |
 | 9 Dec 2026 | CI: GitHub Actions "Validate rules" | #10 |
 | 9 Dec 2026 | WTD-002 PowerShell download cradle, lab-validated | #11 |
+| 9 Dec 2026 | This development log; README status updated | #12 |
+| 10 Dec 2026 | WTD-003 Cmd.exe discovery command chain, lab-validated | #13 |
 
 ---
 
@@ -135,6 +137,22 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - **Triage insight:** after each cradle, PowerShell logged the *downloaded* script as the next 4104 event from the same process, within about 0.3 seconds. An analyst can read the second stage straight from the logs.
 - **Noted for WTD-014:** when the VM boots, Defender logs several 5007 "configuration changed" events as it starts up. They're normal and will need filtering out in the Defender configuration-change rule.
 
+## 10 December 2026: WTD-003, cmd.exe discovery command chain (PR #13)
+
+**What was done**
+- Rule `proc_creation_win_cmd_discovery_command_chain.yml`, on Sysmon 1. It alerts when one `cmd.exe` command line runs both an identity or account discovery command (`whoami`, `net user`, `net localgroup`, `quser` and similar) **and** a host or network discovery command (`ipconfig`, `systeminfo`, `hostname`, `netstat`, `arp -a`, `tasklist` and similar). ATT&CK: T1059.003 (Execution) plus T1033, T1087.001, T1082 and T1016 (Discovery), all checked on attack.mitre.org.
+- Simulation `lab/simulations/WTD-003.ps1`: 5 true positives (including `&&` chaining and an upper-case version with no spaces), 1 deliberate known gap, and 3 look-alikes. Every command only reads information.
+- **Result:** lab-validated, with 5 of 5 true positives detected and 0 of 3 look-alikes. Child processes such as `whoami.exe` were not matched either.
+
+**Decisions**
+- "Suspicious command interpreter use" is too broad to detect well, so it was narrowed to one behaviour: a discovery chain, the typical first thing an attacker or web shell runs. Command-line obfuscation (carets) was considered and rejected, because installers produce carets too.
+- **No "2 or more of" in Sigma.** The plan was "any 2 of these discovery commands", but pySigma 2.1.2 rejects `2 of recon_*` with a syntax error and Chainsaw v2.13.1 can't parse it (tested before writing the rule). The fix was two families, "who am I?" and "where am I?", with one required from each. A chain from only one family is missed. That gap was run in the lab as its own case (record 4410) so it's measured, not assumed, and it isn't stored as a true negative because it isn't one.
+- The simulation started `cmd.exe` with `Start-Process`, so the logged command line is exactly the test string, and the output is hidden.
+
+**What went wrong / lessons**
+- Nothing broke this time. The WTD-002 lessons (one window, a 5-minute export, `#`-prefixed printed commands, carrying on after a failed test) made the run clean first time.
+- The home IP had changed, so RDP was blocked. Starting the VM doesn't depend on the IP (it goes through Azure); only the `Allow-RDP-MyIP` firewall rule needed updating. The IP itself is kept out of the repo.
+
 ---
 
 ## Running list of lessons
@@ -147,6 +165,8 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Security controls in the lab (Defender) can stop a test. Report that honestly instead of weakening the control.
 - One terminal window, and copy with Ctrl+C rather than right-click.
 - Set the PR title by hand before squash-merging.
+- Check that every tool in the chain supports a Sigma feature before designing around it ("2 of" isn't supported).
+- Run known gaps in the lab as well, so a limitation is measured rather than assumed.
 
 ## Open items
 

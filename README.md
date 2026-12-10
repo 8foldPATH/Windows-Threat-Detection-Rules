@@ -2,7 +2,7 @@
 
 Sigma detection rules for Windows attacker techniques, each mapped to MITRE ATT&CK, documented, and tested against telemetry from a lab VM.
 
-> **Status: in progress.** 2 of 15 detections are lab-validated: [WTD-001](detections/execution/WTD-001_encoded-powershell/) (encoded PowerShell command) and [WTD-002](detections/execution/WTD-002_powershell-download-cradle/) (PowerShell download cradle). Every pull request runs `sigma check` and automated true/false-positive tests in CI. How the project is being built: [docs/development-log.md](docs/development-log.md).
+> **Status: in progress.** 3 of 15 detections are lab-validated: [WTD-001](detections/execution/WTD-001_encoded-powershell/) (encoded PowerShell command), [WTD-002](detections/execution/WTD-002_powershell-download-cradle/) (PowerShell download cradle) and [WTD-003](detections/execution/WTD-003_cmd-discovery-chain/) (cmd.exe discovery command chain). Every pull request runs `sigma check` and automated true/false-positive tests in CI. How the project is being built: [docs/development-log.md](docs/development-log.md).
 
 ## Layout
 

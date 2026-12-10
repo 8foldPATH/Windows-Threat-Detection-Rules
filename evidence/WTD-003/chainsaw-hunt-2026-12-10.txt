@@ -1,0 +1,178 @@
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬────────────────────────┬───────┬──────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │       detections       │ count │  Event.System.Provider   │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:40:35 │ ‣ Cmd.exe Runs a Chain │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4369      │ wtdl-win01 │ Image: C:\Windows\System32\cmd.exe       │
+│                     │ of Discovery Commands  │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │                        │       │                          │          │           │            │ Description: Windows Command Processor   │
+│                     │                        │       │                          │          │           │            │ OriginalFileName: Cmd.Exe                │
+│                     │                        │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                        │       │                          │          │           │            │ ParentCommandLine: C:\Windows\System32\W │
+│                     │                        │       │                          │          │           │            │ indowsPowerShell\v1.0\powershell.exe     │
+│                     │                        │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                        │       │                          │          │           │            │ ystem                                    │
+│                     │                        │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                        │       │                          │          │           │            │ ParentProcessId: 5204                    │
+│                     │                        │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                        │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                        │       │                          │          │           │            │ 0000000                                  │
+│                     │                        │       │                          │          │           │            │ Hashes: SHA256=64AFC6DB3AAD1289533662E2D │
+│                     │                        │       │                          │          │           │            │ 79E27DD55C7DCDB8CD918B08E145AD82AD5ACB4  │
+│                     │                        │       │                          │          │           │            │ ParentProcessGuid: E7215E56-9DAD-6B1A-16 │
+│                     │                        │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                        │       │                          │          │           │            │ ProcessId: 2992                          │
+│                     │                        │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DC3-6B1A-1801-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\cmd.e │
+│                     │                        │       │                          │          │           │            │ xe" /c whoami & hostname & ipconfig /all │
+│                     │                        │       │                          │          │           │            │  & echo WTDL-Test WTD-003 chain: classic │
+│                     │                        │       │                          │          │           │            │ '                                        │
+│                     │                        │       │                          │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                        │       │                          │          │           │            │ 60101.0800)                              │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                        │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                        │       │                          │          │           │            │ ParentImage: C:\Windows\System32\Windows │
+│                     │                        │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 12:40:35.814         │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:40:37 │ ‣ Cmd.exe Runs a Chain │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4374      │ wtdl-win01 │ Image: C:\Windows\System32\cmd.exe       │
+│                     │ of Discovery Commands  │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │                        │       │                          │          │           │            │ Description: Windows Command Processor   │
+│                     │                        │       │                          │          │           │            │ OriginalFileName: Cmd.Exe                │
+│                     │                        │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                        │       │                          │          │           │            │ ParentCommandLine: C:\Windows\System32\W │
+│                     │                        │       │                          │          │           │            │ indowsPowerShell\v1.0\powershell.exe     │
+│                     │                        │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                        │       │                          │          │           │            │ ystem                                    │
+│                     │                        │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                        │       │                          │          │           │            │ ParentProcessId: 5204                    │
+│                     │                        │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                        │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                        │       │                          │          │           │            │ 0000000                                  │
+│                     │                        │       │                          │          │           │            │ Hashes: SHA256=64AFC6DB3AAD1289533662E2D │
+│                     │                        │       │                          │          │           │            │ 79E27DD55C7DCDB8CD918B08E145AD82AD5ACB4  │
+│                     │                        │       │                          │          │           │            │ ParentProcessGuid: E7215E56-9DAD-6B1A-16 │
+│                     │                        │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                        │       │                          │          │           │            │ ProcessId: 2344                          │
+│                     │                        │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DC5-6B1A-1D01-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\cmd.e │
+│                     │                        │       │                          │          │           │            │ xe" /c whoami /all && net user && system │
+│                     │                        │       │                          │          │           │            │ info && echo WTDL-Test WTD-003 chain: do │
+│                     │                        │       │                          │          │           │            │ uble-ampersand'                          │
+│                     │                        │       │                          │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                        │       │                          │          │           │            │ 60101.0800)                              │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                        │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                        │       │                          │          │           │            │ ParentImage: C:\Windows\System32\Windows │
+│                     │                        │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 12:40:37.885         │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:40:42 │ ‣ Cmd.exe Runs a Chain │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4393      │ wtdl-win01 │ Image: C:\Windows\System32\cmd.exe       │
+│                     │ of Discovery Commands  │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │                        │       │                          │          │           │            │ Description: Windows Command Processor   │
+│                     │                        │       │                          │          │           │            │ OriginalFileName: Cmd.Exe                │
+│                     │                        │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                        │       │                          │          │           │            │ ParentCommandLine: C:\Windows\System32\W │
+│                     │                        │       │                          │          │           │            │ indowsPowerShell\v1.0\powershell.exe     │
+│                     │                        │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                        │       │                          │          │           │            │ ystem                                    │
+│                     │                        │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                        │       │                          │          │           │            │ ParentProcessId: 5204                    │
+│                     │                        │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                        │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                        │       │                          │          │           │            │ 0000000                                  │
+│                     │                        │       │                          │          │           │            │ Hashes: SHA256=64AFC6DB3AAD1289533662E2D │
+│                     │                        │       │                          │          │           │            │ 79E27DD55C7DCDB8CD918B08E145AD82AD5ACB4  │
+│                     │                        │       │                          │          │           │            │ ParentProcessGuid: E7215E56-9DAD-6B1A-16 │
+│                     │                        │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                        │       │                          │          │           │            │ ProcessId: 7196                          │
+│                     │                        │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DCA-6B1A-2601-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\cmd.e │
+│                     │                        │       │                          │          │           │            │ xe" /c net localgroup administrators & n │
+│                     │                        │       │                          │          │           │            │ etstat -ano & tasklist /v & echo WTDL-Te │
+│                     │                        │       │                          │          │           │            │ st WTD-003 chain: localgroup-netstat'    │
+│                     │                        │       │                          │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                        │       │                          │          │           │            │ 60101.0800)                              │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                        │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                        │       │                          │          │           │            │ ParentImage: C:\Windows\System32\Windows │
+│                     │                        │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 12:40:42.955         │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:40:45 │ ‣ Cmd.exe Runs a Chain │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4401      │ wtdl-win01 │ Image: C:\Windows\System32\cmd.exe       │
+│                     │ of Discovery Commands  │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │                        │       │                          │          │           │            │ Description: Windows Command Processor   │
+│                     │                        │       │                          │          │           │            │ OriginalFileName: Cmd.Exe                │
+│                     │                        │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                        │       │                          │          │           │            │ ParentCommandLine: C:\Windows\System32\W │
+│                     │                        │       │                          │          │           │            │ indowsPowerShell\v1.0\powershell.exe     │
+│                     │                        │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                        │       │                          │          │           │            │ ystem                                    │
+│                     │                        │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                        │       │                          │          │           │            │ ParentProcessId: 5204                    │
+│                     │                        │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                        │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                        │       │                          │          │           │            │ 0000000                                  │
+│                     │                        │       │                          │          │           │            │ Hashes: SHA256=64AFC6DB3AAD1289533662E2D │
+│                     │                        │       │                          │          │           │            │ 79E27DD55C7DCDB8CD918B08E145AD82AD5ACB4  │
+│                     │                        │       │                          │          │           │            │ ParentProcessGuid: E7215E56-9DAD-6B1A-16 │
+│                     │                        │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                        │       │                          │          │           │            │ ProcessId: 5788                          │
+│                     │                        │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DCD-6B1A-2C01-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\cmd.e │
+│                     │                        │       │                          │          │           │            │ xe" /c quser & arp -a & route print & ec │
+│                     │                        │       │                          │          │           │            │ ho WTDL-Test WTD-003 chain: quser-arp'   │
+│                     │                        │       │                          │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                        │       │                          │          │           │            │ 60101.0800)                              │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                        │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                        │       │                          │          │           │            │ ParentImage: C:\Windows\System32\Windows │
+│                     │                        │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 12:40:45.006         │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 12:40:47 │ ‣ Cmd.exe Runs a Chain │ 1     │ Microsoft-Windows-Sysmon │ 1        │ 4406      │ wtdl-win01 │ Image: C:\Windows\System32\cmd.exe       │
+│                     │ of Discovery Commands  │       │                          │          │           │            │ RuleName: '-'                            │
+│                     │                        │       │                          │          │           │            │ Description: Windows Command Processor   │
+│                     │                        │       │                          │          │           │            │ OriginalFileName: Cmd.Exe                │
+│                     │                        │       │                          │          │           │            │ TerminalSessionId: 2                     │
+│                     │                        │       │                          │          │           │            │ ParentCommandLine: C:\Windows\System32\W │
+│                     │                        │       │                          │          │           │            │ indowsPowerShell\v1.0\powershell.exe     │
+│                     │                        │       │                          │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                        │       │                          │          │           │            │ ystem                                    │
+│                     │                        │       │                          │          │           │            │ Company: Microsoft Corporation           │
+│                     │                        │       │                          │          │           │            │ ParentProcessId: 5204                    │
+│                     │                        │       │                          │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                        │       │                          │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                        │       │                          │          │           │            │ 0000000                                  │
+│                     │                        │       │                          │          │           │            │ Hashes: SHA256=64AFC6DB3AAD1289533662E2D │
+│                     │                        │       │                          │          │           │            │ 79E27DD55C7DCDB8CD918B08E145AD82AD5ACB4  │
+│                     │                        │       │                          │          │           │            │ ParentProcessGuid: E7215E56-9DAD-6B1A-16 │
+│                     │                        │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                        │       │                          │          │           │            │ ProcessId: 3704                          │
+│                     │                        │       │                          │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DCF-6B1A-3101-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ CommandLine: '"C:\Windows\System32\cmd.e │
+│                     │                        │       │                          │          │           │            │ xe" /c WHOAMI&IPCONFIG&echo WTDL-Test WT │
+│                     │                        │       │                          │          │           │            │ D-003 chain: uppercase'                  │
+│                     │                        │       │                          │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                        │       │                          │          │           │            │ 60101.0800)                              │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                        │       │                          │          │           │            │ IntegrityLevel: High                     │
+│                     │                        │       │                          │          │           │            │ ParentImage: C:\Windows\System32\Windows │
+│                     │                        │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 12:40:47.044         │
+└─────────────────────┴────────────────────────┴───────┴──────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘
