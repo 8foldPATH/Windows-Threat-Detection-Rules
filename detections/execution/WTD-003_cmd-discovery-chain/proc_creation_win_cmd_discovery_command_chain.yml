@@ -1,0 +1,58 @@
+title: Cmd.exe Runs a Chain of Discovery Commands
+id: 32a1ebac-fb34-4ac5-a53f-d7c0c9ca385e
+status: test
+description: |
+    Detects a single cmd.exe command line that runs both an identity or account discovery
+    command (whoami, net user, net localgroup, net group, quser) and a host or network discovery
+    command (ipconfig, systeminfo, hostname, netstat, arp, tasklist, nltest, route). Attackers,
+    malware and web shells often chain these into one "cmd /c" line straight after gaining access,
+    to learn which account they are running as and what kind of host they have landed on.
+references:
+    - https://attack.mitre.org/techniques/T1059/003/
+    - https://attack.mitre.org/techniques/T1033/
+    - https://attack.mitre.org/techniques/T1087/001/
+    - https://attack.mitre.org/techniques/T1082/
+    - https://attack.mitre.org/techniques/T1016/
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.execution
+    - attack.t1059.003
+    - attack.discovery
+    - attack.t1033
+    - attack.t1087.001
+    - attack.t1082
+    - attack.t1016
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_cmd:
+        - Image|endswith: '\cmd.exe'
+        - OriginalFileName: 'Cmd.Exe'
+    selection_identity:
+        CommandLine|contains:
+            - 'whoami'
+            - 'net user'
+            - 'net1 user'
+            - 'net localgroup'
+            - 'net1 localgroup'
+            - 'net group'
+            - 'net1 group'
+            - 'quser'
+            - 'query user'
+    selection_host:
+        CommandLine|contains:
+            - 'ipconfig'
+            - 'systeminfo'
+            - 'hostname'
+            - 'netstat'
+            - 'arp -a'
+            - 'tasklist'
+            - 'nltest'
+            - 'route print'
+    condition: selection_cmd and selection_identity and selection_host
+falsepositives:
+    - Administrator troubleshooting one-liners and IT support scripts that collect user and network details
+    - Inventory, monitoring and remote-support tools that gather host information through cmd.exe
+level: medium
