@@ -1,0 +1,65 @@
+# Defender events 1116 (malware detected) and 1117 (action taken) from the two WTD-010 exports
+
+## Export 20261210-200912, EventID 1116
+      SystemTime: 2026-12-10T20:09:00.702343Z
+    Threat Name: HackTool:PowerShell/Lsassdump.A
+    Category Name: Tool
+    Process Name: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    Detection User: wtdl-win01\labadmin
+    Path: amsi:_C:\lab\simulations\WTD-010.ps1
+    Action Name: Not Applicable
+
+## Export 20261210-200912, EventID 1117
+
+## Export 20261210-201521, EventID 1116
+      SystemTime: 2026-12-10T20:09:00.702343Z
+    Threat Name: HackTool:PowerShell/Lsassdump.A
+    Category Name: Tool
+    Process Name: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    Detection User: wtdl-win01\labadmin
+    Path: amsi:_C:\lab\simulations\WTD-010.ps1
+    Action Name: Not Applicable
+      SystemTime: 2026-12-10T20:14:15.724256Z
+    Threat Name: HackTool:Win32/DumpLsass.E
+    Category Name: Tool
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-010\procdump.exe -accepteula -ma lsass.exe C:\lab\WTDL-Test-WTD-010\target3.dmp
+    Action Name: Not Applicable
+      SystemTime: 2026-12-10T20:14:21.495590Z
+    Threat Name: HackTool:Win32/DumpLsass.E
+    Category Name: Tool
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-010\procdump.exe -accepteula -mm lsass.exe C:\lab\WTDL-Test-WTD-010\target4.dmp
+    Action Name: Not Applicable
+      SystemTime: 2026-12-10T20:14:27.399506Z
+    Threat Name: HackTool:Win32/DumpLsass.E
+    Category Name: Tool
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-010\procdump.exe -accepteula -mm lsass.exe C:\lab\WTDL-Test-WTD-010\target4.dmp
+    Action Name: Not Applicable
+
+## Export 20261210-201521, EventID 1117
+      SystemTime: 2026-12-10T20:09:14.000097Z
+    Threat Name: HackTool:PowerShell/Lsassdump.A
+    Category Name: Tool
+    Process Name: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    Detection User: wtdl-win01\labadmin
+    Path: amsi:_C:\lab\simulations\WTD-010.ps1
+    Action Name: Quarantine
+      SystemTime: 2026-12-10T20:14:27.393228Z
+    Threat Name: HackTool:Win32/DumpLsass.E
+    Category Name: Tool
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-010\procdump.exe -accepteula -ma lsass.exe C:\lab\WTDL-Test-WTD-010\target3.dmp
+    Action Name: Remove
+      SystemTime: 2026-12-10T20:14:34.183735Z
+    Threat Name: HackTool:Win32/DumpLsass.E
+    Category Name: Tool
+    Process Name: Unknown
+    Detection User: NT AUTHORITY\SYSTEM
+    Path: CmdLine:_C:\lab\WTDL-Test-WTD-010\procdump.exe -accepteula -mm lsass.exe C:\lab\WTDL-Test-WTD-010\target4.dmp
+    Action Name: Remove

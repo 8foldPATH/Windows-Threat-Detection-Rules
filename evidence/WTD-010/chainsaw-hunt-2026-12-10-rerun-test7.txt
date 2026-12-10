@@ -1,0 +1,119 @@
+
+ ██████╗██╗  ██╗ █████╗ ██╗███╗   ██╗███████╗ █████╗ ██╗    ██╗
+██╔════╝██║  ██║██╔══██╗██║████╗  ██║██╔════╝██╔══██╗██║    ██║
+██║     ███████║███████║██║██╔██╗ ██║███████╗███████║██║ █╗ ██║
+██║     ██╔══██║██╔══██║██║██║╚██╗██║╚════██║██╔══██║██║███╗██║
+╚██████╗██║  ██║██║  ██║██║██║ ╚████║███████║██║  ██║╚███╔███╔╝
+ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝
+    By WithSecure Countercept (@FranticTyping, @AlexKornitzer)
+
+[+] Loading detection rules from: detections/credential-access/WTD-010_credential-dumping/proc_creation_win_lsass_dump_command_line.yml
+[+] Loaded 1 detection rules
+[+] Loading forensic artefacts from: /Users/euan/wtdl-transfer/20261210-201843 (extensions: .evt, .evtx)
+[+] Loaded 6 forensic artefacts (1.4 MiB)
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬────────────────────────────┬───────┬─────────────────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │         detections         │ count │        Event.System.Provider        │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:14:01 │ ‣ Memory Dump Command Line │ 1     │ Microsoft-Windows-Security-Auditing │ 4688     │ 14178     │ wtdl-win01 │ TokenElevationType: '%%1936'             │
+│                     │ Targeting LSASS or Using   │       │                                     │          │           │            │ TargetDomainName: '-'                    │
+│                     │ Comsvcs MiniDump           │       │                                     │          │           │            │ NewProcessId: '0x15dc'                   │
+│                     │                            │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                            │       │                                     │          │           │            │ ParentProcessName: C:\Windows\System32\c │
+│                     │                            │       │                                     │          │           │            │ md.exe                                   │
+│                     │                            │       │                                     │          │           │            │ TargetLogonId: '0x0'                     │
+│                     │                            │       │                                     │          │           │            │ NewProcessName: C:\Windows\System32\rund │
+│                     │                            │       │                                     │          │           │            │ ll32.exe                                 │
+│                     │                            │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                            │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                            │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                            │       │                                     │          │           │            │ ProcessId: '0x15d8'                      │
+│                     │                            │       │                                     │          │           │            │ CommandLine: 'rundll32.exe C:\Windows\Sy │
+│                     │                            │       │                                     │          │           │            │ stem32\comsvcs.dll, #24 8068 C:\lab\WTDL │
+│                     │                            │       │                                     │          │           │            │ -Test-WTD-010\WTDL-Test-WTD-010-ping2.dm │
+│                     │                            │       │                                     │          │           │            │ p full'                                  │
+│                     │                            │       │                                     │          │           │            │ TargetUserName: '-'                      │
+│                     │                            │       │                                     │          │           │            │ MandatoryLabel: S-1-16-12288             │
+│                     │                            │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                            │       │                                     │          │           │            │ TargetUserSid: S-1-0-0                   │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:14:01 │ ‣ Memory Dump Command Line │ 1     │ Microsoft-Windows-Sysmon            │ 1        │ 5782      │ wtdl-win01 │ Image: C:\Windows\System32\rundll32.exe  │
+│                     │ Targeting LSASS or Using   │       │                                     │          │           │            │ RuleName: '-'                            │
+│                     │ Comsvcs MiniDump           │       │                                     │          │           │            │ Description: Windows host process (Rundl │
+│                     │                            │       │                                     │          │           │            │ l32)                                     │
+│                     │                            │       │                                     │          │           │            │ OriginalFileName: RUNDLL32.EXE           │
+│                     │                            │       │                                     │          │           │            │ TerminalSessionId: 2                     │
+│                     │                            │       │                                     │          │           │            │ ParentCommandLine: '"C:\Windows\system32 │
+│                     │                            │       │                                     │          │           │            │ \cmd.exe"'                               │
+│                     │                            │       │                                     │          │           │            │ Product: Microsoft® Windows® Operating S │
+│                     │                            │       │                                     │          │           │            │ ystem                                    │
+│                     │                            │       │                                     │          │           │            │ Company: Microsoft Corporation           │
+│                     │                            │       │                                     │          │           │            │ ParentProcessId: 5592                    │
+│                     │                            │       │                                     │          │           │            │ ParentUser: wtdl-win01\labadmin          │
+│                     │                            │       │                                     │          │           │            │ LogonGuid: E7215E56-9C50-6B1A-C757-08000 │
+│                     │                            │       │                                     │          │           │            │ 0000000                                  │
+│                     │                            │       │                                     │          │           │            │ Hashes: SHA256=4193F529BFF2729769D82CB83 │
+│                     │                            │       │                                     │          │           │            │ EE206D2AF16C59208D6DC5CD8B54CD9C6703A11  │
+│                     │                            │       │                                     │          │           │            │ ParentProcessGuid: E7215E56-0796-6B1B-BF │
+│                     │                            │       │                                     │          │           │            │ 03-000000000B00                          │
+│                     │                            │       │                                     │          │           │            │ ProcessId: 5596                          │
+│                     │                            │       │                                     │          │           │            │ CurrentDirectory: C:\Users\labadmin\     │
+│                     │                            │       │                                     │          │           │            │ ProcessGuid: E7215E56-0809-6B1B-C703-000 │
+│                     │                            │       │                                     │          │           │            │ 000000B00                                │
+│                     │                            │       │                                     │          │           │            │ CommandLine: 'rundll32.exe C:\Windows\Sy │
+│                     │                            │       │                                     │          │           │            │ stem32\comsvcs.dll, #24 8068 C:\lab\WTDL │
+│                     │                            │       │                                     │          │           │            │ -Test-WTD-010\WTDL-Test-WTD-010-ping2.dm │
+│                     │                            │       │                                     │          │           │            │ p full'                                  │
+│                     │                            │       │                                     │          │           │            │ FileVersion: 10.0.26100.7309 (WinBuild.1 │
+│                     │                            │       │                                     │          │           │            │ 60101.0800)                              │
+│                     │                            │       │                                     │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                            │       │                                     │          │           │            │ LogonId: '0x857c7'                       │
+│                     │                            │       │                                     │          │           │            │ IntegrityLevel: High                     │
+│                     │                            │       │                                     │          │           │            │ ParentImage: C:\Windows\System32\cmd.exe │
+│                     │                            │       │                                     │          │           │            │ UtcTime: 2026-12-10 20:14:01.430         │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:14:15 │ ‣ Memory Dump Command Line │ 1     │ Microsoft-Windows-Security-Auditing │ 4688     │ 14179     │ wtdl-win01 │ TokenElevationType: '%%1936'             │
+│                     │ Targeting LSASS or Using   │       │                                     │          │           │            │ TargetDomainName: '-'                    │
+│                     │ Comsvcs MiniDump           │       │                                     │          │           │            │ NewProcessId: '0x19a0'                   │
+│                     │                            │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                            │       │                                     │          │           │            │ ParentProcessName: C:\Windows\System32\c │
+│                     │                            │       │                                     │          │           │            │ md.exe                                   │
+│                     │                            │       │                                     │          │           │            │ TargetLogonId: '0x0'                     │
+│                     │                            │       │                                     │          │           │            │ NewProcessName: C:\lab\WTDL-Test-WTD-010 │
+│                     │                            │       │                                     │          │           │            │ \procdump.exe                            │
+│                     │                            │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                            │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                            │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                            │       │                                     │          │           │            │ ProcessId: '0x15d8'                      │
+│                     │                            │       │                                     │          │           │            │ CommandLine: C:\lab\WTDL-Test-WTD-010\pr │
+│                     │                            │       │                                     │          │           │            │ ocdump.exe -accepteula -ma lsass.exe C:\ │
+│                     │                            │       │                                     │          │           │            │ lab\WTDL-Test-WTD-010\target3.dmp        │
+│                     │                            │       │                                     │          │           │            │ TargetUserName: '-'                      │
+│                     │                            │       │                                     │          │           │            │ MandatoryLabel: S-1-16-12288             │
+│                     │                            │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                            │       │                                     │          │           │            │ TargetUserSid: S-1-0-0                   │
+├─────────────────────┼────────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 20:14:21 │ ‣ Memory Dump Command Line │ 1     │ Microsoft-Windows-Security-Auditing │ 4688     │ 14186     │ wtdl-win01 │ TokenElevationType: '%%1936'             │
+│                     │ Targeting LSASS or Using   │       │                                     │          │           │            │ TargetDomainName: '-'                    │
+│                     │ Comsvcs MiniDump           │       │                                     │          │           │            │ NewProcessId: '0x2b0'                    │
+│                     │                            │       │                                     │          │           │            │ SubjectLogonId: '0x857c7'                │
+│                     │                            │       │                                     │          │           │            │ ParentProcessName: C:\Windows\System32\c │
+│                     │                            │       │                                     │          │           │            │ md.exe                                   │
+│                     │                            │       │                                     │          │           │            │ TargetLogonId: '0x0'                     │
+│                     │                            │       │                                     │          │           │            │ NewProcessName: C:\lab\WTDL-Test-WTD-010 │
+│                     │                            │       │                                     │          │           │            │ \procdump.exe                            │
+│                     │                            │       │                                     │          │           │            │ SubjectDomainName: wtdl-win01            │
+│                     │                            │       │                                     │          │           │            │ SubjectUserSid: S-1-5-21-3366361186-1656 │
+│                     │                            │       │                                     │          │           │            │ 320352-3700686338-500                    │
+│                     │                            │       │                                     │          │           │            │ ProcessId: '0x15d8'                      │
+│                     │                            │       │                                     │          │           │            │ CommandLine: C:\lab\WTDL-Test-WTD-010\pr │
+│                     │                            │       │                                     │          │           │            │ ocdump.exe -accepteula -mm lsass.exe C:\ │
+│                     │                            │       │                                     │          │           │            │ lab\WTDL-Test-WTD-010\target4.dmp        │
+│                     │                            │       │                                     │          │           │            │ TargetUserName: '-'                      │
+│                     │                            │       │                                     │          │           │            │ MandatoryLabel: S-1-16-12288             │
+│                     │                            │       │                                     │          │           │            │ SubjectUserName: labadmin                │
+│                     │                            │       │                                     │          │           │            │ TargetUserSid: S-1-0-0                   │
+└─────────────────────┴────────────────────────────┴───────┴─────────────────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘
+
+[+] 4 Detections found on 4 documents
