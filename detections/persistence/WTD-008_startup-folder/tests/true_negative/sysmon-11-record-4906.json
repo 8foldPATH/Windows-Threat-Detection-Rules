@@ -1,0 +1,12 @@
+{
+  "EventID": 11,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "RuleName": "FileCreate",
+  "UtcTime": "2026-12-10 14:22:31.540",
+  "ProcessGuid": "E7215E56-B5A7-6B1A-2A02-000000000B00",
+  "ProcessId": 4004,
+  "Image": "C:\\Windows\\System32\\robocopy.exe",
+  "TargetFilename": "C:\\Users\\labadmin\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\WTDL-Test-WTD-008-app.lnk",
+  "CreationUtcTime": "2026-12-10 14:22:31.540",
+  "User": "wtdl-win01\\labadmin"
+}

@@ -22,6 +22,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-005 Suspicious scheduled task creation (4698), lab-validated; Chainsaw mapping script | #15 |
 | 10 Dec 2026 | WTD-006 Suspicious service installation (7045), lab-validated | #16 |
 | 10 Dec 2026 | WTD-007 Run key value set to an interpreter or Temp path (Sysmon 13), lab-validated | #17 |
+| 10 Dec 2026 | WTD-008 Suspicious file in a Startup folder (Sysmon 11), lab-validated | #18 |
 
 ---
 
@@ -226,6 +227,22 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 **What went wrong / lessons**
 - **Process mistake on my side:** after the user said WTD-006 was merged, I deleted the local branch and created the WTD-007 branch without checking that the merge had reached GitHub. It hadn't yet. Nothing was lost (the branch was on GitHub), and the empty WTD-007 branch was recreated once the merge arrived. Lesson: confirm the merge commit is on `origin/main` before tidying up.
 - Windows stored test 4's key as **`Runonce`** (lower-case "o") even though the script wrote `RunOnce`. The rule matched because Sigma is case-insensitive. A case-sensitive search would have missed it.
+
+## 10 December 2026: WTD-008, Startup folder persistence (PR #18)
+
+**What was done**
+- Rule `file_event_startup_folder_suspicious_file.yml`, the first **file creation** rule (Sysmon 11). It alerts when a file is created in a real Startup folder (per-user or all-users) and is either an executable or script type (`.exe`, `.bat`, `.vbs`, `.hta`, `.ps1` and so on), or a `.lnk` shortcut written by an interpreter (PowerShell, `cmd.exe`, a script host). ATT&CK: T1547.001, the same technique as WTD-007 (the file-system half).
+- Simulation `lab/simulations/WTD-008.ps1`: 8 harmless files (scripts containing only a comment, a copy of `whoami.exe`, and shortcuts) in both Startup folders and a fake one, all deleted a few seconds later in a `finally` block.
+- **Result:** lab-validated, with 5 of 5 true positives detected and 0 of 3 look-alikes. Defender raised nothing.
+
+**Decisions**
+- **Shortcuts only count if an interpreter wrote them.** Legitimate software uses the Startup folder through shortcuts placed by installers or Explorer, so every `.lnk` would be noisy. Sysmon 11 records the *writer* (`Image`), but not a shortcut's target, so "who wrote it" is the best signal available. A look-alike tested a shortcut copied in by `robocopy.exe`.
+- **The folder is anchored on `\Microsoft\Windows\Start Menu\Programs\Startup\`**, the same idea as WTD-007's full Run key path: the Sysmon filter also logs a look-alike folder (`C:\lab\...\Start Menu\Programs\Startup\`), and the rule ignores it.
+
+**What went wrong / lessons**
+- **Caught before running:** test 6 first used `xcopy` with a destination ending in `\"`, where Windows can read the backslash as escaping the quote. It was switched to `robocopy`, which takes the source folder, destination folder and file name as separate arguments.
+- I expected the all-users folder to be spelt `StartUp`, but Windows Server 2025 reported `Startup`. Matching is case-insensitive, so it made no difference, but it's another reminder not to rely on exact case.
+- The clean-up deletions don't appear in the logs, because file-deletion logging (Sysmon 23/26) is off in the lab config. That's recorded as a limitation for triage.
 
 ---
 
