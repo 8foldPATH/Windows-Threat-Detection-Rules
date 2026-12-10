@@ -1,0 +1,45 @@
+title: Microsoft Defender Exclusion Added or Protection Disabled
+id: 682eddd1-3b04-43aa-8e20-c6be1767f558
+status: test
+description: |
+    Detects Microsoft Defender Antivirus logging a configuration change (event 5007) that weakens
+    it: a new exclusion (a path, file extension, process or IP address that Defender will no
+    longer scan), or a protection setting such as real-time, behaviour or script monitoring
+    switched off. Also detects event 5001, real-time protection disabled. Attackers do this
+    before running tools that Defender would otherwise block. Defender logs these events itself,
+    whichever tool made the change (PowerShell, the registry, Group Policy).
+references:
+    - https://attack.mitre.org/techniques/T1685/
+    - https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: windows
+    service: windefend
+detection:
+    selection_config_changed:
+        EventID: 5007
+    selection_exclusion_added:
+        NewValue|contains: '\Windows Defender\Exclusions\'
+    selection_protection_setting:
+        NewValue|contains:
+            - '\DisableRealtimeMonitoring'
+            - '\DisableBehaviorMonitoring'
+            - '\DisableIOAVProtection'
+            - '\DisableOnAccessProtection'
+            - '\DisableScriptScanning'
+            - '\DisableBlockAtFirstSeen'
+            - '\DisableAntiSpyware'
+            - '\DisableAntiVirus'
+    selection_switched_on:
+        NewValue|endswith: '= 0x1'
+    selection_realtime_disabled:
+        EventID: 5001
+    condition: (selection_config_changed and (selection_exclusion_added or (selection_protection_setting and selection_switched_on))) or selection_realtime_disabled
+falsepositives:
+    - Administrators or software installers adding exclusions for applications that Defender slows down or blocks (databases, backup agents, build servers)
+    - Group Policy, Intune or another antivirus product changing Defender settings
+level: high
