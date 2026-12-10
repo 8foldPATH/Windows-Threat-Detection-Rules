@@ -1,0 +1,13 @@
+{
+  "EventID": 13,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "RuleName": "RegistryEvent",
+  "EventType": "SetValue",
+  "UtcTime": "2026-12-10 14:14:15.208",
+  "ProcessGuid": "E7215E56-9DAD-6B1A-1601-000000000B00",
+  "ProcessId": 5204,
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "TargetObject": "HKU\\S-1-5-21-3366361186-1656320352-3700686338-500\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\WTDL-Test-WTD-007-lookalike-powershell-updater",
+  "Details": "\"C:\\Program Files\\WTDL-Test\\Updater.exe\"",
+  "User": "wtdl-win01\\labadmin"
+}

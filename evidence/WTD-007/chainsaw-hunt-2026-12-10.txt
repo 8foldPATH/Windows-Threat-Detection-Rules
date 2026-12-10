@@ -1,0 +1,82 @@
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬────────────────────────┬───────┬──────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │       detections       │ count │  Event.System.Provider   │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:14:06 │ ‣ Run Key Value Set to │ 1     │ Microsoft-Windows-Sysmon │ 13       │ 4829      │ wtdl-win01 │ Image: C:\Windows\System32\reg.exe       │
+│                     │ a Script Interpreter   │       │                          │          │           │            │ TargetObject: HKU\S-1-5-21-3366361186-16 │
+│                     │ or Temporary Location  │       │                          │          │           │            │ 56320352-3700686338-500\SOFTWARE\Microso │
+│                     │                        │       │                          │          │           │            │ ft\Windows\CurrentVersion\Run\WTDL-Test- │
+│                     │                        │       │                          │          │           │            │ WTD-007-tp-powershell                    │
+│                     │                        │       │                          │          │           │            │ RuleName: RegistryEvent                  │
+│                     │                        │       │                          │          │           │            │ EventType: SetValue                      │
+│                     │                        │       │                          │          │           │            │ ProcessId: 8032                          │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-B3AE-6B1A-1402-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 14:14:06.040         │
+│                     │                        │       │                          │          │           │            │ Details: powershell.exe -NoProfile -Wind │
+│                     │                        │       │                          │          │           │            │ owStyle Hidden -Command Write-Output WTD │
+│                     │                        │       │                          │          │           │            │ L-Test                                   │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:14:08 │ ‣ Run Key Value Set to │ 1     │ Microsoft-Windows-Sysmon │ 13       │ 4830      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ a Script Interpreter   │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ or Temporary Location  │       │                          │          │           │            │ TargetObject: HKU\S-1-5-21-3366361186-16 │
+│                     │                        │       │                          │          │           │            │ 56320352-3700686338-500\SOFTWARE\Microso │
+│                     │                        │       │                          │          │           │            │ ft\Windows\CurrentVersion\Run\WTDL-Test- │
+│                     │                        │       │                          │          │           │            │ WTD-007-tp-mshta                         │
+│                     │                        │       │                          │          │           │            │ RuleName: RegistryEvent                  │
+│                     │                        │       │                          │          │           │            │ EventType: SetValue                      │
+│                     │                        │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 14:14:08.073         │
+│                     │                        │       │                          │          │           │            │ Details: mshta.exe C:\Users\Public\WTDL- │
+│                     │                        │       │                          │          │           │            │ Test-WTD-007.hta                         │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:14:09 │ ‣ Run Key Value Set to │ 1     │ Microsoft-Windows-Sysmon │ 13       │ 4831      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ a Script Interpreter   │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ or Temporary Location  │       │                          │          │           │            │ TargetObject: HKLM\SOFTWARE\Microsoft\Wi │
+│                     │                        │       │                          │          │           │            │ ndows\CurrentVersion\Run\WTDL-Test-WTD-0 │
+│                     │                        │       │                          │          │           │            │ 07-tp-temp                               │
+│                     │                        │       │                          │          │           │            │ RuleName: RegistryEvent                  │
+│                     │                        │       │                          │          │           │            │ EventType: SetValue                      │
+│                     │                        │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 14:14:09.089         │
+│                     │                        │       │                          │          │           │            │ Details: C:\Users\labadmin\AppData\Local │
+│                     │                        │       │                          │          │           │            │ \Temp\WTDL-Test-WTD-007.exe              │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:14:10 │ ‣ Run Key Value Set to │ 1     │ Microsoft-Windows-Sysmon │ 13       │ 4834      │ wtdl-win01 │ Image: C:\Windows\System32\reg.exe       │
+│                     │ a Script Interpreter   │       │                          │          │           │            │ TargetObject: HKU\S-1-5-21-3366361186-16 │
+│                     │ or Temporary Location  │       │                          │          │           │            │ 56320352-3700686338-500\SOFTWARE\Microso │
+│                     │                        │       │                          │          │           │            │ ft\Windows\CurrentVersion\Runonce\WTDL-T │
+│                     │                        │       │                          │          │           │            │ est-WTD-007-tp-runonce-cmd               │
+│                     │                        │       │                          │          │           │            │ RuleName: RegistryEvent                  │
+│                     │                        │       │                          │          │           │            │ EventType: SetValue                      │
+│                     │                        │       │                          │          │           │            │ ProcessId: 6748                          │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-B3B2-6B1A-1502-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 14:14:10.130         │
+│                     │                        │       │                          │          │           │            │ Details: cmd.exe /c echo WTDL-Test WTD-0 │
+│                     │                        │       │                          │          │           │            │ 07                                       │
+├─────────────────────┼────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:14:12 │ ‣ Run Key Value Set to │ 1     │ Microsoft-Windows-Sysmon │ 13       │ 4835      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ a Script Interpreter   │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ or Temporary Location  │       │                          │          │           │            │ TargetObject: HKLM\SOFTWARE\Wow6432Node\ │
+│                     │                        │       │                          │          │           │            │ Microsoft\Windows\CurrentVersion\Run\WTD │
+│                     │                        │       │                          │          │           │            │ L-Test-WTD-007-tp-wow64-rundll32         │
+│                     │                        │       │                          │          │           │            │ RuleName: RegistryEvent                  │
+│                     │                        │       │                          │          │           │            │ EventType: SetValue                      │
+│                     │                        │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                        │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                        │       │                          │          │           │            │ 000000B00                                │
+│                     │                        │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                        │       │                          │          │           │            │ UtcTime: 2026-12-10 14:14:12.146         │
+│                     │                        │       │                          │          │           │            │ Details: rundll32.exe C:\Users\Public\WT │
+│                     │                        │       │                          │          │           │            │ DL-Test-WTD-007.dll,Start                │
+└─────────────────────┴────────────────────────┴───────┴──────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘

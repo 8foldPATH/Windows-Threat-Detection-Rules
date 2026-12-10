@@ -21,6 +21,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-004 Office or script host starts a shell, lab-validated (Office simulated) | #14 |
 | 10 Dec 2026 | WTD-005 Suspicious scheduled task creation (4698), lab-validated; Chainsaw mapping script | #15 |
 | 10 Dec 2026 | WTD-006 Suspicious service installation (7045), lab-validated | #16 |
+| 10 Dec 2026 | WTD-007 Run key value set to an interpreter or Temp path (Sysmon 13), lab-validated | #17 |
 
 ---
 
@@ -210,6 +211,22 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - **I blamed the tool when the test was wrong.** A quick Chainsaw check returned 0 hits, and I spent several steps suspecting the mapping (a missing `service: system` block). The real cause: the test rule looked for "WTDL" in `ImagePath`, but the old event's `ImagePath` was `cmd.exe /c exit 0`. Only its *name* contained "WTDL". With a correct value, the stock mapping worked first time. The opposite of WTD-005's lesson, and just as important.
 - In 7045, the `ServiceName` of a `New-Service` service is its **display name**, which broke my first `chainsaw search` for the look-alikes (spaces instead of hyphens). 4697 records the real name.
 
+## 10 December 2026: WTD-007, Run key persistence (PR #17)
+
+**What was done**
+- Rule `registry_set_run_key_suspicious_value.yml`, the first **registry** rule (Sysmon 13). It alerts when a value under a `Run` or `RunOnce` key (HKLM, per-user HKU, or WOW6432Node) has data that runs an interpreter or points to `C:\Users\Public` or a Temp folder. ATT&CK: T1547.001, listed under Persistence and Privilege Escalation (checked on attack.mitre.org; the same technique covers the Startup folder, WTD-008).
+- Simulation `lab/simulations/WTD-007.ps1`: 9 values (5 suspicious, 4 look-alikes) written with both `reg.exe` and `Set-ItemProperty`, and all deleted a few seconds later in a `finally` block.
+- **Result:** lab-validated, with 5 of 5 true positives detected and 0 of 4 look-alikes (plus a clean-up deletion event).
+
+**Decisions**
+- **Plain `AppData` isn't flagged here**, unlike WTD-005 and WTD-006, because normal per-user apps (Teams, OneDrive, Spotify) start from `AppData` through the HKCU Run key. Only `AppData\Local\Temp` is flagged. A look-alike tested a per-user app in `AppData\Local`.
+- **The key is matched on the full `\Microsoft\Windows\CurrentVersion\Run\` path.** The lab's own telemetry check (27 November) had used a fake key, `...\WTDL-Test\CurrentVersion\Run`, which Sysmon still logged because its filter only needs `\CurrentVersion\Run`. That became a look-alike: logged, but never run by Windows.
+- I wasn't sure Chainsaw had the registry fields (`TargetObject`, `Details`), so I checked the mapping before writing the rule. It had them.
+
+**What went wrong / lessons**
+- **Process mistake on my side:** after the user said WTD-006 was merged, I deleted the local branch and created the WTD-007 branch without checking that the merge had reached GitHub. It hadn't yet. Nothing was lost (the branch was on GitHub), and the empty WTD-007 branch was recreated once the merge arrived. Lesson: confirm the merge commit is on `origin/main` before tidying up.
+- Windows stored test 4's key as **`Runonce`** (lower-case "o") even though the script wrote `RunOnce`. The rule matched because Sigma is case-insensitive. A case-sensitive search would have missed it.
+
 ---
 
 ## Running list of lessons
@@ -228,6 +245,8 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - A tool returning "0 hits" isn't proof that nothing matched: check that it can see the field at all (Chainsaw's mapping).
 - Compare log sources in the lab before choosing one: here, Sysmon 1 saw only 2 of the 8 tasks.
 - Before blaming a tool for "0 hits", check the test data actually contains the value being searched for.
+- Confirm a merge is on `origin/main` before deleting branches or starting the next one.
+- Windows doesn't always keep the case you wrote (`RunOnce` became `Runonce`): match case-insensitively.
 
 ## Open items
 

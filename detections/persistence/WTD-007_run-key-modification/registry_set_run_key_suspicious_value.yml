@@ -1,0 +1,51 @@
+title: Run Key Value Set to a Script Interpreter or Temporary Location
+id: e3cc5376-f933-4ca6-9445-9693028fe694
+status: test
+description: |
+    Detects a value written under a Windows Run or RunOnce registry key (machine-wide, per-user or
+    the 32-bit WOW6432Node copy) whose data runs a command or script interpreter (PowerShell,
+    cmd.exe, mshta.exe, rundll32.exe, regsvr32.exe, Windows Script Host) or a program in
+    C:\Users\Public or a Temp folder. Programs listed under these keys start automatically when a
+    user logs on, so attackers add entries here to keep their code running.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+    - https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection_key:
+        TargetObject|contains:
+            - '\Microsoft\Windows\CurrentVersion\Run\'
+            - '\Microsoft\Windows\CurrentVersion\RunOnce\'
+    selection_interpreter:
+        Details|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe'
+            - 'cmd /c'
+            - '%COMSPEC%'
+            - 'mshta'
+            - 'rundll32'
+            - 'regsvr32'
+            - 'wscript'
+            - 'cscript'
+    selection_temp_path:
+        Details|contains:
+            - '\Users\Public\'
+            - '\AppData\Local\Temp\'
+            - '\Windows\Temp\'
+            - '%PUBLIC%'
+            - '%TEMP%'
+            - '%TMP%'
+    condition: selection_key and (selection_interpreter or selection_temp_path)
+falsepositives:
+    - Software that starts a helper through rundll32.exe or a PowerShell or cmd.exe wrapper at logon
+    - Installers that use RunOnce with cmd.exe to finish setup after a reboot
+level: medium
