@@ -1,0 +1,16 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "TargetProcessGUID": "{297bc33e-5c2e-5f2b-0c00-000000000400}",
+  "SourceProcessGUID": "{297bc33e-5c2f-5f2b-1200-000000000400}",
+  "CallTrace": "C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+6a7f5|c:\\windows\\system32\\lsm.dll+10daa|c:\\windows\\system32\\lsm.dll+1008d|C:\\windows\\System32\\RPCRT4.dll+76953|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System32\\RPCRT4.dll+37a4c|C:\\windows\\System32\\RPCRT4.dll+548c8|C:\\windows\\System32\\RPCRT4.dll+2c921|C:\\windows\\System32\\RPCRT4.dll+2c1db|C:\\windows\\System32\\RPCRT4.dll+1a86f|C:\\windows\\System32\\RPCRT4.dll+19d1a|C:\\windows\\System32\\RPCRT4.dll+19301|C:\\windows\\System32\\RPCRT4.dll+18d6e|C:\\windows\\System32\\RPCRT4.dll+169a5|C:\\windows\\SYSTEM32\\ntdll.dll+333ed|C:\\windows\\SYSTEM32\\ntdll.dll+34142|C:\\windows\\System32\\KERNEL32.DLL+17bd4|C:\\windows\\SYSTEM32\\ntdll.dll+6ce51",
+  "ProcessId": "452",
+  "SourceImage": "C:\\windows\\system32\\svchost.exe",
+  "UtcTime": "2020-08-07 14:32:46.927",
+  "GrantedAccess": "0x1000",
+  "SourceProcessId": "452",
+  "SourceThreadId": "7584",
+  "TargetProcessId": "768",
+  "TargetImage": "C:\\windows\\system32\\lsass.exe",
+  "RuleName": "-"
+}

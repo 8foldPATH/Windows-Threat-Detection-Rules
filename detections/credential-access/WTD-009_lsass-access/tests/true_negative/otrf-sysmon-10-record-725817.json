@@ -1,0 +1,16 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "TargetProcessGUID": "{297bc33e-5c2e-5f2b-0c00-000000000400}",
+  "SourceProcessGUID": "{297bc33e-5c31-5f2b-2b00-000000000400}",
+  "CallTrace": "C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+2726e|c:\\windows\\system32\\sysmain.dll+7a8cb|c:\\windows\\system32\\sysmain.dll+52730|c:\\windows\\system32\\sysmain.dll+1c468|c:\\windows\\system32\\sysmain.dll+1bf95|c:\\windows\\system32\\sysmain.dll+74b0d|c:\\windows\\system32\\sysmain.dll+73b32|c:\\windows\\system32\\sysmain.dll+601a3|C:\\windows\\system32\\svchost.exe+314c|C:\\windows\\System32\\sechost.dll+2de2|C:\\windows\\System32\\KERNEL32.DLL+17bd4|C:\\windows\\SYSTEM32\\ntdll.dll+6ce51",
+  "ProcessId": "1784",
+  "SourceImage": "C:\\windows\\system32\\svchost.exe",
+  "UtcTime": "2020-08-07 14:33:44.832",
+  "GrantedAccess": "0x2000",
+  "SourceProcessId": "1784",
+  "SourceThreadId": "1876",
+  "TargetProcessId": "768",
+  "TargetImage": "C:\\windows\\system32\\lsass.exe",
+  "RuleName": "-"
+}

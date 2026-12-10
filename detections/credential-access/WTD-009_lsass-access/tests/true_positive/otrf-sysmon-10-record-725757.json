@@ -1,0 +1,16 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "TargetProcessGUID": "{297bc33e-5c2e-5f2b-0c00-000000000400}",
+  "SourceProcessGUID": "{297bc33e-65d0-5f2d-8207-000000000400}",
+  "CallTrace": "C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+2726e|UNKNOWN(000002EE319439BF)",
+  "ProcessId": "1648",
+  "SourceImage": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "UtcTime": "2020-08-07 14:32:56.540",
+  "GrantedAccess": "0x1010",
+  "SourceProcessId": "1648",
+  "SourceThreadId": "7324",
+  "TargetProcessId": "768",
+  "TargetImage": "C:\\windows\\system32\\lsass.exe",
+  "RuleName": "-"
+}
