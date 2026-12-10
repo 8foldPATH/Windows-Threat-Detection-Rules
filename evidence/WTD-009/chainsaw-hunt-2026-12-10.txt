@@ -1,0 +1,76 @@
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬────────────────────────────────────┬───────┬──────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │             detections             │ count │  Event.System.Provider   │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼────────────────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:32:33 │ ‣ LSASS Opened With Memory-Reading │ 1     │ Microsoft-Windows-Sysmon │ 10       │ 4946      │ wtdl-win01 │ TargetProcessId: 804                     │
+│                     │ Access Rights                      │       │                          │          │           │            │ TargetImage: C:\Windows\system32\lsass.e │
+│                     │                                    │       │                          │          │           │            │ xe                                       │
+│                     │                                    │       │                          │          │           │            │ TargetUser: NT AUTHORITY\SYSTEM          │
+│                     │                                    │       │                          │          │           │            │ SourceThreadId: 2224                     │
+│                     │                                    │       │                          │          │           │            │ RuleName: ProcessAccess                  │
+│                     │                                    │       │                          │          │           │            │ SourceUser: wtdl-win01\labadmin          │
+│                     │                                    │       │                          │          │           │            │ GrantedAccess: '0x1010'                  │
+│                     │                                    │       │                          │          │           │            │ SourceProcessGUID: E7215E56-9DAD-6B1A-16 │
+│                     │                                    │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                                    │       │                          │          │           │            │ SourceProcessId: 5204                    │
+│                     │                                    │       │                          │          │           │            │ TargetProcessGUID: E7215E56-9C3F-6B1A-0C │
+│                     │                                    │       │                          │          │           │            │ 00-000000000B00                          │
+│                     │                                    │       │                          │          │           │            │ CallTrace: C:\Windows\SYSTEM32\ntdll.dll │
+│                     │                                    │       │                          │          │           │            │ +162714|C:\Windows\System32\KERNELBASE.d │
+│                     │                                    │       │                          │          │           │            │ ll+34cd6|UNKNOWN(00007FFDE6553198)       │
+│                     │                                    │       │                          │          │           │            │ UtcTime: 2026-12-10 14:32:33.990         │
+│                     │                                    │       │                          │          │           │            │ SourceImage: C:\Windows\System32\Windows │
+│                     │                                    │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+├─────────────────────┼────────────────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:32:35 │ ‣ LSASS Opened With Memory-Reading │ 1     │ Microsoft-Windows-Sysmon │ 10       │ 4947      │ wtdl-win01 │ TargetProcessId: 804                     │
+│                     │ Access Rights                      │       │                          │          │           │            │ TargetImage: C:\Windows\system32\lsass.e │
+│                     │                                    │       │                          │          │           │            │ xe                                       │
+│                     │                                    │       │                          │          │           │            │ TargetUser: NT AUTHORITY\SYSTEM          │
+│                     │                                    │       │                          │          │           │            │ SourceThreadId: 2224                     │
+│                     │                                    │       │                          │          │           │            │ RuleName: ProcessAccess                  │
+│                     │                                    │       │                          │          │           │            │ SourceUser: wtdl-win01\labadmin          │
+│                     │                                    │       │                          │          │           │            │ GrantedAccess: '0x1410'                  │
+│                     │                                    │       │                          │          │           │            │ SourceProcessGUID: E7215E56-9DAD-6B1A-16 │
+│                     │                                    │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                                    │       │                          │          │           │            │ SourceProcessId: 5204                    │
+│                     │                                    │       │                          │          │           │            │ TargetProcessGUID: E7215E56-9C3F-6B1A-0C │
+│                     │                                    │       │                          │          │           │            │ 00-000000000B00                          │
+│                     │                                    │       │                          │          │           │            │ CallTrace: C:\Windows\SYSTEM32\ntdll.dll │
+│                     │                                    │       │                          │          │           │            │ +162714|C:\Windows\System32\KERNELBASE.d │
+│                     │                                    │       │                          │          │           │            │ ll+34cd6|UNKNOWN(00007FFDE6553198)       │
+│                     │                                    │       │                          │          │           │            │ UtcTime: 2026-12-10 14:32:34.998         │
+│                     │                                    │       │                          │          │           │            │ SourceImage: C:\Windows\System32\Windows │
+│                     │                                    │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+├─────────────────────┼────────────────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:32:36 │ ‣ LSASS Opened With Memory-Reading │ 1     │ Microsoft-Windows-Sysmon │ 10       │ 4948      │ wtdl-win01 │ TargetProcessId: 804                     │
+│                     │ Access Rights                      │       │                          │          │           │            │ TargetImage: C:\Windows\system32\lsass.e │
+│                     │                                    │       │                          │          │           │            │ xe                                       │
+│                     │                                    │       │                          │          │           │            │ TargetUser: NT AUTHORITY\SYSTEM          │
+│                     │                                    │       │                          │          │           │            │ SourceThreadId: 2224                     │
+│                     │                                    │       │                          │          │           │            │ RuleName: ProcessAccess                  │
+│                     │                                    │       │                          │          │           │            │ SourceUser: wtdl-win01\labadmin          │
+│                     │                                    │       │                          │          │           │            │ GrantedAccess: '0x1f3fff'                │
+│                     │                                    │       │                          │          │           │            │ SourceProcessGUID: E7215E56-9DAD-6B1A-16 │
+│                     │                                    │       │                          │          │           │            │ 01-000000000B00                          │
+│                     │                                    │       │                          │          │           │            │ SourceProcessId: 5204                    │
+│                     │                                    │       │                          │          │           │            │ TargetProcessGUID: E7215E56-9C3F-6B1A-0C │
+│                     │                                    │       │                          │          │           │            │ 00-000000000B00                          │
+│                     │                                    │       │                          │          │           │            │ CallTrace: C:\Windows\SYSTEM32\ntdll.dll │
+│                     │                                    │       │                          │          │           │            │ +162714|C:\Windows\System32\KERNELBASE.d │
+│                     │                                    │       │                          │          │           │            │ ll+34cd6|C:\Windows\assembly\NativeImage │
+│                     │                                    │       │                          │          │           │            │ s_v4.0.30319_64\System\8035c46a9bed0532d │
+│                     │                                    │       │                          │          │           │            │ b5bd8ebf18e3449\System.ni.dll+350d70|C:\ │
+│                     │                                    │       │                          │          │           │            │ Windows\assembly\NativeImages_v4.0.30319 │
+│                     │                                    │       │                          │          │           │            │ _64\System\8035c46a9bed0532db5bd8ebf18e3 │
+│                     │                                    │       │                          │          │           │            │ 449\System.ni.dll+2cea4e|C:\Windows\asse │
+│                     │                                    │       │                          │          │           │            │ mbly\NativeImages_v4.0.30319_64\System\8 │
+│                     │                                    │       │                          │          │           │            │ 035c46a9bed0532db5bd8ebf18e3449\System.n │
+│                     │                                    │       │                          │          │           │            │ i.dll+2cd5f5|C:\Windows\assembly\NativeI │
+│                     │                                    │       │                          │          │           │            │ mages_v4.0.30319_64\System\8035c46a9bed0 │
+│                     │                                    │       │                          │          │           │            │ 532d...                                  │
+│                     │                                    │       │                          │          │           │            │ (use --full to show all content)         │
+│                     │                                    │       │                          │          │           │            │ UtcTime: 2026-12-10 14:32:36.015         │
+│                     │                                    │       │                          │          │           │            │ SourceImage: C:\Windows\System32\Windows │
+│                     │                                    │       │                          │          │           │            │ PowerShell\v1.0\powershell.exe           │
+└─────────────────────┴────────────────────────────────────┴───────┴──────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘

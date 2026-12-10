@@ -1,0 +1,41 @@
+title: LSASS Opened With Memory-Reading Access Rights
+id: 5faa461e-1b8c-4173-bd3c-25756e6ef406
+status: test
+description: |
+    Detects a process opening lsass.exe with access rights that include reading its memory
+    (PROCESS_VM_READ), using the access masks typical of credential dumping tools such as
+    Mimikatz (0x1010, 0x1410, 0x1438), ProcDump and comsvcs.dll MiniDump (0x1fffff and
+    0x1f0fff-style full access). Windows' own routine accesses to LSASS use 0x1000 (query
+    limited information), which can't read memory and doesn't match.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+    - https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+    - https://github.com/OTRF/Security-Datasets
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    product: windows
+    category: process_access
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess:
+            - '0x1010'
+            - '0x1038'
+            - '0x1410'
+            - '0x1418'
+            - '0x1438'
+            - '0x143a'
+            - '0x1f0fff'
+            - '0x1f1fff'
+            - '0x1f2fff'
+            - '0x1f3fff'
+            - '0x1fffff'
+    condition: selection
+falsepositives:
+    - Security, EDR and anti-virus products that scan LSASS memory
+    - Crash dump and diagnostics tools used by administrators on a misbehaving LSASS
+level: high
