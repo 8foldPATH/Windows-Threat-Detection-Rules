@@ -1,0 +1,9 @@
+{
+  "EventID": 7045,
+  "Channel": "System",
+  "ServiceName": "WTDL-Test WTD-006 tp-powershell",
+  "ImagePath": "powershell.exe -NoProfile -WindowStyle Hidden -Command Write-Output WTDL-Test",
+  "StartType": "demand start",
+  "AccountName": "LocalSystem",
+  "ServiceType": "user mode service"
+}

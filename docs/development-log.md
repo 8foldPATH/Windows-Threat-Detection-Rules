@@ -20,6 +20,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-003 Cmd.exe discovery command chain, lab-validated | #13 |
 | 10 Dec 2026 | WTD-004 Office or script host starts a shell, lab-validated (Office simulated) | #14 |
 | 10 Dec 2026 | WTD-005 Suspicious scheduled task creation (4698), lab-validated; Chainsaw mapping script | #15 |
+| 10 Dec 2026 | WTD-006 Suspicious service installation (7045), lab-validated | #16 |
 
 ---
 
@@ -193,6 +194,22 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - **Triage finding:** 4698 on Windows Server 2025 records `ClientProcessId`. For `schtasks.exe` tasks it was `schtasks.exe`. For `Register-ScheduledTask` tasks it was **`WmiPrvSE.exe`**, because the PowerShell ScheduledTasks module works through WMI, so the real creator has to be found in 4104 script blocks.
 - 4699 (task deleted) events have an empty `TaskContent`, so they can't trigger the rule. They weren't stored as test events, because they wouldn't prove anything.
 
+## 10 December 2026: WTD-006, suspicious service installation (PR #16)
+
+**What was done**
+- Rule `win_system_service_install_suspicious_image_path.yml`, the first rule on the **System log**. It alerts on event 7045 (service installed) when `ImagePath` contains an interpreter (`cmd.exe`, `%COMSPEC%`, PowerShell, `mshta`, `rundll32` and so on) or a user-writable folder. ATT&CK: T1543.003, listed under Persistence and Privilege Escalation (checked on attack.mitre.org, which cites `sc create ... binpath= ...` with a `cmd /c` payload in real intrusions).
+- Simulation `lab/simulations/WTD-006.ps1`: 8 services (5 suspicious, 3 look-alikes) made with both `sc.exe` and `New-Service`. All had a manual start type, none were ever started, and all were deleted at the end.
+- **Result:** lab-validated, with 5 of 5 true positives detected and 0 of 3 look-alikes.
+
+**Decisions**
+- **7045 rather than 4697:** 7045 is logged by default on every Windows version, while 4697 needs advanced auditing. 4697 has better triage data (who created the service and from which process), so the README uses it for triage. The lab confirmed both recorded all 8 services, while Sysmon 1 saw only the 4 `sc.exe` ones.
+- **Only `ImagePath` is checked**, never the service name, because the name is chosen by the attacker. One look-alike had "PowerShell" in its name only.
+- A `Provider_Name` condition (common in SigmaHQ rules) was considered and dropped: our flat test events don't record the provider, and it would have silently broken the tests.
+
+**What went wrong / lessons**
+- **I blamed the tool when the test was wrong.** A quick Chainsaw check returned 0 hits, and I spent several steps suspecting the mapping (a missing `service: system` block). The real cause: the test rule looked for "WTDL" in `ImagePath`, but the old event's `ImagePath` was `cmd.exe /c exit 0`. Only its *name* contained "WTDL". With a correct value, the stock mapping worked first time. The opposite of WTD-005's lesson, and just as important.
+- In 7045, the `ServiceName` of a `New-Service` service is its **display name**, which broke my first `chainsaw search` for the look-alikes (spaces instead of hyphens). 4697 records the real name.
+
 ---
 
 ## Running list of lessons
@@ -210,6 +227,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - A labelled stand-in can test rule logic when the real software isn't available, but never claim it tested the real thing.
 - A tool returning "0 hits" isn't proof that nothing matched: check that it can see the field at all (Chainsaw's mapping).
 - Compare log sources in the lab before choosing one: here, Sysmon 1 saw only 2 of the 8 tasks.
+- Before blaming a tool for "0 hits", check the test data actually contains the value being searched for.
 
 ## Open items
 

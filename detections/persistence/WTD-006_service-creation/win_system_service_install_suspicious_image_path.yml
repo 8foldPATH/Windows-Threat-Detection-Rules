@@ -1,0 +1,51 @@
+title: Service Installed With a Script Interpreter or User-Writable Path
+id: 4e1fafab-a811-4d54-b638-c955d100b58d
+status: test
+description: |
+    Detects a new Windows service (System event 7045) whose ImagePath runs a command or script
+    interpreter (cmd.exe or %COMSPEC%, PowerShell, mshta.exe, rundll32.exe, regsvr32.exe, Windows
+    Script Host) or a program in a user-writable folder (Users\Public, AppData, Windows\Temp).
+    Legitimate services run their own executable from Program Files or System32. Attackers create
+    services like these to run commands as SYSTEM and to persist across reboots, and remote
+    execution tools create them on target hosts.
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_event:
+        EventID: 7045
+    selection_interpreter:
+        ImagePath|contains:
+            - 'cmd.exe'
+            - '%COMSPEC%'
+            - 'powershell'
+            - 'pwsh'
+            - 'mshta'
+            - 'rundll32'
+            - 'regsvr32'
+            - 'wscript'
+            - 'cscript'
+    selection_user_path:
+        ImagePath|contains:
+            - '\Users\Public\'
+            - '\AppData\'
+            - '\Windows\Temp\'
+            - '%PUBLIC%'
+            - '%APPDATA%'
+            - '%LOCALAPPDATA%'
+            - '%TEMP%'
+            - '%TMP%'
+    condition: selection_event and (selection_interpreter or selection_user_path)
+falsepositives:
+    - Software installers and agents that register a service wrapping a script (for example monitoring or backup agents)
+    - Administrators creating temporary services to run a command as SYSTEM
+level: high
