@@ -1,0 +1,12 @@
+{
+  "EventID": 11,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "RuleName": "FileCreate",
+  "UtcTime": "2026-12-10 14:22:34.571",
+  "ProcessGuid": "E7215E56-9DAD-6B1A-1601-000000000B00",
+  "ProcessId": 5204,
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "TargetFilename": "C:\\lab\\WTDL-Test-WTD-008\\Start Menu\\Programs\\Startup\\WTDL-Test-WTD-008.bat",
+  "CreationUtcTime": "2026-12-10 14:22:34.569",
+  "User": "wtdl-win01\\labadmin"
+}

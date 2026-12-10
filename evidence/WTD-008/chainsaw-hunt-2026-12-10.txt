@@ -1,0 +1,70 @@
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬─────────────────────────┬───────┬──────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │       detections        │ count │  Event.System.Provider   │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:22:26 │ ‣ Executable, Script or │ 1     │ Microsoft-Windows-Sysmon │ 11       │ 4900      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ Script-Made Shortcut    │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ Created in a Startup    │       │                          │          │           │            │ CreationUtcTime: 2026-12-10 14:22:26.254 │
+│                     │ Folder                  │       │                          │          │           │            │ RuleName: FileCreate                     │
+│                     │                         │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ TargetFilename: C:\Users\labadmin\AppDat │
+│                     │                         │       │                          │          │           │            │ a\Roaming\Microsoft\Windows\Start Menu\P │
+│                     │                         │       │                          │          │           │            │ rograms\Startup\WTDL-Test-WTD-008.bat    │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 14:22:26.254         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:22:27 │ ‣ Executable, Script or │ 1     │ Microsoft-Windows-Sysmon │ 11       │ 4901      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ Script-Made Shortcut    │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ Created in a Startup    │       │                          │          │           │            │ CreationUtcTime: 2026-12-10 14:22:27.293 │
+│                     │ Folder                  │       │                          │          │           │            │ RuleName: FileCreate                     │
+│                     │                         │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ TargetFilename: C:\Users\labadmin\AppDat │
+│                     │                         │       │                          │          │           │            │ a\Roaming\Microsoft\Windows\Start Menu\P │
+│                     │                         │       │                          │          │           │            │ rograms\Startup\WTDL-Test-WTD-008.vbs    │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 14:22:27.294         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:22:28 │ ‣ Executable, Script or │ 1     │ Microsoft-Windows-Sysmon │ 11       │ 4902      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ Script-Made Shortcut    │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ Created in a Startup    │       │                          │          │           │            │ CreationUtcTime: 2026-12-10 14:22:28.342 │
+│                     │ Folder                  │       │                          │          │           │            │ RuleName: FileCreate                     │
+│                     │                         │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ TargetFilename: C:\ProgramData\Microsoft │
+│                     │                         │       │                          │          │           │            │ \Windows\Start Menu\Programs\Startup\WTD │
+│                     │                         │       │                          │          │           │            │ L-Test-WTD-008.exe                       │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 14:22:28.342         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:22:29 │ ‣ Executable, Script or │ 1     │ Microsoft-Windows-Sysmon │ 11       │ 4903      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ Script-Made Shortcut    │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ Created in a Startup    │       │                          │          │           │            │ CreationUtcTime: 2026-12-10 14:22:29.369 │
+│                     │ Folder                  │       │                          │          │           │            │ RuleName: FileCreate                     │
+│                     │                         │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ TargetFilename: C:\Users\labadmin\AppDat │
+│                     │                         │       │                          │          │           │            │ a\Roaming\Microsoft\Windows\Start Menu\P │
+│                     │                         │       │                          │          │           │            │ rograms\Startup\WTDL-Test-WTD-008.hta    │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 14:22:29.371         │
+├─────────────────────┼─────────────────────────┼───────┼──────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-10 14:22:30 │ ‣ Executable, Script or │ 1     │ Microsoft-Windows-Sysmon │ 11       │ 4904      │ wtdl-win01 │ Image: C:\Windows\System32\WindowsPowerS │
+│                     │ Script-Made Shortcut    │       │                          │          │           │            │ hell\v1.0\powershell.exe                 │
+│                     │ Created in a Startup    │       │                          │          │           │            │ CreationUtcTime: 2026-12-10 14:22:30.461 │
+│                     │ Folder                  │       │                          │          │           │            │ RuleName: FileCreate                     │
+│                     │                         │       │                          │          │           │            │ ProcessId: 5204                          │
+│                     │                         │       │                          │          │           │            │ ProcessGuid: E7215E56-9DAD-6B1A-1601-000 │
+│                     │                         │       │                          │          │           │            │ 000000B00                                │
+│                     │                         │       │                          │          │           │            │ User: wtdl-win01\labadmin                │
+│                     │                         │       │                          │          │           │            │ TargetFilename: C:\Users\labadmin\AppDat │
+│                     │                         │       │                          │          │           │            │ a\Roaming\Microsoft\Windows\Start Menu\P │
+│                     │                         │       │                          │          │           │            │ rograms\Startup\WTDL-Test-WTD-008-ps.lnk │
+│                     │                         │       │                          │          │           │            │ UtcTime: 2026-12-10 14:22:30.463         │
+└─────────────────────┴─────────────────────────┴───────┴──────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘

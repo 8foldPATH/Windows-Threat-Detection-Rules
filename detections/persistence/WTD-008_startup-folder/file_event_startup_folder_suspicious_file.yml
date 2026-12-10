@@ -1,0 +1,56 @@
+title: Executable, Script or Script-Made Shortcut Created in a Startup Folder
+id: 16d9710a-fbb8-4e52-bbba-64a098bf025d
+status: test
+description: |
+    Detects a file created in a Windows Startup folder (per-user or all-users) that is either an
+    executable or script type (.exe, .bat, .cmd, .vbs, .js, .hta, .ps1 and similar), or a .lnk
+    shortcut written by a command or script interpreter. Everything in a Startup folder runs when
+    the user logs on. Legitimate software normally places shortcuts there through an installer or
+    Explorer; scripts, executables and shortcuts made by script engines are typical of malware.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection_folder:
+        TargetFilename|contains: '\Microsoft\Windows\Start Menu\Programs\Startup\'
+    selection_executable_type:
+        TargetFilename|endswith:
+            - '.exe'
+            - '.scr'
+            - '.com'
+            - '.pif'
+            - '.bat'
+            - '.cmd'
+            - '.vbs'
+            - '.vbe'
+            - '.js'
+            - '.jse'
+            - '.wsf'
+            - '.wsh'
+            - '.hta'
+            - '.ps1'
+    selection_shortcut:
+        TargetFilename|endswith: '.lnk'
+    selection_interpreter_writer:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\cmd.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+    condition: selection_folder and (selection_executable_type or (selection_shortcut and selection_interpreter_writer))
+falsepositives:
+    - Administrators or login scripts that copy a batch file or script into a Startup folder
+    - Deployment scripts written in PowerShell that create Startup shortcuts for users
+level: high
