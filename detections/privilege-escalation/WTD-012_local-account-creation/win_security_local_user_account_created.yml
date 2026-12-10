@@ -1,0 +1,29 @@
+title: Local User Account Created
+id: 2765eec3-4c56-43f2-be83-230385fa5391
+status: test
+description: |
+    Detects the creation of a user account (Security event 4720). On a workstation or member
+    server this is a local account, which attackers create to keep access to a host they have
+    compromised (often followed by adding it to Administrators, see WTD-013). Machine accounts,
+    whose names end in "$", are excluded.
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4720
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    filter_machine_account:
+        TargetUserName|endswith: '$'
+    condition: selection and not filter_machine_account
+falsepositives:
+    - Administrators or helpdesk staff creating local accounts for support or service use
+    - Server builds, deployment tools and some software installers that create local service accounts
+level: medium
