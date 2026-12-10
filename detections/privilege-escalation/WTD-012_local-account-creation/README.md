@@ -82,7 +82,7 @@ The 15 minutes of logs were exported with [`lab/Export-LabLogs.ps1`](../../../la
 
 Notes:
 - **A script bug, fixed before the evidence run.** The first version used a 28-character password. Over 14 characters, `net user /add` stops to ask a Y/N question, which the script's captured output hid, so it seemed to hang. Three attempts were cancelled with Ctrl+C. The logs show their `net user` commands but **no 4720**: the account isn't created until the question is answered. The password was cut to 14 characters, and the successful run used the fixed script.
-- **Windows' automatic group change:** creating a local account also adds it to the **Users** group, which logs its own 4732 (record 14404). That's useful for WTD-013, which should ignore non-privileged groups.
+- **Windows' automatic group changes:** every new local account is put in its hidden primary group "None" (4728, records 14399 and 14405). `net user /add` also adds it to the **Users** group (4732, record 14404), but `New-LocalUser` doesn't. (Corrected in PR #23: this note first said every new account is added to Users.) WTD-013 uses the Users event as a true negative.
 - **The password is on the command line:** `net user <name> <password> /add` puts the password in the process command line, so Sysmon 1 and Security 4688 record it. Those events aren't committed. For analysts this is a finding in itself: search process-creation logs for `net user` with `/add` to recover what an attacker set.
 
 **Evidence:**

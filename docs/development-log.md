@@ -27,6 +27,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-010 LSASS dump command line (Sysmon 1 / 4688): hand-run lab tests + OTRF dataset | #20 |
 | 10 Dec 2026 | WTD-011 SAM/SECURITY registry hive saved (Sysmon 1 / 4688): stand-in + OTRF datasets | #21 |
 | 10 Dec 2026 | WTD-012 Local user account created (Security 4720), lab-validated | #22 |
+| 10 Dec 2026 | WTD-013 Member added to a privileged local group (Security 4732), lab-validated | #23 |
 
 ---
 
@@ -330,7 +331,25 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - **The script hung.** Over 14 characters, `net user /add` asks a hidden Y/N question, and capturing its output (to keep things quiet) hid the question. The password was cut to 14 characters. GitHub's raw links then kept serving the old file for a few minutes, so it hung a few more times before the fix came through.
 - **The logs proved what happened:** the cancelled attempts show `net user` commands but no 4720, so no account was created. That was confirmed from evidence rather than assumed.
 - **The cleanup had a latent bug, fixed before the first run:** with `$ErrorActionPreference = 'Stop'`, an error message from `net.exe` in PowerShell 5.1 throws, and in a `finally` block it would have skipped the account deletion. The cleanup now runs with `Continue`.
-- **Windows' own behaviour:** each new local account is automatically added to **Users** (its own 4732), and 4720 always shows the account as disabled with "password not required" until it's enabled and its password is set a moment later. Both are now noted for WTD-013 and for triage.
+- **Windows' own behaviour:** each new local account gets a 4728 for its hidden primary group "None", and the one made with `net user /add` was also added to **Users** (its own 4732). (First written as "every new account is added to Users"; WTD-013 showed `New-LocalUser` doesn't do that, so this was corrected in PR #23.) 4720 always shows the account as disabled with "password not required" until it's enabled and its password is set a moment later. Both are now noted for WTD-013 and for triage.
+
+---
+
+## 10 December 2026: WTD-013, privileged local group membership (PR #23)
+
+**What was done**
+- Rule `win_security_member_added_privileged_local_group.yml`: Security 4732 where the group's SID is one of eight privileged built-in groups (Administrators, Remote Desktop Users, Backup Operators, Remote Management Users, Hyper-V Administrators, Account/Server/Print Operators). Level high. ATT&CK T1098.007 Additional Local or Domain Groups, tactics Persistence and Privilege Escalation (checked on attack.mitre.org).
+- `lab/simulations/WTD-013.ps1` created a disabled test account and a custom group, added the account to three privileged groups and the custom group, then undid everything and confirmed it.
+- Result: 3 of 3 privileged additions detected, and none of the other 18 account and group events. The pre-flight also showed that the rule matches WTD-012's real "added to Administrators" event.
+
+**Decisions**
+- **Match groups by SID, not name:** built-in SIDs are the same in every language, while names are translated.
+- **Domain groups left out:** they use different events (4728 and 4756) on domain controllers, and the lab has no domain. Documented as a limitation.
+- **The cleanup steps are each wrapped in `try`/`catch`**, building on the WTD-012 lesson, so one "not a member" error can't skip the deletions.
+
+**What went wrong / lessons**
+- **A wrong prediction, carried over from WTD-012:** I had written that every new local account is added to **Users** (4732). The WTD-013 run (using `New-LocalUser`) had no such event. Comparing both exports showed that every new account gets a **4728** for its hidden primary group "None" (`-513`), and only `net user /add` also adds it to Users. The WTD-012 README, this log's WTD-012 entry and the script comments were corrected, and the real Users event from WTD-012 (record 14404) is reused as a labelled true negative.
+- Lesson: a behaviour seen once with one tool isn't a rule. Check it with the other tools before writing it down as fact.
 
 ---
 
@@ -362,6 +381,8 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Hiding a command's output can hide its prompts too: a "hang" may be a question nobody can see.
 - In Windows PowerShell 5.1, native-command error text can throw under `Stop`: relax it in cleanup blocks.
 - GitHub raw links cache for a few minutes after a push.
+- A behaviour seen once, with one tool, isn't a rule: check it with the other tools before documenting it.
+- Match Windows built-in groups by SID, not by name.
 
 ## Open items
 

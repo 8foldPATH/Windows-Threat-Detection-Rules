@@ -1,0 +1,39 @@
+title: Member Added to a Privileged Local Group
+id: b0b80d62-89d4-49a8-ace3-3e4ee9109d47
+status: test
+description: |
+    Detects an account being added to a privileged built-in local group (Security event 4732):
+    Administrators, Remote Desktop Users, Backup Operators, Remote Management Users, Hyper-V
+    Administrators, or the Account, Server and Print Operators groups. Groups are matched by
+    their well-known SIDs, so the rule works whatever the Windows display language. Attackers
+    add accounts to these groups to gain or keep administrative or remote access.
+references:
+    - https://attack.mitre.org/techniques/T1098/007/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4732
+    - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.007
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid:
+            - 'S-1-5-32-544'  # Administrators
+            - 'S-1-5-32-548'  # Account Operators
+            - 'S-1-5-32-549'  # Server Operators
+            - 'S-1-5-32-550'  # Print Operators
+            - 'S-1-5-32-551'  # Backup Operators
+            - 'S-1-5-32-555'  # Remote Desktop Users
+            - 'S-1-5-32-578'  # Hyper-V Administrators
+            - 'S-1-5-32-580'  # Remote Management Users
+    condition: selection
+falsepositives:
+    - Administrators granting admin or remote access as part of approved changes
+    - Server builds and configuration management adding service or support accounts to these groups
+level: high
