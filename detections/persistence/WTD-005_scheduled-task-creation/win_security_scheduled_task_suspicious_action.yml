@@ -1,0 +1,54 @@
+title: Scheduled Task Created With a Script Interpreter or User-Writable Path
+id: 026f10d4-b501-4f41-9d15-cb241c0d65de
+status: test
+description: |
+    Detects a new scheduled task (Security event 4698) whose action runs a command or script
+    interpreter (PowerShell, cmd.exe, Windows Script Host, mshta.exe, rundll32.exe, regsvr32.exe)
+    or a program in a user-writable folder (Users\Public, AppData, Temp). Attackers create
+    scheduled tasks like these to run their code again later, at logon or on a timer, often with
+    higher privileges. Event 4698 is logged however the task is created: schtasks.exe, PowerShell,
+    WMI or the Task Scheduler COM API.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4698
+author: Euan
+date: 2026-12-10
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+    definition: 'Requirements: audit "Other Object Access Events" (Success) must be enabled for Event ID 4698'
+detection:
+    selection_event:
+        EventID: 4698
+    selection_interpreter:
+        TaskContent|contains:
+            - 'powershell.exe</Command>'
+            - 'powershell</Command>'
+            - 'pwsh.exe</Command>'
+            - 'cmd.exe</Command>'
+            - 'cmd</Command>'
+            - 'wscript.exe</Command>'
+            - 'cscript.exe</Command>'
+            - 'mshta.exe</Command>'
+            - 'rundll32.exe</Command>'
+            - 'regsvr32.exe</Command>'
+    selection_user_path:
+        TaskContent|contains:
+            - '\Users\Public\'
+            - '\AppData\'
+            - '\Windows\Temp\'
+            - '%PUBLIC%'
+            - '%APPDATA%'
+            - '%LOCALAPPDATA%'
+            - '%TEMP%'
+            - '%TMP%'
+    condition: selection_event and (selection_interpreter or selection_user_path)
+falsepositives:
+    - Per-user software updaters that run from AppData (for example OneDrive, Teams or browser updaters)
+    - Administrator or vendor maintenance tasks that run cmd.exe, PowerShell or rundll32.exe
+level: medium
