@@ -26,6 +26,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-009 LSASS opened with memory-reading rights (Sysmon 10): lab stand-in + OTRF dataset | #19 |
 | 10 Dec 2026 | WTD-010 LSASS dump command line (Sysmon 1 / 4688): hand-run lab tests + OTRF dataset | #20 |
 | 10 Dec 2026 | WTD-011 SAM/SECURITY registry hive saved (Sysmon 1 / 4688): stand-in + OTRF datasets | #21 |
+| 10 Dec 2026 | WTD-012 Local user account created (Security 4720), lab-validated | #22 |
 
 ---
 
@@ -313,6 +314,26 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 
 ---
 
+## 10 December 2026: WTD-012, local account creation (PR #22)
+
+**What was done**
+- Rule `win_security_local_user_account_created.yml`: Security 4720, excluding machine accounts (`$`). Level medium. ATT&CK T1136.001 Create Account: Local Account, tactic Persistence (checked on attack.mitre.org). It lives in the `privilege-escalation` folder, following the project plan, because together with WTD-013 it covers "new local administrator".
+- `lab/simulations/WTD-012.ps1` created two **real** test accounts (`net user /add` and `New-LocalUser`), added one to Administrators, disabled both, then deleted both. No stand-in was needed: a disabled test account that's deleted minutes later is safe.
+- Result: 2 of 2 account creations detected, and none of the 17 other account and group events from the same run.
+
+**Decisions**
+- **The work is split with WTD-013 by event:** 4720 (created) here, 4732 (added to a group) there. Sigma "correlation rules" could join them into one "new local admin" alert, but Chainsaw v2.13.1 can't run them, so the pairing is explained in both READMEs' triage instead.
+- **Level medium:** account creation is often legitimate. The pairing with WTD-013 is what makes it serious.
+- **Random passwords, never printed.** The script still can't stop Windows recording `net user`'s password in the command line (Sysmon 1 and 4688). Those events weren't committed, and the evidence and test files were checked for the password text.
+
+**What went wrong / lessons**
+- **The script hung.** Over 14 characters, `net user /add` asks a hidden Y/N question, and capturing its output (to keep things quiet) hid the question. The password was cut to 14 characters. GitHub's raw links then kept serving the old file for a few minutes, so it hung a few more times before the fix came through.
+- **The logs proved what happened:** the cancelled attempts show `net user` commands but no 4720, so no account was created. That was confirmed from evidence rather than assumed.
+- **The cleanup had a latent bug, fixed before the first run:** with `$ErrorActionPreference = 'Stop'`, an error message from `net.exe` in PowerShell 5.1 throws, and in a `finally` block it would have skipped the account deletion. The cleanup now runs with `Continue`.
+- **Windows' own behaviour:** each new local account is automatically added to **Users** (its own 4732), and 4720 always shows the account as disabled with "password not required" until it's enabled and its password is set a moment later. Both are now noted for WTD-013 and for triage.
+
+---
+
 ## Running list of lessons
 
 - Test every protection after enabling it (the direct-push test that got through).
@@ -338,6 +359,9 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Built-in shell commands (`dir`, `echo`) start no process, so they make no process-creation events.
 - Anti-virus signatures and detection rules miss different things: test both and record where they disagree.
 - Measure a known gap with real data (a public dataset) when the lab can't produce it safely.
+- Hiding a command's output can hide its prompts too: a "hang" may be a question nobody can see.
+- In Windows PowerShell 5.1, native-command error text can throw under `Stop`: relax it in cleanup blocks.
+- GitHub raw links cache for a few minutes after a push.
 
 ## Open items
 
