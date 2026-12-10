@@ -28,6 +28,7 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-011 SAM/SECURITY registry hive saved (Sysmon 1 / 4688): stand-in + OTRF datasets | #21 |
 | 10 Dec 2026 | WTD-012 Local user account created (Security 4720), lab-validated | #22 |
 | 10 Dec 2026 | WTD-013 Member added to a privileged local group (Security 4732), lab-validated | #23 |
+| 10 Dec 2026 | WTD-014 Defender exclusion added or protection disabled (Defender 5007/5001): exclusions lab-validated, disables logic-only; folder renamed `defence-impairment` | #24 |
 
 ---
 
@@ -353,6 +354,39 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 
 ---
 
+## 10 December 2026: WTD-014, Defender exclusions and disabled protection (PR #24)
+
+**What was done**
+- Rule `win_defender_exclusion_added_or_protection_disabled.yml`: Defender event 5007 where the new value is an exclusion, or a protection setting (`DisableRealtimeMonitoring` and similar) set to `0x1`, plus event 5001 (real-time protection disabled). Level high.
+- `lab/simulations/WTD-014.ps1`:
+  - two **true positives**: an exclusion for a made-up file extension and one for a made-up folder, each removed seconds later;
+  - **true negatives**: two harmless setting changes (scan CPU limit, update interval), each put back, plus the two removals.
+- Result: 2 of 2 exclusions detected, and none of the 6 other changes. A hunt over all 16 earlier exports (about 40 configuration changes Defender made on its own) found 0 hits.
+- The category folder `detections/defence-evasion` was renamed to `detections/defence-impairment` (`git mv`), as planned for ATT&CK v20.
+
+**Decision: how to test without disabling Defender**
+- The project's safety rule says "no disabling Defender or other security controls". The user asked whether it would be possible, or better, to make an exception for this one rule, so it wasn't left untested.
+- **Decision: no exception. Protection stayed on throughout.** The reasons:
+  - **Adding an exclusion is itself the attack technique**, the more common form in real intrusions (ATT&CK lists BlackByte, QakBot and PureCrypter doing it). It produces the exact event (5007) the rule is built on. So testing it is real lab validation of the real behaviour, not a stand-in.
+  - **It can be made harmless:** the exclusions named a file extension nothing uses and a folder that was never created, existed for 5 to 6 seconds, and were checked as gone. Defender kept scanning everything real.
+  - **The "switch protection off" parts** (setting changes and 5001) would require actually disabling Defender, so they weren't run. They were checked only against synthetic events in the real 5007 format. The README labels them clearly as **not lab-validated, by design**.
+- An earlier reply about this was cut off by Claude Code's safety system while it was discussing the disabling option. The final approach, which keeps protection on, was then agreed with the user.
+- Outcome: the rule is lab-validated for its main case, and honest about the rest. Nothing is labelled "Untested".
+
+**Decision: ATT&CK technique changed from the plan**
+- The plan said T1562.001 (Impair Defenses: Disable or Modify Tools). The ATT&CK web page couldn't be read at first, so the technique was looked up in the ATT&CK v20.1 data that `sigma check` itself downloads: **T1562 no longer exists**. "Disable or Modify Tools" is now **T1685**, under **Defense Impairment (TA0112)**. The T1685 page, read afterwards, confirmed this and lists exclusion and disable examples.
+- T1564.012 File/Path Exclusions (Stealth) was considered and rejected: it covers *abusing* existing exclusions, and its page says *adding* one is Disable or Modify Tools.
+- This is the "check every ATT&CK ID before using it" rule earning its keep: the plan was written against an older ATT&CK version.
+
+**What went wrong / lessons**
+- **A silent Chainsaw gap, caught before it mattered:** Defender's 5007 fields are `Old Value` / `New Value` **with a space**. Chainsaw's stock mapping points `NewValue` at a field without one, so it returned **0 hits** on an event that really matched. This was proved on an old event before the lab run, and on the lab run itself: stock mapping 0, project mapping 2. `make_chainsaw_mapping.py` now supports mapping a Sigma field to a differently named event field, and adds a second `NewValue` entry pointing at `New Value`. The original entry still works for other logs.
+- **The test harness** now removes spaces from field names when loading an event (`New Value` becomes `NewValue`), as a SIEM normalises fields on ingest. Test files keep Windows' raw field names.
+- **`chainsaw_to_test_event.py`** named Defender files `windows defender-...json`, with a space, taken from the log's name. It now uses hyphens.
+- **Sysmon 13 shows `MsMpEng.exe`** (Defender itself) writing the exclusion keys, not the PowerShell that asked for them. So the actor must be found in other logs (4104, Sysmon 1). This is noted in the triage guidance.
+- Tamper Protection was off on the lab VM (`IsTamperProtected: False`), so Defender didn't refuse the changes.
+
+---
+
 ## Running list of lessons
 
 - Test every protection after enabling it (the direct-push test that got through).
@@ -383,6 +417,9 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - GitHub raw links cache for a few minutes after a push.
 - A behaviour seen once, with one tool, isn't a rule: check it with the other tools before documenting it.
 - Match Windows built-in groups by SID, not by name.
+- Field names can differ in small ways (`New Value` vs `NewValue`): prove a rule can match a real event before trusting a 0.
+- When a safety rule seems to block a test, look for the form of the technique that stays inside it; it's often the more realistic one.
+- ATT&CK changes between versions: check techniques against the data the tools validate with, not only the project plan.
 
 ## Open items
 
