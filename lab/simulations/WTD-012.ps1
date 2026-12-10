@@ -29,9 +29,10 @@ $userA = 'WTDL-Test-WTD-012a'
 $userB = 'WTDL-Test-WTD-012b'
 
 function New-RandomPassword {
-    # 24 random letters, digits and symbols, plus a fixed ending. Built in memory only.
+    # 10 random letters, digits and symbols, plus a fixed ending: 14 characters in total.
+    # Longer passwords make "net user /add" stop and ask a Y/N question. Built in memory only.
     $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!#%+=?'
-    $bytes = New-Object byte[] 24
+    $bytes = New-Object byte[] 10
     [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
     # The fixed ending guarantees an upper case letter, a lower case letter, a digit and a
     # symbol, so the password always meets Windows' complexity rule.
