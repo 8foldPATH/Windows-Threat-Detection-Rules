@@ -76,7 +76,12 @@ if ($Action -eq 'Setup') {
     Write-Host ''
     Write-Host '-- Setup on wtdl-win01 (the target) --' -ForegroundColor Cyan
     Invoke-Step "Create local account $user (a normal user)" "New-LocalUser -Name $user -Password <typed>" {
-        New-LocalUser -Name $user -Password $pw1 -Description 'WTDL test account, deleted by WTD-015.ps1 -Action Cleanup' | Out-Null
+        # New-LocalUser allows at most 48 characters of description.
+        New-LocalUser -Name $user -Password $pw1 -Description 'WTDL test account, deleted by WTD-015.ps1' | Out-Null
+    }
+    if (-not (Get-LocalUser -Name $user -ErrorAction SilentlyContinue)) {
+        Write-Host "The account was not created, so the other steps can't work. Nothing else was changed." -ForegroundColor Yellow
+        return
     }
     foreach ($g in $groups) {
         $sid = $g.Sid
