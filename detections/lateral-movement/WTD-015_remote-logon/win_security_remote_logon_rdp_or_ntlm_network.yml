@@ -1,0 +1,48 @@
+title: Remote Logon by RDP or NTLM Network Logon From Another Host
+id: 18ae0374-3297-4148-95c3-538ea56c2318
+status: test
+description: |
+    Detects a successful logon (Security event 4624) from another computer that is either a
+    Remote Desktop logon (logon type 10) or a network logon authenticated with NTLM (logon type
+    3), such as PowerShell remoting or file sharing with a password or hash. Logons from the
+    machine itself, anonymous logons and computer accounts are ignored. Attackers use stolen
+    credentials to move between machines this way; in a domain, normal network logons use
+    Kerberos, so NTLM network logons between hosts stand out.
+references:
+    - https://attack.mitre.org/techniques/T1021/001/
+    - https://attack.mitre.org/techniques/T1021/006/
+    - https://attack.mitre.org/techniques/T1078/003/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624
+author: Euan
+date: 2026-12-11
+tags:
+    - attack.lateral-movement
+    - attack.t1021.001
+    - attack.t1021.006
+    - attack.t1078.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_rdp:
+        EventID: 4624
+        LogonType: 10
+    selection_ntlm_network:
+        EventID: 4624
+        LogonType: 3
+        AuthenticationPackageName: 'NTLM'
+    filter_local_source:
+        IpAddress:
+            - '-'
+            - '127.0.0.1'
+            - '::1'
+    filter_anonymous:
+        TargetUserName: 'ANONYMOUS LOGON'
+    filter_machine_account:
+        TargetUserName|endswith: '$'
+    condition: (selection_rdp or selection_ntlm_network) and not 1 of filter_*
+falsepositives:
+    - Administrators and support staff using Remote Desktop or PowerShell remoting
+    - Workgroup machines, older systems and some appliances that can only use NTLM
+    - Jump servers and remote administration tools
+level: medium
