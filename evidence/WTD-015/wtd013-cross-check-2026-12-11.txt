@@ -1,0 +1,8 @@
+# WTD-013 (member added to a privileged local group) hunted over the two WTD-015 exports.
+# The WTD-015 setup adds the test account to Remote Desktop Users and Remote Management Users, as an attacker would.
+## Export 20261211-134907
+4732 record 16019 | Remote Desktop Users S-1-5-32-555 | member S-1-5-21-3366361186-1656320352-3700686338-1006 | by labadmin
+4732 record 16020 | Remote Management Users S-1-5-32-580 | member S-1-5-21-3366361186-1656320352-3700686338-1006 | by labadmin
+## Export 20261211-135738
+4732 record 16868 | Remote Desktop Users S-1-5-32-555 | member S-1-5-21-3366361186-1656320352-3700686338-1007 | by labadmin
+4732 record 16869 | Remote Management Users S-1-5-32-580 | member S-1-5-21-3366361186-1656320352-3700686338-1007 | by labadmin
