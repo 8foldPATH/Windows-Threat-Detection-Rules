@@ -1,0 +1,21 @@
+# Chainsaw v2.13.1 hunt of every earlier lab export (27 Nov to 10 Dec 2026) with WTD-015 and the project mapping.
+# Source addresses are NOT shown: public addresses are the analyst's own Remote Desktop connections from home (private).
+# Columns: export, hits, then hits grouped as LogonType / AuthenticationPackageName / source class / account.
+20261127-152512 4 type 10 / Negotiate / public (analyst home, not shown) / labadmin: 1; type 3 / NTLM / public (analyst home, not shown) / labadmin: 3
+20261209-142308 2 type 10 / Negotiate / public (analyst home, not shown) / labadmin: 1; type 3 / NTLM / public (analyst home, not shown) / labadmin: 1
+20261209-192209 2 type 10 / Negotiate / public (analyst home, not shown) / labadmin: 1; type 3 / NTLM / public (analyst home, not shown) / labadmin: 1
+20261209-194217 0 
+20261210-124103 0 
+20261210-125746 0 
+20261210-135136 0 
+20261210-140613 0 
+20261210-141430 0 
+20261210-142241 0 
+20261210-143246 0 
+20261210-200912 1 type 3 / NTLM / public (analyst home, not shown) / labadmin: 1
+20261210-201521 1 type 3 / NTLM / public (analyst home, not shown) / labadmin: 1
+20261210-201843 0 
+20261210-204707 0 
+20261210-211451 0 
+20261210-212935 0 
+20261210-214820 0 

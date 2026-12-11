@@ -1,0 +1,114 @@
+
+ ██████╗██╗  ██╗ █████╗ ██╗███╗   ██╗███████╗ █████╗ ██╗    ██╗
+██╔════╝██║  ██║██╔══██╗██║████╗  ██║██╔════╝██╔══██╗██║    ██║
+██║     ███████║███████║██║██╔██╗ ██║███████╗███████║██║ █╗ ██║
+██║     ██╔══██║██╔══██║██║██║╚██╗██║╚════██║██╔══██║██║███╗██║
+╚██████╗██║  ██║██║  ██║██║██║ ╚████║███████║██║  ██║╚███╔███╔╝
+ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝
+    By WithSecure Countercept (@FranticTyping, @AlexKornitzer)
+
+[+] Loading detection rules from: detections/lateral-movement/WTD-015_remote-logon/win_security_remote_logon_rdp_or_ntlm_network.yml
+[+] Loaded 1 detection rules
+[+] Loading forensic artefacts from: /Users/euan/wtdl-transfer/20261211-134907 (extensions: .evt, .evtx)
+[+] Loaded 6 forensic artefacts (3.4 MiB)
+[38;5;10m
+[+] Group: Sigma[0m
+┌─────────────────────┬──────────────────────────┬───────┬─────────────────────────────────────┬──────────┬───────────┬────────────┬──────────────────────────────────────────┐
+│      timestamp      │        detections        │ count │        Event.System.Provider        │ Event ID │ Record ID │  Computer  │                Event Data                │
+├─────────────────────┼──────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-11 13:45:51 │ ‣ Remote Logon by RDP or │ 1     │ Microsoft-Windows-Security-Auditing │ 4624     │ 16082     │ wtdl-win01 │ AuthenticationPackageName: NTLM          │
+│                     │ NTLM Network Logon From  │       │                                     │          │           │            │ LogonProcessName: NtLmSsp                │
+│                     │ Another Host             │       │                                     │          │           │            │ TargetOutboundDomainName: '-'            │
+│                     │                          │       │                                     │          │           │            │ TargetLinkedLogonId: '0x0'               │
+│                     │                          │       │                                     │          │           │            │ ProcessName: '-'                         │
+│                     │                          │       │                                     │          │           │            │ TargetDomainName: wtdl-win01             │
+│                     │                          │       │                                     │          │           │            │ LmPackageName: NTLM V2                   │
+│                     │                          │       │                                     │          │           │            │ SubjectUserName: '-'                     │
+│                     │                          │       │                                     │          │           │            │ TargetUserSid: S-1-5-21-3366361186-16563 │
+│                     │                          │       │                                     │          │           │            │ 20352-3700686338-1006                    │
+│                     │                          │       │                                     │          │           │            │ IpAddress: 10.0.0.5                      │
+│                     │                          │       │                                     │          │           │            │ KeyLength: 128                           │
+│                     │                          │       │                                     │          │           │            │ SubjectLogonId: '0x0'                    │
+│                     │                          │       │                                     │          │           │            │ TargetLogonId: '0x41ce19'                │
+│                     │                          │       │                                     │          │           │            │ ElevatedToken: '%%1843'                  │
+│                     │                          │       │                                     │          │           │            │ RemoteCredentialGuard: '-'               │
+│                     │                          │       │                                     │          │           │            │ RestrictedAdminMode: '-'                 │
+│                     │                          │       │                                     │          │           │            │ LogonGuid: 00000000-0000-0000-0000-00000 │
+│                     │                          │       │                                     │          │           │            │ 0000000                                  │
+│                     │                          │       │                                     │          │           │            │ SubjectDomainName: '-'                   │
+│                     │                          │       │                                     │          │           │            │ VirtualAccount: '%%1843'                 │
+│                     │                          │       │                                     │          │           │            │ TargetOutboundUserName: '-'              │
+│                     │                          │       │                                     │          │           │            │ LogonType: 3                             │
+│                     │                          │       │                                     │          │           │            │ IpPort: '0'                              │
+│                     │                          │       │                                     │          │           │            │ ImpersonationLevel: '%%1833'             │
+│                     │                          │       │                                     │          │           │            │ WorkstationName: wtdl-win02              │
+│                     │                          │       │                                     │          │           │            │ SubjectUserSid: S-1-0-0                  │
+│                     │                          │       │                                     │          │           │            │ TransmittedServices: '-'                 │
+│                     │                          │       │                                     │          │           │            │ ProcessId: '0x0'                         │
+│                     │                          │       │                                     │          │           │            │ TargetUserName: WTDL-Test-WTD-015        │
+├─────────────────────┼──────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-11 13:45:54 │ ‣ Remote Logon by RDP or │ 1     │ Microsoft-Windows-Security-Auditing │ 4624     │ 16086     │ wtdl-win01 │ AuthenticationPackageName: NTLM          │
+│                     │ NTLM Network Logon From  │       │                                     │          │           │            │ LogonProcessName: NtLmSsp                │
+│                     │ Another Host             │       │                                     │          │           │            │ TargetOutboundDomainName: '-'            │
+│                     │                          │       │                                     │          │           │            │ TargetLinkedLogonId: '0x0'               │
+│                     │                          │       │                                     │          │           │            │ ProcessName: '-'                         │
+│                     │                          │       │                                     │          │           │            │ TargetDomainName: wtdl-win01             │
+│                     │                          │       │                                     │          │           │            │ LmPackageName: NTLM V2                   │
+│                     │                          │       │                                     │          │           │            │ SubjectUserName: '-'                     │
+│                     │                          │       │                                     │          │           │            │ TargetUserSid: S-1-5-21-3366361186-16563 │
+│                     │                          │       │                                     │          │           │            │ 20352-3700686338-1006                    │
+│                     │                          │       │                                     │          │           │            │ IpAddress: 10.0.0.5                      │
+│                     │                          │       │                                     │          │           │            │ KeyLength: 128                           │
+│                     │                          │       │                                     │          │           │            │ SubjectLogonId: '0x0'                    │
+│                     │                          │       │                                     │          │           │            │ TargetLogonId: '0x41cf29'                │
+│                     │                          │       │                                     │          │           │            │ ElevatedToken: '%%1843'                  │
+│                     │                          │       │                                     │          │           │            │ RemoteCredentialGuard: '-'               │
+│                     │                          │       │                                     │          │           │            │ RestrictedAdminMode: '-'                 │
+│                     │                          │       │                                     │          │           │            │ LogonGuid: 00000000-0000-0000-0000-00000 │
+│                     │                          │       │                                     │          │           │            │ 0000000                                  │
+│                     │                          │       │                                     │          │           │            │ SubjectDomainName: '-'                   │
+│                     │                          │       │                                     │          │           │            │ VirtualAccount: '%%1843'                 │
+│                     │                          │       │                                     │          │           │            │ TargetOutboundUserName: '-'              │
+│                     │                          │       │                                     │          │           │            │ LogonType: 3                             │
+│                     │                          │       │                                     │          │           │            │ IpPort: '0'                              │
+│                     │                          │       │                                     │          │           │            │ ImpersonationLevel: '%%1833'             │
+│                     │                          │       │                                     │          │           │            │ WorkstationName: wtdl-win02              │
+│                     │                          │       │                                     │          │           │            │ SubjectUserSid: S-1-0-0                  │
+│                     │                          │       │                                     │          │           │            │ TransmittedServices: '-'                 │
+│                     │                          │       │                                     │          │           │            │ ProcessId: '0x0'                         │
+│                     │                          │       │                                     │          │           │            │ TargetUserName: WTDL-Test-WTD-015        │
+├─────────────────────┼──────────────────────────┼───────┼─────────────────────────────────────┼──────────┼───────────┼────────────┼──────────────────────────────────────────┤
+│ 2026-12-11 13:45:55 │ ‣ Remote Logon by RDP or │ 1     │ Microsoft-Windows-Security-Auditing │ 4624     │ 16149     │ wtdl-win01 │ AuthenticationPackageName: Negotiate     │
+│                     │ NTLM Network Logon From  │       │                                     │          │           │            │ LogonProcessName: User32                 │
+│                     │ Another Host             │       │                                     │          │           │            │ TargetOutboundDomainName: '-'            │
+│                     │                          │       │                                     │          │           │            │ TargetLinkedLogonId: '0x0'               │
+│                     │                          │       │                                     │          │           │            │ ProcessName: C:\Windows\System32\svchost │
+│                     │                          │       │                                     │          │           │            │ .exe                                     │
+│                     │                          │       │                                     │          │           │            │ TargetDomainName: wtdl-win01             │
+│                     │                          │       │                                     │          │           │            │ LmPackageName: '-'                       │
+│                     │                          │       │                                     │          │           │            │ SubjectUserName: wtdl-win01$             │
+│                     │                          │       │                                     │          │           │            │ TargetUserSid: S-1-5-21-3366361186-16563 │
+│                     │                          │       │                                     │          │           │            │ 20352-3700686338-1006                    │
+│                     │                          │       │                                     │          │           │            │ IpAddress: 10.0.0.5                      │
+│                     │                          │       │                                     │          │           │            │ KeyLength: 0                             │
+│                     │                          │       │                                     │          │           │            │ SubjectLogonId: '0x3e7'                  │
+│                     │                          │       │                                     │          │           │            │ TargetLogonId: '0x42e2d2'                │
+│                     │                          │       │                                     │          │           │            │ ElevatedToken: '%%1843'                  │
+│                     │                          │       │                                     │          │           │            │ RemoteCredentialGuard: '%%1843'          │
+│                     │                          │       │                                     │          │           │            │ RestrictedAdminMode: '%%1843'            │
+│                     │                          │       │                                     │          │           │            │ LogonGuid: 00000000-0000-0000-0000-00000 │
+│                     │                          │       │                                     │          │           │            │ 0000000                                  │
+│                     │                          │       │                                     │          │           │            │ SubjectDomainName: WORKGROUP             │
+│                     │                          │       │                                     │          │           │            │ VirtualAccount: '%%1843'                 │
+│                     │                          │       │                                     │          │           │            │ TargetOutboundUserName: '-'              │
+│                     │                          │       │                                     │          │           │            │ LogonType: 10                            │
+│                     │                          │       │                                     │          │           │            │ IpPort: '0'                              │
+│                     │                          │       │                                     │          │           │            │ ImpersonationLevel: '%%1833'             │
+│                     │                          │       │                                     │          │           │            │ WorkstationName: wtdl-win01              │
+│                     │                          │       │                                     │          │           │            │ SubjectUserSid: S-1-5-18                 │
+│                     │                          │       │                                     │          │           │            │ TransmittedServices: '-'                 │
+│                     │                          │       │                                     │          │           │            │ ProcessId: '0xaec'                       │
+│                     │                          │       │                                     │          │           │            │ TargetUserName: WTDL-Test-WTD-015        │
+└─────────────────────┴──────────────────────────┴───────┴─────────────────────────────────────┴──────────┴───────────┴────────────┴──────────────────────────────────────────┘
+
+[+] 3 Detections found on 3 documents

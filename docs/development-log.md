@@ -29,6 +29,8 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 | 10 Dec 2026 | WTD-012 Local user account created (Security 4720), lab-validated | #22 |
 | 10 Dec 2026 | WTD-013 Member added to a privileged local group (Security 4732), lab-validated | #23 |
 | 10 Dec 2026 | WTD-014 Defender exclusion added or protection disabled (Defender 5007/5001): exclusions lab-validated, disables logic-only; folder renamed `defence-impairment` | #24 |
+| 11 Dec 2026 | Second lab VM `wtdl-win02` (temporary attacker machine) | #25 |
+| 11 Dec 2026 | WTD-015 Remote logon by RDP or NTLM network logon (Security 4624), lab-validated with two VMs | #25 |
 
 ---
 
@@ -387,6 +389,34 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 
 ---
 
+## 11 December 2026: WTD-015, remote logons, and a second VM (PR #25)
+
+**What was done**
+- Rule `win_security_remote_logon_rdp_or_ntlm_network.yml`: 4624 that is Remote Desktop (type 10), or a network logon (type 3) with NTLM, from another IP. It excludes local sources (`-`, `127.0.0.1`, `::1`), anonymous logons and computer accounts. Level medium. ATT&CK T1021.001 (RDP), T1021.006 (WinRM) and T1078.003 (Local Accounts), looked up in the ATT&CK v20.1 data that `sigma check` uses.
+- **A second VM, `wtdl-win02`**, built from Azure Cloud Shell step by step with the user, and recorded as `lab/azure/deploy-win02.sh`:
+  - the same size, image and region, on the **same subnet** as `wtdl-win01` (10.0.0.5 and 10.0.0.4);
+  - its own public IP, with Remote Desktop allowed **only from the analyst's home IP**;
+  - the same 22:00 UTC auto-shutdown.
+  - The free trial's vCPU quota (4) fitted exactly two 2-vCPU VMs; this was checked first with `az vm list-usage`.
+- `lab/simulations/WTD-015.ps1 -Action Setup` / `-Action Cleanup` on `wtdl-win01` created and later removed a **non-admin** test account, with a throwaway password the analyst typed (needed on both machines, never saved). `lab/simulations/WTD-015.md` lists the hand-typed attacker steps on `wtdl-win02`.
+- Result: 7 of 7 logons from `wtdl-win02` detected (RDP: type 10 plus two NLA type 3 checks; PowerShell remoting: four type 3 connections). None of the loopback logon, failed logons, service or desktop window manager logons, or logoffs matched. WTD-013 also fired on the test account's group changes, as it would in a real intrusion.
+
+**Decisions**
+- **Why a second VM:** the logon must come from another IP. The analyst's own Remote Desktop sessions are real remote logons, but they carry the **home IP**, which must never be published. A VM on the same private network gives safe 10.x addresses.
+- **No firewall ports opened.** A connectivity test from `wtdl-win02` showed RDP (3389) and WinRM (5985) open, but SMB (445) blocked by `wtdl-win01`'s firewall. PowerShell remoting was used for the network logon instead of file sharing. SMB is recorded as untested.
+- **A non-admin test account**, added to Remote Desktop Users and Remote Management Users: enough to log on, without handing out admin rights.
+- **NTLM, not all type 3 logons:** in a domain, normal network logons use Kerberos, so NTLM between hosts is the useful signal. Kerberos lateral movement is documented as a gap.
+- **Privacy handling:** every list of events shown during the work masked public IPs. Evidence and test files contain only hits from 10.0.0.5, and were scanned for public IPv4 addresses before committing. The baseline over earlier exports (which matched only the analyst's own home connections) is published as **counts only**.
+
+**What went wrong / lessons**
+- **`New-LocalUser` allows at most 48 characters of description.** The first Setup failed on a 57-character description, and the later steps then failed in turn. Setup now stops if the account isn't created.
+- **"Could not launch a host process":** remoting as the brand-new non-admin account authenticated (4624 logged) but couldn't start a session. The logon is what the rule needs, and the logs confirmed it was recorded.
+- **A username slip:** the first remoting attempt sent `wtdl-win02\labadmin2` (the attacker machine's own account), so it failed with 4625 sub-status `0xc0000064` ("no such user"). The remoting step was re-run, with a check of `$c.UserName` first. The 4625s became extra true negatives.
+- **Disconnect versus sign out:** the inner RDP session was disconnected rather than signed out. Cleanup signs out leftover sessions, including disconnected ones, before deleting the account, and the logs show the sign-out (4647).
+- **A shell slip on the Mac:** a loop written for bash split its words differently in zsh and wrote two empty, badly named evidence files. They were spotted at once, deleted, and the hunts were re-run one at a time.
+
+---
+
 ## Running list of lessons
 
 - Test every protection after enabling it (the direct-push test that got through).
@@ -420,6 +450,9 @@ Entries are in date order. "PR #n" means the pull request that brought the chang
 - Field names can differ in small ways (`New Value` vs `NewValue`): prove a rule can match a real event before trusting a 0.
 - When a safety rule seems to block a test, look for the form of the technique that stays inside it; it's often the more realistic one.
 - ATT&CK changes between versions: check techniques against the data the tools validate with, not only the project plan.
+- Check cloud quotas before planning extra machines.
+- Keep private data (home IPs) out of evidence by design: generate test traffic from addresses that are safe to publish, and scan before committing.
+- A failed logon's sub-status code explains why it failed: read it before assuming the rule or the lab is wrong.
 
 ## Open items
 
