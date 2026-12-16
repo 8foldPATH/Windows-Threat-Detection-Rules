@@ -37,3 +37,7 @@ jobs:
 
       - name: Rule tests (pytest)
         run: pytest -v
+
+      # docs/attack-coverage.md and the Navigator layer are generated from the rules' tags.
+      - name: ATT&CK coverage files up to date
+        run: python scripts/attack_coverage.py --check
