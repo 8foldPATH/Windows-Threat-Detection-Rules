@@ -1,0 +1,17 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "TargetProcessId": 796,
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "TargetUser": "NT AUTHORITY\\SYSTEM",
+  "SourceThreadId": 656,
+  "RuleName": "ProcessAccess",
+  "SourceUser": "NT AUTHORITY\\SYSTEM",
+  "GrantedAccess": "0x1fffff",
+  "SourceProcessGUID": "E7215E56-0FF0-6B1E-0800-000000000F00",
+  "SourceProcessId": 652,
+  "TargetProcessGUID": "E7215E56-0FF0-6B1E-0C00-000000000F00",
+  "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+163c94|C:\\Windows\\SYSTEM32\\KERNELBASE.dll+8ba5a|C:\\Windows\\SYSTEM32\\KERNELBASE.dll+890b6|C:\\Windows\\SYSTEM32\\KERNEL32.DLL+3c954|C:\\Windows\\system32\\wininit.exe+9358|C:\\Windows\\system32\\wininit.exe+3c2b0|C:\\Windows\\system32\\wininit.exe+43f21|C:\\Windows\\system32\\wininit.exe+4ec71|C:\\Windows\\system32\\wininit.exe+c295|C:\\Windows\\SYSTEM32\\KERNEL32.DLL+2dd37|C:\\Windows\\SYSTEM32\\ntdll.dll+3f2dc",
+  "UtcTime": "2026-12-13 03:24:32.220",
+  "SourceImage": "C:\\Windows\\system32\\wininit.exe"
+}

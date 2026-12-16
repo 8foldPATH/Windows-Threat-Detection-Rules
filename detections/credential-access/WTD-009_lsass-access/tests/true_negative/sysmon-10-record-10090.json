@@ -1,0 +1,17 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "TargetProcessId": 796,
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "TargetUser": "NT AUTHORITY\\SYSTEM",
+  "SourceThreadId": 1464,
+  "RuleName": "ProcessAccess",
+  "SourceUser": "NT AUTHORITY\\SYSTEM",
+  "GrantedAccess": "0x1418",
+  "SourceProcessGUID": "E7215E56-C13F-6B1C-4D00-000000000E00",
+  "SourceProcessId": 3280,
+  "TargetProcessGUID": "E7215E56-C139-6B1C-0C00-000000000E00",
+  "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+162744|C:\\Windows\\SYSTEM32\\KERNELBASE.dll+34cd6|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5dc40a|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+1661f0|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+165d54|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+165bd8|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+15fe22|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+15f28e|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+15c4a5|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+21e792|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5f4441|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5da751|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5d8f1c|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5e49c5|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5e570b|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+59e3ff|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+59dd7c|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5e4f3c|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5e570b|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5d9fd3|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5d8f1c|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5e4f3c|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+5e570b|C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{590F8773-0453-42AD-B985-2CA20C8CE7ED}\\mpengine.dll+15a027",
+  "UtcTime": "2026-12-12 03:47:57.198",
+  "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MsMpEng.exe"
+}
