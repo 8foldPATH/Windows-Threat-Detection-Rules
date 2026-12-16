@@ -32,7 +32,8 @@ Entries are in date order. "PR #n" is the pull request that brought the change i
 | 11 Dec 2026 | Second lab VM `wtdl-win02` (temporary attacker machine) | #25 |
 | 11 Dec 2026 | WTD-015 Remote logon by RDP or NTLM network logon (Security 4624), lab-validated with two VMs | #25 |
 | 11 Dec 2026 | `wtdl-win02` deleted; plan for a 24-hour false-positive baseline across all 15 rules | #26 |
-| 11 Dec 2026 | ATT&CK coverage matrix generated from the rules' tags, checked in CI | (this branch) |
+| 11 Dec 2026 | ATT&CK coverage matrix generated from the rules' tags, checked in CI | #27 |
+| 11 to 15 Dec 2026 | False-positive baseline of all 15 rules (96 hours); WTD-009 tuned (70 hits to 8); `docs/false-positive-review.md` | (this branch) |
 
 ---
 
@@ -552,6 +553,53 @@ Entries are in date order. "PR #n" is the pull request that brought the change i
 
 ---
 
+## 11 to 15 December 2026: false-positive baseline, and WTD-009 tuned
+
+**What I did**
+- **11 December, 15:20 to 15:25 UTC:** I ran `lab/baseline/Invoke-BaselineAdminActivity.ps1` on `wtdl-win01`. It did 11 quiet admin tasks that look a bit like what my rules hunt for, plus one legitimate but alert-worthy one (a local account added to Remote Desktop Users, then removed). Then I disconnected and left the VM running, with auto-shutdown off.
+- **I left it for four days, not one.** I'd planned about 24 hours, but didn't get back to it until 15 December. I wondered if I'd messed it up, but a longer window is a better baseline: it caught three Windows Update restarts and several overnight Defender scans that one day might have missed.
+- **15 December:** I worked out the minutes since 11 December 15:00 UTC (5,777) and exported with `Export-LabLogs.ps1 -Minutes 5777`. That gave six files, 50 MB and 37,208 events, covering 11 December 15:01 to 15 December 15:17 UTC. I checked the export reached back past the admin script before trusting it.
+- I hunted all 15 rules over the export with Chainsaw and summarised the hits with `scripts/summarise_hunt.py`, which masks public IP addresses. The raw hunt output isn't committed, because WTD-015's hits are my own Remote Desktop logons and contain my home IP.
+- I wrote up the results in `docs/false-positive-review.md`, with "hits out of events looked at" for every rule.
+
+**Results**
+- **75 hits before tuning.**
+  - **11 rules: 0 hits.** This includes WTD-014: there were 63 routine Defender configuration changes, and none of them matched.
+  - **WTD-012, WTD-013 and WTD-015: 5 hits, all expected.** Two were the planned test account. Three were my own RDP sessions on 11 and 15 December.
+  - **WTD-009: 70 hits, real false positives.** LSASS was opened 5,224 times in total; 70 of those used memory-reading masks:
+    - Microsoft Defender (54), mostly during overnight scans, sometimes with `0x1010`, the same mask as real Mimikatz;
+    - `wininit.exe` and `csrss.exe` at each restart (6);
+    - `netstat.exe` (6);
+    - `MRT.exe` (2);
+    - `wmiprvse.exe` (2).
+- I found out what was running `netstat`: the **Azure Guest Agent** ran `netstat /a /b /o` after each restart. `/b` shows which program owns each connection, which means opening every process, LSASS included.
+- **This disproved a claim in my own README.** WTD-009 said "on the lab VM, no legitimate process opened LSASS with memory-reading rights". That was true for the few minutes I'd tested, but not over four days.
+
+**Decisions**
+- **I tuned WTD-009 in the rule itself**, not only in the docs. The first suggestion was to leave the rule alone and just document a filter, because every exclusion is a blind spot. I asked why, and changed my mind for three reasons:
+  1. Public Sigma rules (SigmaHQ) normally exclude Windows' own components with `filter_main_*` sections, and keep environment-specific exclusions out of the rule.
+  2. About 17 false alerts a day from one idle server would make a `high` rule useless in a real SOC.
+  3. Re-validating was cheap: no VM needed, just `pytest` and re-hunting exports I already had.
+- **What I excluded, and how.** Defender (`MsMpEng.exe` in its platform folder, matched with "starts with the folder" and "ends with the file name", because the folder name includes a version number that changes with updates), `wininit.exe`, `csrss.exe` and `MRT.exe`, all by full path.
+  - **I didn't filter on the access mask.** Defender used the same mask as Mimikatz, so only the source process tells them apart.
+- **What I didn't exclude:**
+  - `netstat.exe`: it's Azure-specific, and `netstat /b` reading LSASS on an ordinary server is worth a look.
+  - `wmiprvse.exe`: WMI is a common attacker tool.
+  - Both are documented as tuning advice. The Azure one would need a correlation with the parent process, which Sysmon 10 doesn't record.
+- **Re-validated:**
+  - The original 10 December lab export still gives the same 3 true positives.
+  - The OTRF Mimikatz event still matches.
+  - The baseline export went from 70 WTD-009 hits to 8.
+  - `sigma check` and `chainsaw lint` pass.
+  - I added six of the baseline events (Defender with three different masks, `wininit.exe`, `csrss.exe`, `MRT.exe`) as true negatives, so CI catches it if the filters ever break. pytest now runs 143 tests.
+
+**What went wrong, and lessons**
+- **Shutting down from inside Windows doesn't stop Azure charges.** I shut the VM down from Windows after the export, but that leaves it "Stopped" and still allocated, so compute is still billed. I deallocated it from Cloud Shell (`az vm deallocate`) and turned the 22:00 auto-shutdown back on.
+- **Windows Update restarted the VM three times on its own** (12 December at 03:32 and 03:36, 13 December at 03:24 UTC). I checked System 1074 (who asked for the restart) and 6008 (unexpected shutdown, none) to be sure it wasn't a crash. Those restarts produced 12 of the 70 WTD-009 hits.
+- **Defender's log size:** the admin script reported Defender's log maximum as 16 MB, although `Enable-LabLogging.ps1` sets 64 MB. It didn't matter here (four days of Defender events was only 1 MB), but the setting didn't stick, and I haven't found out why. It's in Open items.
+
+---
+
 ## Running list of lessons
 
 - Test every protection after enabling it (the direct-push test that got through).
@@ -589,6 +637,9 @@ Entries are in date order. "PR #n" is the pull request that brought the change i
 - Keep private data (home IPs) out of evidence by design: generate test traffic from addresses that are safe to publish, and scan before committing.
 - A failed logon's sub-status code explains why it failed: read it before assuming the rule or the lab is wrong.
 - Generated coverage can quietly overclaim: only count what the rules themselves are tagged with.
+- Short tests hide routine noise: overnight scans, restarts and update tools only show up in a baseline of several days.
+- When the source process is the only thing that separates good from bad, exclude by full, protected path, never by file name or access mask.
+- Shutting down a cloud VM from inside the OS isn't the same as deallocating it: only deallocating stops compute charges.
 
 ## Open items
 
@@ -596,5 +647,6 @@ Entries are in date order. "PR #n" is the pull request that brought the change i
 - PowerShell 7 (`pwsh.exe`) isn't installed on the VM, so no rule is tested against it (option D, not scheduled).
 - LSA protection is off on the lab VM: whether Sysmon logs refused LSASS opens is untested (option B, not scheduled).
 - An end-to-end "attack story" demo chaining the simulations (option C, not scheduled).
-- False-positive baseline across all 15 rules (option A): in progress.
+- False-positive baseline across all 15 rules (option A): done, 11 to 15 December (see `docs/false-positive-review.md`).
+- Defender's log maximum showed 16 MB on the VM, not the 64 MB that `Enable-LabLogging.ps1` sets. Not investigated.
 - Check whether anyone is on the `protect-main` ruleset's bypass list (GitHub settings). The public API only shows the active rules.

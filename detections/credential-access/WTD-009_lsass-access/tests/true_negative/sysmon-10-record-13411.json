@@ -1,0 +1,17 @@
+{
+  "EventID": 10,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "TargetProcessId": 796,
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "TargetUser": "NT AUTHORITY\\SYSTEM",
+  "SourceThreadId": 740,
+  "RuleName": "ProcessAccess",
+  "SourceUser": "NT AUTHORITY\\SYSTEM",
+  "GrantedAccess": "0x1fffff",
+  "SourceProcessGUID": "E7215E56-0FEF-6B1E-0600-000000000F00",
+  "SourceProcessId": 580,
+  "TargetProcessGUID": "E7215E56-0FF0-6B1E-0C00-000000000F00",
+  "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+162744|C:\\Windows\\system32\\basesrv.DLL+6fdc|C:\\Windows\\SYSTEM32\\CSRSRV.dll+99f6|C:\\Windows\\SYSTEM32\\ntdll.dll+3f2f2",
+  "UtcTime": "2026-12-13 03:24:32.220",
+  "SourceImage": "C:\\Windows\\system32\\csrss.exe"
+}

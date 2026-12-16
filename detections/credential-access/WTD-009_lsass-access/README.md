@@ -8,7 +8,7 @@
 | **Log source** | Sigma `process_access` (Windows), Sysmon Event ID 10 |
 | **Severity** | High |
 | **Sigma status** | `test` |
-| **Validation status** | **Lab-validated on 10 December 2026 with a harmless stand-in** (handle opened and closed, no memory read) **and Dataset-validated** against a public recording of real Mimikatz (OTRF Security-Datasets) |
+| **Validation status** | **Lab-validated on 10 December 2026 with a harmless stand-in** (handle opened and closed, no memory read) **and Dataset-validated** against a public recording of real Mimikatz (OTRF Security-Datasets). **Tuned on 15 December 2026** after a 96-hour false-positive baseline (70 hits down to 8), and re-tested |
 
 ## Description
 
@@ -33,14 +33,17 @@ LSASS (Local Security Authority Subsystem Service) handles logons, so its memory
 | --- | --- | --- |
 | Sysmon | 10 (Process accessed) | Sysmon config with a ProcessAccess rule for `lsass.exe` ([`lab/sysmon/sysmon-config.xml`](../../../lab/sysmon/sysmon-config.xml)). Deliberately untuned, so every access is logged |
 
-**Volume:** on the lab VM, Windows accessed LSASS 188 times in 24 hours (27 November 2026 baseline), all with `0x1000`. During the 10 December test, `svchost.exe` and Microsoft Defender (`MsMpEng.exe`) accessed it 8 times in the background, with `0x1000` and `0x101000`.
+**Volume:** on the lab VM, Windows accessed LSASS 188 times in 24 hours (27 November 2026 baseline), all with `0x1000`. During the 10 December test, `svchost.exe` and Microsoft Defender (`MsMpEng.exe`) accessed it 8 times in the background, with `0x1000` and `0x101000`. Over the 96-hour [false-positive baseline](../../../docs/false-positive-review.md) (11 to 15 December 2026), LSASS was opened 5,224 times, and 70 of those used memory-reading masks (see Testing, section 3).
 
 ## Detection logic
 
 - `selection`: `TargetImage` ends with `\lsass.exe` **and** `GrantedAccess` is one of the masks above.
-- `condition`: `selection`.
+- `filter_main_defender_platform`: the source is `MsMpEng.exe` (Microsoft Defender) in its platform folder, `C:\ProgramData\Microsoft\Windows Defender\Platform\<version>\`. The rule checks both the start of the path and the file name, because the version number in the folder changes with Defender updates.
+- `filter_main_defender_program_files`: Defender's older location, `C:\Program Files\Windows Defender\MsMpEng.exe`.
+- `filter_main_windows`: `wininit.exe` and `csrss.exe` (which open LSASS with full access at every boot) and `MRT.exe` (the monthly Malicious Software Removal Tool), each by its full path in `C:\Windows\System32\`.
+- `condition`: `selection and not 1 of filter_main_*`.
 
-There are no exclusions for named source processes. On the lab VM, no legitimate process opened LSASS with memory-reading rights. In real environments, EDR and anti-virus products often do. Exclude them only after a baseline (see Tuning recommendations).
+The filters were added on 15 December 2026, after the false-positive baseline showed these sources accessing LSASS with memory-reading masks. Defender even used `0x1010`, the same mask as real Mimikatz, so **the source process, not the mask, is what separates them**. Every filter uses a full, protected path: a tool named `MsMpEng.exe` anywhere else still alerts.
 
 ## Example activity
 
@@ -55,7 +58,7 @@ CallTrace:     C:\windows\SYSTEM32\ntdll.dll+9c534|C:\windows\System32\KERNELBAS
 
 ## Testing
 
-This rule was tested in two ways, because the project's safety rules forbid real credential dumping in the lab.
+This rule was tested in two ways, because the project's safety rules forbid real credential dumping in the lab. A third section covers the false-positive baseline and the tuning it led to.
 
 ### 1. Lab: harmless stand-in
 
@@ -97,7 +100,29 @@ Two lab observations:
 **Evidence:**
 - Lab hunt: [`evidence/WTD-009/chainsaw-hunt-2026-12-10.txt`](../../../evidence/WTD-009/chainsaw-hunt-2026-12-10.txt) and [`.json`](../../../evidence/WTD-009/chainsaw-hunt-2026-12-10.json)
 - Dataset source, checksum and event list: [`evidence/WTD-009/dataset-otrf-empire-mimikatz-logonpasswords.md`](../../../evidence/WTD-009/dataset-otrf-empire-mimikatz-logonpasswords.md)
-- Automated tests: 4 true positives (3 lab, 1 dataset) and 7 true negatives (4 lab, 3 dataset) in [`tests/`](tests/), checked by `pytest` in CI. Dataset files start with `otrf-`.
+- Automated tests: 4 true positives (3 lab, 1 dataset) and 13 true negatives (4 lab, 3 dataset, 6 from the false-positive baseline) in [`tests/`](tests/), checked by `pytest` in CI. Dataset files start with `otrf-`.
+
+### 3. False-positive baseline and tuning
+
+**Method:** all 15 rules were hunted over 96 hours of the lab VM's logs (11 to 15 December 2026): an admin-activity script, then four days of normal background activity, including three Windows Update restarts. Full write-up: [`docs/false-positive-review.md`](../../../docs/false-positive-review.md).
+
+| Source process | Hits before tuning | Masks | After tuning |
+| --- | --- | --- | --- |
+| `MsMpEng.exe` (Defender), platform folder | 54 | `0x1010`, `0x1410`, `0x1418` | Excluded |
+| `wininit.exe`, `csrss.exe` (at boot) | 6 | `0x1fffff` | Excluded |
+| `MRT.exe` | 2 | `0x1410`, `0x1418` | Excluded |
+| `netstat.exe /a /b /o`, started by the Azure Guest Agent after restarts | 6 | `0x1410` | **Still alerts** (see Tuning recommendations) |
+| `wmiprvse.exe` (WMI) | 2 | `0x1410` | **Still alerts** |
+| **Total** | **70** | | **8** |
+
+**Re-test after tuning:**
+- The original lab export from 10 December still gives the same 3 alerts (records 4946, 4947 and 4948).
+- The OTRF Mimikatz event still matches.
+- Six baseline events (Defender with `0x1010`, `0x1410` and `0x1418`; `wininit.exe`; `csrss.exe`; `MRT.exe`) were added as true negatives.
+
+**Evidence:**
+- [`evidence/WTD-009/chainsaw-hunt-2026-12-15-retest-after-tuning.txt`](../../../evidence/WTD-009/chainsaw-hunt-2026-12-15-retest-after-tuning.txt) and [`.json`](../../../evidence/WTD-009/chainsaw-hunt-2026-12-15-retest-after-tuning.json)
+- [`evidence/baseline/`](../../../evidence/baseline/) (masked summaries of the whole baseline, before and after tuning)
 
 ## Expected false positives
 
@@ -105,12 +130,16 @@ Two lab observations:
 - **Diagnostics:** administrators capturing an LSASS dump with ProcDump or Task Manager when troubleshooting (this looks exactly like an attack, and should be confirmed with the person).
 - **Some backup and monitoring agents.**
 
-None appeared in the lab. Microsoft Defender accessed LSASS, but only with masks that can't read memory. On real endpoints with third-party security software, expect a small number of known sources.
+- **Monitoring and inventory agents running `netstat /b`**, which opens every process (including LSASS) to find which program owns each connection. On the lab VM, the Azure Guest Agent did this after each restart.
+- **WMI** (`wmiprvse.exe`), for example when a management tool queries process details.
+
+Measured on the lab VM (96 hours, one idle server, Defender only): 70 hits before tuning, 8 after (about 2 a day, all from `netstat.exe` and `wmiprvse.exe`). Defender, boot processes and MRT are excluded in the rule. On real endpoints with third-party security software, expect more known sources.
 
 ## Tuning recommendations
 
 - **Baseline first:** collect every LSASS access with a memory-reading mask for 7 to 30 days, and group by `SourceImage`, signer and host.
 - **Exclude by full `SourceImage` path plus signature** (for example a specific EDR agent in `C:\Program Files\<vendor>\`). Never exclude by file name alone, because an attacker can name their tool `MsMpEng.exe`.
+- **Azure VMs:** exclude `netstat.exe` only when its parent is the Azure Guest Agent (`C:\WindowsAzure\GuestAgent_*\WaAppAgent.exe`). Sysmon 10 doesn't record the parent, so this needs a correlation with the Sysmon 1 event for the `netstat` process (by `SourceProcessGUID`).
 - **Raise to critical** when the source is `rundll32.exe` (comsvcs MiniDump), `procdump.exe` or `taskmgr.exe`, a script host or PowerShell, anything in a user-writable folder, or when a `.dmp` file is created soon after (WTD-010).
 - **Use `CallTrace` as supporting evidence:** frames in unexpected DLLs (for example `dbghelp.dll` or `dbgcore.dll`, which write dumps) or `UNKNOWN` frames from a non-.NET process are strong signals.
 - **Prevention beats detection here:** enable LSA protection (`RunAsPPL`) and the Defender ASR rule "Block credential stealing from LSASS", then watch for blocked attempts.
@@ -122,7 +151,8 @@ None appeared in the lab. Microsoft Defender accessed LSASS, but only with masks
 - **Handle duplication and indirect access:** techniques that duplicate an existing LSASS handle from another process (`0x40`, `PROCESS_DUP_HANDLE`), or that read LSASS through a kernel driver, a hypervisor or a `MiniDumpWriteDump` callback from inside a trusted process, may not produce a matching event.
 - **Offline dumping:** copying LSASS memory from a crash dump, a VM snapshot or a hibernation file never opens the live process.
 - **Protected LSASS changes the picture:** with LSA protection on, these opens fail. Whether Sysmon still logs failed attempts wasn't tested, because protection was off on the lab VM.
-- **Lab realism:** a single VM with no third-party security software, so the false-positive rate is unknown.
+- **Excluded processes are blind spots:** code injected into Defender, `wininit.exe` or `csrss.exe`, or a replaced `MRT.exe`, isn't detected. All of these need administrator or SYSTEM rights, and the files are protected by Windows and by Defender's tamper protection.
+- **Lab realism:** the false-positive rate was measured on one idle VM with no third-party security software, over 96 hours. A busy estate will be noisier.
 
 ## Triage guidance
 
