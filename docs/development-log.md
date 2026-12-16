@@ -32,6 +32,7 @@ Entries are in date order. "PR #n" is the pull request that brought the change i
 | 11 Dec 2026 | Second lab VM `wtdl-win02` (temporary attacker machine) | #25 |
 | 11 Dec 2026 | WTD-015 Remote logon by RDP or NTLM network logon (Security 4624), lab-validated with two VMs | #25 |
 | 11 Dec 2026 | `wtdl-win02` deleted; plan for a 24-hour false-positive baseline across all 15 rules | #26 |
+| 11 Dec 2026 | ATT&CK coverage matrix generated from the rules' tags, checked in CI | #27 |
 | 11 to 15 Dec 2026 | False-positive baseline of all 15 rules (96 hours); WTD-009 tuned (70 hits to 8); `docs/false-positive-review.md` | (this branch) |
 
 ---
@@ -536,6 +537,22 @@ Entries are in date order. "PR #n" is the pull request that brought the change i
 
 ---
 
+## 11 December 2026: ATT&CK coverage matrix
+
+**What I did**
+- `scripts/attack_coverage.py` reads every rule's ATT&CK tags and writes two files:
+  - `docs/attack-coverage.md`: tables by tactic and by rule, linking to each ATT&CK page and each rule's folder;
+  - `docs/attack-navigator-layer.json`: a layer for MITRE's ATT&CK Navigator, which colours my coverage on the real ATT&CK matrix (the score is the number of rules).
+- Technique and tactic names come from the **same ATT&CK 20.1 data that `sigma check` uses**, so the matrix always matches the version my rules are validated against.
+- **Result:** 15 rules, 22 techniques and sub-techniques, **9 of 15 tactics**. Persistence and Privilege Escalation are covered best. Reconnaissance, Resource Development, Initial Access, Collection, Exfiltration and Impact aren't covered, which is expected for host-based Windows detections.
+- I added a CI step, `python scripts/attack_coverage.py --check`, which fails a pull request if the generated files are out of date. I proved it can fail first: a hand edit to the Markdown made it exit with code 1.
+
+**Decisions**
+- **No inferred coverage.** My first version placed a technique under every tactic ATT&CK lists for it whenever the rule's own tactic tags didn't match. That made WTD-015's T1078.003 (Valid Accounts: Local Accounts) claim **Initial Access**, which no rule really covers. I changed it so techniques only count under tactics the rule itself is tagged with. Anything else is listed separately as a "supporting technique", with the reason.
+- **Generated, never hand-edited**, so the matrix can't drift away from the rules.
+
+---
+
 ## 11 to 15 December 2026: false-positive baseline, and WTD-009 tuned
 
 **What I did**
@@ -619,6 +636,7 @@ Entries are in date order. "PR #n" is the pull request that brought the change i
 - Check cloud quotas before planning extra machines.
 - Keep private data (home IPs) out of evidence by design: generate test traffic from addresses that are safe to publish, and scan before committing.
 - A failed logon's sub-status code explains why it failed: read it before assuming the rule or the lab is wrong.
+- Generated coverage can quietly overclaim: only count what the rules themselves are tagged with.
 - Short tests hide routine noise: overnight scans, restarts and update tools only show up in a baseline of several days.
 - When the source process is the only thing that separates good from bad, exclude by full, protected path, never by file name or access mask.
 - Shutting down a cloud VM from inside the OS isn't the same as deallocating it: only deallocating stops compute charges.
